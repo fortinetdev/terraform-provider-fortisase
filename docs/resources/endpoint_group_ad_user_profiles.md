@@ -31,7 +31,7 @@ resource "fortisase_endpoint_group_ad_user_profile" "endpoint_group_ad_user_prof
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Optional
 

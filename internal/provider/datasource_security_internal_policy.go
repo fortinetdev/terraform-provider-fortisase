@@ -110,7 +110,7 @@ func (r *datasourceSecurityInternalPolicy) Schema(ctx context.Context, req datas
 						},
 						"datasource": schema.StringAttribute{
 							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds"),
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds", "infra/spac/apps"),
 							},
 							Computed: true,
 						},
@@ -178,7 +178,7 @@ func (r *datasourceSecurityInternalPolicy) Schema(ctx context.Context, req datas
 						},
 						"datasource": schema.StringAttribute{
 							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "endpoint/ztna-tags", "endpoint/ztna-tag-rules", "security/ip-threat-feeds", "infra/ssids", "infra/fortigates", "infra/extenders"),
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "endpoint/ztna-tags", "endpoint/ztna-tag-rules", "security/ip-threat-feeds", "infra/ssids", "infra/fortigates", "infra/extenders", "network/ipam-profiles"),
 							},
 							Computed: true,
 						},

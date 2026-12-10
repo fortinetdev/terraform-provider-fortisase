@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/fortinetdev/terraform-provider-fortisase/internal/sdk/sdkcore"
 	"github.com/fortinetdev/terraform-provider-fortisase/internal/sdk/validators/float64validatorwarning"
+	"github.com/fortinetdev/terraform-provider-fortisase/internal/sdk/validators/stringvalidatorwarning"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -30,6 +31,11 @@ type datasourceEndpointsEndpointsWithSoftwareModel struct {
 	Clients    []datasourceEndpointsEndpointsWithSoftwareClientsModel `tfsdk:"clients"`
 	Total      types.Float64                                          `tfsdk:"total"`
 	SoftwareId types.Float64                                          `tfsdk:"software_id"`
+	Filters    types.String                                           `tfsdk:"filters"`
+	Offset     types.Float64                                          `tfsdk:"offset"`
+	Ftntcount  types.Float64                                          `tfsdk:"ftntcount"`
+	SortKey    types.String                                           `tfsdk:"sort_key"`
+	SortOrder  types.String                                           `tfsdk:"sort_order"`
 }
 
 func (r *datasourceEndpointsEndpointsWithSoftware) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -47,8 +53,34 @@ func (r *datasourceEndpointsEndpointsWithSoftware) Schema(ctx context.Context, r
 				Validators: []validator.Float64{
 					float64validatorwarning.AtLeast(1),
 				},
-				MarkdownDescription: "The ID property of a specific software.\nValue at least 1.",
+				MarkdownDescription: "The software ID.\nValue at least 1.",
 				Required:            true,
+			},
+			"filters": schema.StringAttribute{
+				MarkdownDescription: "Filters can use these operators:\n1. eq *(Equal)*\n2. ne *(Not Equal)*\n3. gt *(Greater Than)*\n4. lt *(Less Than)*\n5. ge *(Greater Than or Equal)*\n6. le *(Less Than or Equal)*\n\nTo use contains or not, use this format:\n1. contains(*filter*)\n2. not(*filter*)\n\nFilters can be combined with:\n1. or\n2. and\n\nThe filter is passed to endpoint management, which reads the logic\noperators differently from the rest of this API. `and` and `or` make no\ndifference between different keys: every key is applied, and the values\nof one key are combined on that key, so `name eq 'a' and name eq 'b'`\nmatches either name.\n\nString values must be single-quoted.\n\n*Example: to find endpoints that contain 'endpoint1' with memory greater than or equal to 3 and less than or equal to 10:*\n*filters: contains(endpoint, 'endpoint1') and memory ge 3 and memory le 10*\n",
+				Optional:            true,
+			},
+			"offset": schema.Float64Attribute{
+				MarkdownDescription: "Specifies the starting position of results.",
+				Optional:            true,
+			},
+			"ftntcount": schema.Float64Attribute{
+				Validators: []validator.Float64{
+					float64validatorwarning.Between(1, 50),
+				},
+				MarkdownDescription: "Specifies the maximum number of results.\nValue between 1 and 50.",
+				Optional:            true,
+			},
+			"sort_key": schema.StringAttribute{
+				MarkdownDescription: "Key to use for sorting.",
+				Optional:            true,
+			},
+			"sort_order": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidatorwarning.OneOf("ASC", "DESC"),
+				},
+				MarkdownDescription: "Sorting order (ASC or DESC). Required if `sortKey` is given.\nSupported values: ASC, DESC.",
+				Optional:            true,
 			},
 			"clients": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
@@ -172,6 +204,26 @@ func (data *datasourceEndpointsEndpointsWithSoftwareModel) getURLObjectEndpoints
 	result := make(map[string]interface{})
 	if !data.SoftwareId.IsNull() && !data.SoftwareId.IsUnknown() {
 		result["softwareId"] = data.SoftwareId.ValueFloat64()
+	}
+
+	if !data.Filters.IsNull() && !data.Filters.IsUnknown() {
+		result["filters"] = data.Filters.ValueString()
+	}
+
+	if !data.Offset.IsNull() && !data.Offset.IsUnknown() {
+		result["offset"] = data.Offset.ValueFloat64()
+	}
+
+	if !data.Ftntcount.IsNull() && !data.Ftntcount.IsUnknown() {
+		result["count"] = data.Ftntcount.ValueFloat64()
+	}
+
+	if !data.SortKey.IsNull() && !data.SortKey.IsUnknown() {
+		result["sortKey"] = data.SortKey.ValueString()
+	}
+
+	if !data.SortOrder.IsNull() && !data.SortOrder.IsUnknown() {
+		result["sortOrder"] = data.SortOrder.ValueString()
 	}
 
 	return &result

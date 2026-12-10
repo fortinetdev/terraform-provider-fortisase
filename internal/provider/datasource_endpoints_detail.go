@@ -27,109 +27,145 @@ type datasourceEndpointsDetail struct {
 
 // datasourceEndpointsDetailModel describes the datasource data model.
 type datasourceEndpointsDetailModel struct {
-	DeviceId                types.Float64                                  `tfsdk:"device_id"`
-	Host                    types.String                                   `tfsdk:"host"`
-	Alias                   types.String                                   `tfsdk:"alias"`
-	Name                    types.String                                   `tfsdk:"name"`
-	IpAddr                  types.String                                   `tfsdk:"ip_addr"`
-	MacAddr                 types.String                                   `tfsdk:"mac_addr"`
-	OsVersion               types.String                                   `tfsdk:"os_version"`
-	OsServicePack           types.String                                   `tfsdk:"os_service_pack"`
-	DistinguishedName       types.String                                   `tfsdk:"distinguished_name"`
-	GroupTag                types.String                                   `tfsdk:"group_tag"`
-	GroupId                 types.Float64                                  `tfsdk:"group_id"`
-	GroupName               types.String                                   `tfsdk:"group_name"`
-	OrigGroupName           types.String                                   `tfsdk:"orig_group_name"`
-	OrigGroupId             types.Float64                                  `tfsdk:"orig_group_id"`
-	DomainId                types.Float64                                  `tfsdk:"domain_id"`
-	InstallerName           types.String                                   `tfsdk:"installer_name"`
-	DeploymentState         types.Float64                                  `tfsdk:"deployment_state"`
-	ScheduledInstallTime    types.String                                   `tfsdk:"scheduled_install_time"`
-	InstallationState       types.Float64                                  `tfsdk:"installation_state"`
-	DeploymentStateTime     types.String                                   `tfsdk:"deployment_state_time"`
-	DeploymentStateData     types.String                                   `tfsdk:"deployment_state_data"`
-	ForticlientId           types.Float64                                  `tfsdk:"forticlient_id"`
-	Uid                     types.String                                   `tfsdk:"uid"`
-	Caps                    types.Float64                                  `tfsdk:"caps"`
-	FctSn                   types.String                                   `tfsdk:"fct_sn"`
-	FgtSn                   types.String                                   `tfsdk:"fgt_sn"`
-	LastSeen                types.Float64                                  `tfsdk:"last_seen"`
-	Deregister              types.Float64                                  `tfsdk:"deregister"`
-	RunCmd                  types.Float64                                  `tfsdk:"run_cmd"`
-	QuarantineMessage       types.String                                   `tfsdk:"quarantine_message"`
-	IsInstalled             types.Bool                                     `tfsdk:"is_installed"`
-	IsManaged               types.Bool                                     `tfsdk:"is_managed"`
-	IsMigrating             types.Bool                                     `tfsdk:"is_migrating"`
-	IsEmsRegistered         types.Bool                                     `tfsdk:"is_ems_registered"`
-	IsEmsOnline             types.Bool                                     `tfsdk:"is_ems_online"`
-	IsEmsOnnet              types.Bool                                     `tfsdk:"is_ems_onnet"`
-	IsExcluded              types.Bool                                     `tfsdk:"is_excluded"`
-	IsQuarantined           types.Bool                                     `tfsdk:"is_quarantined"`
-	QuarantineAccessCode    types.String                                   `tfsdk:"quarantine_access_code"`
-	FctVersion              types.String                                   `tfsdk:"fct_version"`
-	ComparableFctVersion    types.Float64                                  `tfsdk:"comparable_fct_version"`
-	UserDomain              types.String                                   `tfsdk:"user_domain"`
-	Service                 types.String                                   `tfsdk:"service"`
-	ProfileName             types.String                                   `tfsdk:"profile_name"`
-	IpListName              types.String                                   `tfsdk:"ip_list_name"`
-	ZtnaEnabled             types.Bool                                     `tfsdk:"ztna_enabled"`
-	ZtnaSerial              types.String                                   `tfsdk:"ztna_serial"`
-	AvInstalled             types.Bool                                     `tfsdk:"av_installed"`
-	AvEnabled               types.Bool                                     `tfsdk:"av_enabled"`
-	AvHidden                types.Bool                                     `tfsdk:"av_hidden"`
-	FwInstalled             types.Bool                                     `tfsdk:"fw_installed"`
-	FwEnabled               types.Bool                                     `tfsdk:"fw_enabled"`
-	FwHidden                types.Bool                                     `tfsdk:"fw_hidden"`
-	WfInstalled             types.Bool                                     `tfsdk:"wf_installed"`
-	WfEnabled               types.Bool                                     `tfsdk:"wf_enabled"`
-	WfHidden                types.Bool                                     `tfsdk:"wf_hidden"`
-	VpnInstalled            types.Bool                                     `tfsdk:"vpn_installed"`
-	VpnEnabled              types.Bool                                     `tfsdk:"vpn_enabled"`
-	VpnHidden               types.Bool                                     `tfsdk:"vpn_hidden"`
-	VulnInstalled           types.Bool                                     `tfsdk:"vuln_installed"`
-	VulnEnabled             types.Bool                                     `tfsdk:"vuln_enabled"`
-	VulnHidden              types.Bool                                     `tfsdk:"vuln_hidden"`
-	SsomaInstalled          types.Bool                                     `tfsdk:"ssoma_installed"`
-	SsomaEnabled            types.Bool                                     `tfsdk:"ssoma_enabled"`
-	SsomaHidden             types.Bool                                     `tfsdk:"ssoma_hidden"`
-	SbInstalled             types.Bool                                     `tfsdk:"sb_installed"`
-	SbEnabled               types.Bool                                     `tfsdk:"sb_enabled"`
-	SbHidden                types.Bool                                     `tfsdk:"sb_hidden"`
-	RsInstalled             types.Bool                                     `tfsdk:"rs_installed"`
-	RsEnabled               types.Bool                                     `tfsdk:"rs_enabled"`
-	RsHidden                types.Bool                                     `tfsdk:"rs_hidden"`
-	AvLastScanType          types.Float64                                  `tfsdk:"av_last_scan_type"`
-	AvLastScanDate          types.String                                   `tfsdk:"av_last_scan_date"`
-	AvLastFullScanDate      types.String                                   `tfsdk:"av_last_full_scan_date"`
-	AvLastCancelledScanType types.Float64                                  `tfsdk:"av_last_cancelled_scan_type"`
-	AvLastCancelledScanDate types.String                                   `tfsdk:"av_last_cancelled_scan_date"`
-	AvScanScheduled         types.Bool                                     `tfsdk:"av_scan_scheduled"`
-	AvNextSchType           types.Float64                                  `tfsdk:"av_next_sch_type"`
-	AvNextScanOn            types.Float64                                  `tfsdk:"av_next_scan_on"`
-	AvNextScanHour          types.Float64                                  `tfsdk:"av_next_scan_hour"`
-	AvNextScanMin           types.Float64                                  `tfsdk:"av_next_scan_min"`
-	AvNextScanType          types.Float64                                  `tfsdk:"av_next_scan_type"`
-	IsAvScanning            types.Bool                                     `tfsdk:"is_av_scanning"`
-	LastVulnScan            types.Float64                                  `tfsdk:"last_vuln_scan"`
-	VulnScanStatus          types.String                                   `tfsdk:"vuln_scan_status"`
-	VulnNextScheduled       types.Bool                                     `tfsdk:"vuln_next_scheduled"`
-	VulnNextSchType         types.Float64                                  `tfsdk:"vuln_next_sch_type"`
-	VulnNextScanOn          types.Float64                                  `tfsdk:"vuln_next_scan_on"`
-	VulnNextStartHour       types.Float64                                  `tfsdk:"vuln_next_start_hour"`
-	VulnNextStartMin        types.Float64                                  `tfsdk:"vuln_next_start_min"`
-	IsVulnScanning          types.Bool                                     `tfsdk:"is_vuln_scanning"`
-	AvEventsCount           types.Float64                                  `tfsdk:"av_events_count"`
-	SbEventsCount           types.Float64                                  `tfsdk:"sb_events_count"`
-	FwEventsCount           types.Float64                                  `tfsdk:"fw_events_count"`
-	WfEventsCount           types.Float64                                  `tfsdk:"wf_events_count"`
-	VulnEventsCount         types.Float64                                  `tfsdk:"vuln_events_count"`
-	SysEventsCount          types.Float64                                  `tfsdk:"sys_events_count"`
-	VulnEventsMaxSeverity   types.Float64                                  `tfsdk:"vuln_events_max_severity"`
-	ConnDetails             []datasourceEndpointsDetailConnDetailsModel    `tfsdk:"conn_details"`
-	HardwareDetails         *datasourceEndpointsDetailHardwareDetailsModel `tfsdk:"hardware_details"`
-	Forensics               *datasourceEndpointsDetailForensicsModel       `tfsdk:"forensics"`
-	ForensicsEnabled        types.Bool                                     `tfsdk:"forensics_enabled"`
-	Tags                    []datasourceEndpointsDetailTagsModel           `tfsdk:"tags"`
+	DeviceId                      types.Float64                                              `tfsdk:"device_id"`
+	Host                          types.String                                               `tfsdk:"host"`
+	Alias                         types.String                                               `tfsdk:"alias"`
+	Owner                         types.String                                               `tfsdk:"owner"`
+	Name                          types.String                                               `tfsdk:"name"`
+	IpAddr                        types.String                                               `tfsdk:"ip_addr"`
+	PublicIpAddr                  types.String                                               `tfsdk:"public_ip_addr"`
+	MacAddr                       types.String                                               `tfsdk:"mac_addr"`
+	OsVersion                     types.String                                               `tfsdk:"os_version"`
+	OsServicePack                 types.String                                               `tfsdk:"os_service_pack"`
+	DistinguishedName             types.String                                               `tfsdk:"distinguished_name"`
+	GroupTag                      types.String                                               `tfsdk:"group_tag"`
+	Sn                            types.String                                               `tfsdk:"sn"`
+	Model                         types.String                                               `tfsdk:"model"`
+	Vendor                        types.String                                               `tfsdk:"vendor"`
+	Cpu                           types.String                                               `tfsdk:"cpu"`
+	Memory                        types.String                                               `tfsdk:"memory"`
+	Hdd                           types.Float64                                              `tfsdk:"hdd"`
+	GroupId                       types.Float64                                              `tfsdk:"group_id"`
+	GroupName                     types.String                                               `tfsdk:"group_name"`
+	OrigGroupName                 types.String                                               `tfsdk:"orig_group_name"`
+	OrigGroupId                   types.Float64                                              `tfsdk:"orig_group_id"`
+	DomainId                      types.Float64                                              `tfsdk:"domain_id"`
+	InstallerName                 types.String                                               `tfsdk:"installer_name"`
+	DeploymentState               types.Float64                                              `tfsdk:"deployment_state"`
+	ScheduledInstallTime          types.String                                               `tfsdk:"scheduled_install_time"`
+	InstallationState             types.Float64                                              `tfsdk:"installation_state"`
+	DeploymentStateTime           types.String                                               `tfsdk:"deployment_state_time"`
+	DeploymentStateData           types.String                                               `tfsdk:"deployment_state_data"`
+	ForticlientId                 types.Float64                                              `tfsdk:"forticlient_id"`
+	Uid                           types.String                                               `tfsdk:"uid"`
+	Caps                          types.Float64                                              `tfsdk:"caps"`
+	FctSn                         types.String                                               `tfsdk:"fct_sn"`
+	FgtSn                         types.String                                               `tfsdk:"fgt_sn"`
+	LastSeen                      types.Float64                                              `tfsdk:"last_seen"`
+	Deregister                    types.Float64                                              `tfsdk:"deregister"`
+	RunCmd                        types.Float64                                              `tfsdk:"run_cmd"`
+	QuarantineMessage             types.String                                               `tfsdk:"quarantine_message"`
+	IsInstalled                   types.Bool                                                 `tfsdk:"is_installed"`
+	IsManaged                     types.Bool                                                 `tfsdk:"is_managed"`
+	IsMigrating                   types.Bool                                                 `tfsdk:"is_migrating"`
+	IsEmsRegistered               types.Bool                                                 `tfsdk:"is_ems_registered"`
+	IsEmsOnline                   types.Bool                                                 `tfsdk:"is_ems_online"`
+	IsEmsOnnet                    types.Bool                                                 `tfsdk:"is_ems_onnet"`
+	IsExcluded                    types.Float64                                              `tfsdk:"is_excluded"`
+	IsQuarantined                 types.Float64                                              `tfsdk:"is_quarantined"`
+	QuarantineAccessCode          types.String                                               `tfsdk:"quarantine_access_code"`
+	FctVersion                    types.String                                               `tfsdk:"fct_version"`
+	ComparableFctVersion          types.Float64                                              `tfsdk:"comparable_fct_version"`
+	UserDomain                    types.String                                               `tfsdk:"user_domain"`
+	Service                       types.String                                               `tfsdk:"service"`
+	ProfileName                   types.String                                               `tfsdk:"profile_name"`
+	IpListName                    types.String                                               `tfsdk:"ip_list_name"`
+	EndpointPolicyName            types.String                                               `tfsdk:"endpoint_policy_name"`
+	EndpointPolicyId              types.Float64                                              `tfsdk:"endpoint_policy_id"`
+	IsIpListSynced                types.Bool                                                 `tfsdk:"is_ip_list_synced"`
+	ZtnaEnabled                   types.Bool                                                 `tfsdk:"ztna_enabled"`
+	ZtnaSerial                    types.String                                               `tfsdk:"ztna_serial"`
+	AvInstalled                   types.Bool                                                 `tfsdk:"av_installed"`
+	AvEnabled                     types.Bool                                                 `tfsdk:"av_enabled"`
+	AvHidden                      types.Bool                                                 `tfsdk:"av_hidden"`
+	RtpInstalled                  types.Bool                                                 `tfsdk:"rtp_installed"`
+	RtpEnabled                    types.Bool                                                 `tfsdk:"rtp_enabled"`
+	RtpHidden                     types.Bool                                                 `tfsdk:"rtp_hidden"`
+	AeInstalled                   types.Bool                                                 `tfsdk:"ae_installed"`
+	AeEnabled                     types.Bool                                                 `tfsdk:"ae_enabled"`
+	AeHidden                      types.Bool                                                 `tfsdk:"ae_hidden"`
+	CsInstalled                   types.Bool                                                 `tfsdk:"cs_installed"`
+	CsEnabled                     types.Bool                                                 `tfsdk:"cs_enabled"`
+	CsHidden                      types.Bool                                                 `tfsdk:"cs_hidden"`
+	RmInstalled                   types.Bool                                                 `tfsdk:"rm_installed"`
+	RmEnabled                     types.Bool                                                 `tfsdk:"rm_enabled"`
+	RmHidden                      types.Bool                                                 `tfsdk:"rm_hidden"`
+	FwInstalled                   types.Bool                                                 `tfsdk:"fw_installed"`
+	FwEnabled                     types.Bool                                                 `tfsdk:"fw_enabled"`
+	FwHidden                      types.Bool                                                 `tfsdk:"fw_hidden"`
+	WfInstalled                   types.Bool                                                 `tfsdk:"wf_installed"`
+	WfEnabled                     types.Bool                                                 `tfsdk:"wf_enabled"`
+	WfHidden                      types.Bool                                                 `tfsdk:"wf_hidden"`
+	VpnInstalled                  types.Bool                                                 `tfsdk:"vpn_installed"`
+	VpnEnabled                    types.Bool                                                 `tfsdk:"vpn_enabled"`
+	VpnHidden                     types.Bool                                                 `tfsdk:"vpn_hidden"`
+	VulnInstalled                 types.Bool                                                 `tfsdk:"vuln_installed"`
+	VulnEnabled                   types.Bool                                                 `tfsdk:"vuln_enabled"`
+	VulnHidden                    types.Bool                                                 `tfsdk:"vuln_hidden"`
+	SsomaInstalled                types.Bool                                                 `tfsdk:"ssoma_installed"`
+	SsomaEnabled                  types.Bool                                                 `tfsdk:"ssoma_enabled"`
+	SsomaHidden                   types.Bool                                                 `tfsdk:"ssoma_hidden"`
+	SbInstalled                   types.Bool                                                 `tfsdk:"sb_installed"`
+	SbEnabled                     types.Bool                                                 `tfsdk:"sb_enabled"`
+	SbHidden                      types.Bool                                                 `tfsdk:"sb_hidden"`
+	SbCloudInstalled              types.Bool                                                 `tfsdk:"sb_cloud_installed"`
+	SbCloudEnabled                types.Bool                                                 `tfsdk:"sb_cloud_enabled"`
+	SbCloudHidden                 types.Bool                                                 `tfsdk:"sb_cloud_hidden"`
+	RsInstalled                   types.Bool                                                 `tfsdk:"rs_installed"`
+	RsEnabled                     types.Bool                                                 `tfsdk:"rs_enabled"`
+	RsHidden                      types.Bool                                                 `tfsdk:"rs_hidden"`
+	AvSigVersion                  types.String                                               `tfsdk:"av_sig_version"`
+	AvEngVersion                  types.String                                               `tfsdk:"av_eng_version"`
+	VulnSigVersion                types.String                                               `tfsdk:"vuln_sig_version"`
+	VulnEngVersion                types.String                                               `tfsdk:"vuln_eng_version"`
+	AppSigVersion                 types.String                                               `tfsdk:"app_sig_version"`
+	AppEngVersion                 types.String                                               `tfsdk:"app_eng_version"`
+	RsSigVersion                  types.String                                               `tfsdk:"rs_sig_version"`
+	RsEngVersion                  types.String                                               `tfsdk:"rs_eng_version"`
+	AvLastScanType                types.Float64                                              `tfsdk:"av_last_scan_type"`
+	AvLastScanDate                types.String                                               `tfsdk:"av_last_scan_date"`
+	AvLastFullScanDate            types.String                                               `tfsdk:"av_last_full_scan_date"`
+	AvLastCancelledScanType       types.Float64                                              `tfsdk:"av_last_cancelled_scan_type"`
+	AvLastCancelledScanDate       types.String                                               `tfsdk:"av_last_cancelled_scan_date"`
+	AvScanScheduled               types.Bool                                                 `tfsdk:"av_scan_scheduled"`
+	AvNextSchType                 types.Float64                                              `tfsdk:"av_next_sch_type"`
+	AvNextScanOn                  types.Float64                                              `tfsdk:"av_next_scan_on"`
+	AvNextScanHour                types.Float64                                              `tfsdk:"av_next_scan_hour"`
+	AvNextScanMin                 types.Float64                                              `tfsdk:"av_next_scan_min"`
+	AvNextScanType                types.Float64                                              `tfsdk:"av_next_scan_type"`
+	IsAvScanning                  types.Bool                                                 `tfsdk:"is_av_scanning"`
+	LastVulnScan                  types.Float64                                              `tfsdk:"last_vuln_scan"`
+	VulnScanStatus                types.String                                               `tfsdk:"vuln_scan_status"`
+	VulnNextScheduled             types.Bool                                                 `tfsdk:"vuln_next_scheduled"`
+	VulnNextSchType               types.Float64                                              `tfsdk:"vuln_next_sch_type"`
+	VulnNextScanOn                types.Float64                                              `tfsdk:"vuln_next_scan_on"`
+	VulnNextStartHour             types.Float64                                              `tfsdk:"vuln_next_start_hour"`
+	VulnNextStartMin              types.Float64                                              `tfsdk:"vuln_next_start_min"`
+	IsVulnScanning                types.Bool                                                 `tfsdk:"is_vuln_scanning"`
+	AvEventsCount                 types.Float64                                              `tfsdk:"av_events_count"`
+	SbEventsCount                 types.Float64                                              `tfsdk:"sb_events_count"`
+	FwEventsCount                 types.Float64                                              `tfsdk:"fw_events_count"`
+	WfEventsCount                 types.Float64                                              `tfsdk:"wf_events_count"`
+	VulnEventsCount               types.Float64                                              `tfsdk:"vuln_events_count"`
+	SysEventsCount                types.Float64                                              `tfsdk:"sys_events_count"`
+	VulnEventsMaxSeverity         types.Float64                                              `tfsdk:"vuln_events_max_severity"`
+	ClassificationImportanceTagId types.Float64                                              `tfsdk:"classification_importance_tag_id"`
+	ClassificationTags            []datasourceEndpointsDetailClassificationTagsModel         `tfsdk:"classification_tags"`
+	ComplianceVerificationTags    []datasourceEndpointsDetailComplianceVerificationTagsModel `tfsdk:"compliance_verification_tags"`
+	ConnDetails                   []datasourceEndpointsDetailConnDetailsModel                `tfsdk:"conn_details"`
+	HardwareDetails               *datasourceEndpointsDetailHardwareDetailsModel             `tfsdk:"hardware_details"`
+	Forensics                     *datasourceEndpointsDetailForensicsModel                   `tfsdk:"forensics"`
+	ForensicsEnabled              types.Bool                                                 `tfsdk:"forensics_enabled"`
 }
 
 func (r *datasourceEndpointsDetail) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -153,10 +189,16 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 			"alias": schema.StringAttribute{
 				Computed: true,
 			},
+			"owner": schema.StringAttribute{
+				Computed: true,
+			},
 			"name": schema.StringAttribute{
 				Computed: true,
 			},
 			"ip_addr": schema.StringAttribute{
+				Computed: true,
+			},
+			"public_ip_addr": schema.StringAttribute{
 				Computed: true,
 			},
 			"mac_addr": schema.StringAttribute{
@@ -172,6 +214,24 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 				Computed: true,
 			},
 			"group_tag": schema.StringAttribute{
+				Computed: true,
+			},
+			"sn": schema.StringAttribute{
+				Computed: true,
+			},
+			"model": schema.StringAttribute{
+				Computed: true,
+			},
+			"vendor": schema.StringAttribute{
+				Computed: true,
+			},
+			"cpu": schema.StringAttribute{
+				Computed: true,
+			},
+			"memory": schema.StringAttribute{
+				Computed: true,
+			},
+			"hdd": schema.Float64Attribute{
 				Computed: true,
 			},
 			"group_id": schema.Float64Attribute{
@@ -252,10 +312,10 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 			"is_ems_onnet": schema.BoolAttribute{
 				Computed: true,
 			},
-			"is_excluded": schema.BoolAttribute{
+			"is_excluded": schema.Float64Attribute{
 				Computed: true,
 			},
-			"is_quarantined": schema.BoolAttribute{
+			"is_quarantined": schema.Float64Attribute{
 				Computed: true,
 			},
 			"quarantine_access_code": schema.StringAttribute{
@@ -279,6 +339,15 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 			"ip_list_name": schema.StringAttribute{
 				Computed: true,
 			},
+			"endpoint_policy_name": schema.StringAttribute{
+				Computed: true,
+			},
+			"endpoint_policy_id": schema.Float64Attribute{
+				Computed: true,
+			},
+			"is_ip_list_synced": schema.BoolAttribute{
+				Computed: true,
+			},
 			"ztna_enabled": schema.BoolAttribute{
 				Computed: true,
 			},
@@ -292,6 +361,42 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 				Computed: true,
 			},
 			"av_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rtp_installed": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rtp_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rtp_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
+			"ae_installed": schema.BoolAttribute{
+				Computed: true,
+			},
+			"ae_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"ae_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
+			"cs_installed": schema.BoolAttribute{
+				Computed: true,
+			},
+			"cs_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"cs_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rm_installed": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rm_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"rm_hidden": schema.BoolAttribute{
 				Computed: true,
 			},
 			"fw_installed": schema.BoolAttribute{
@@ -348,6 +453,15 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 			"sb_hidden": schema.BoolAttribute{
 				Computed: true,
 			},
+			"sb_cloud_installed": schema.BoolAttribute{
+				Computed: true,
+			},
+			"sb_cloud_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"sb_cloud_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
 			"rs_installed": schema.BoolAttribute{
 				Computed: true,
 			},
@@ -355,6 +469,30 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 				Computed: true,
 			},
 			"rs_hidden": schema.BoolAttribute{
+				Computed: true,
+			},
+			"av_sig_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"av_eng_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"vuln_sig_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"vuln_eng_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"app_sig_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"app_eng_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"rs_sig_version": schema.StringAttribute{
+				Computed: true,
+			},
+			"rs_eng_version": schema.StringAttribute{
 				Computed: true,
 			},
 			"av_last_scan_type": schema.Float64Attribute{
@@ -438,7 +576,36 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 			"vuln_events_max_severity": schema.Float64Attribute{
 				Computed: true,
 			},
+			"classification_importance_tag_id": schema.Float64Attribute{
+				Computed: true,
+			},
 			"forensics_enabled": schema.BoolAttribute{
+				Computed: true,
+			},
+			"classification_tags": schema.ListNestedAttribute{
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"id": schema.StringAttribute{
+							Computed: true,
+						},
+						"name": schema.StringAttribute{
+							Computed: true,
+						},
+					},
+				},
+				Computed: true,
+			},
+			"compliance_verification_tags": schema.ListNestedAttribute{
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"id": schema.StringAttribute{
+							Computed: true,
+						},
+						"name": schema.StringAttribute{
+							Computed: true,
+						},
+					},
+				},
 				Computed: true,
 			},
 			"conn_details": schema.ListNestedAttribute{
@@ -535,19 +702,6 @@ func (r *datasourceEndpointsDetail) Schema(ctx context.Context, req datasource.S
 				},
 				Computed: true,
 			},
-			"tags": schema.ListNestedAttribute{
-				NestedObject: schema.NestedAttributeObject{
-					Attributes: map[string]schema.Attribute{
-						"id": schema.Float64Attribute{
-							Computed: true,
-						},
-						"name": schema.StringAttribute{
-							Computed: true,
-						},
-					},
-				},
-				Computed: true,
-			},
 		},
 	}
 }
@@ -623,12 +777,20 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 		m.Alias = parseStringValue(v)
 	}
 
+	if v, ok := o["owner"]; ok {
+		m.Owner = parseStringValue(v)
+	}
+
 	if v, ok := o["name"]; ok {
 		m.Name = parseStringValue(v)
 	}
 
 	if v, ok := o["ipAddr"]; ok {
 		m.IpAddr = parseStringValue(v)
+	}
+
+	if v, ok := o["publicIpAddr"]; ok {
+		m.PublicIpAddr = parseStringValue(v)
 	}
 
 	if v, ok := o["macAddr"]; ok {
@@ -649,6 +811,30 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 
 	if v, ok := o["groupTag"]; ok {
 		m.GroupTag = parseStringValue(v)
+	}
+
+	if v, ok := o["sn"]; ok {
+		m.Sn = parseStringValue(v)
+	}
+
+	if v, ok := o["model"]; ok {
+		m.Model = parseStringValue(v)
+	}
+
+	if v, ok := o["vendor"]; ok {
+		m.Vendor = parseStringValue(v)
+	}
+
+	if v, ok := o["cpu"]; ok {
+		m.Cpu = parseStringValue(v)
+	}
+
+	if v, ok := o["memory"]; ok {
+		m.Memory = parseStringValue(v)
+	}
+
+	if v, ok := o["hdd"]; ok {
+		m.Hdd = parseFloat64Value(v)
 	}
 
 	if v, ok := o["groupId"]; ok {
@@ -756,11 +942,11 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 	}
 
 	if v, ok := o["isExcluded"]; ok {
-		m.IsExcluded = parseBoolValue(v)
+		m.IsExcluded = parseFloat64Value(v)
 	}
 
 	if v, ok := o["isQuarantined"]; ok {
-		m.IsQuarantined = parseBoolValue(v)
+		m.IsQuarantined = parseFloat64Value(v)
 	}
 
 	if v, ok := o["quarantineAccessCode"]; ok {
@@ -791,6 +977,18 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 		m.IpListName = parseStringValue(v)
 	}
 
+	if v, ok := o["endpointPolicyName"]; ok {
+		m.EndpointPolicyName = parseStringValue(v)
+	}
+
+	if v, ok := o["endpointPolicyId"]; ok {
+		m.EndpointPolicyId = parseFloat64Value(v)
+	}
+
+	if v, ok := o["isIpListSynced"]; ok {
+		m.IsIpListSynced = parseBoolValue(v)
+	}
+
 	if v, ok := o["ztnaEnabled"]; ok {
 		m.ZtnaEnabled = parseBoolValue(v)
 	}
@@ -809,6 +1007,54 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 
 	if v, ok := o["avHidden"]; ok {
 		m.AvHidden = parseBoolValue(v)
+	}
+
+	if v, ok := o["rtpInstalled"]; ok {
+		m.RtpInstalled = parseBoolValue(v)
+	}
+
+	if v, ok := o["rtpEnabled"]; ok {
+		m.RtpEnabled = parseBoolValue(v)
+	}
+
+	if v, ok := o["rtpHidden"]; ok {
+		m.RtpHidden = parseBoolValue(v)
+	}
+
+	if v, ok := o["aeInstalled"]; ok {
+		m.AeInstalled = parseBoolValue(v)
+	}
+
+	if v, ok := o["aeEnabled"]; ok {
+		m.AeEnabled = parseBoolValue(v)
+	}
+
+	if v, ok := o["aeHidden"]; ok {
+		m.AeHidden = parseBoolValue(v)
+	}
+
+	if v, ok := o["csInstalled"]; ok {
+		m.CsInstalled = parseBoolValue(v)
+	}
+
+	if v, ok := o["csEnabled"]; ok {
+		m.CsEnabled = parseBoolValue(v)
+	}
+
+	if v, ok := o["csHidden"]; ok {
+		m.CsHidden = parseBoolValue(v)
+	}
+
+	if v, ok := o["rmInstalled"]; ok {
+		m.RmInstalled = parseBoolValue(v)
+	}
+
+	if v, ok := o["rmEnabled"]; ok {
+		m.RmEnabled = parseBoolValue(v)
+	}
+
+	if v, ok := o["rmHidden"]; ok {
+		m.RmHidden = parseBoolValue(v)
 	}
 
 	if v, ok := o["fwInstalled"]; ok {
@@ -883,6 +1129,18 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 		m.SbHidden = parseBoolValue(v)
 	}
 
+	if v, ok := o["sbCloudInstalled"]; ok {
+		m.SbCloudInstalled = parseBoolValue(v)
+	}
+
+	if v, ok := o["sbCloudEnabled"]; ok {
+		m.SbCloudEnabled = parseBoolValue(v)
+	}
+
+	if v, ok := o["sbCloudHidden"]; ok {
+		m.SbCloudHidden = parseBoolValue(v)
+	}
+
 	if v, ok := o["rsInstalled"]; ok {
 		m.RsInstalled = parseBoolValue(v)
 	}
@@ -893,6 +1151,38 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 
 	if v, ok := o["rsHidden"]; ok {
 		m.RsHidden = parseBoolValue(v)
+	}
+
+	if v, ok := o["avSigVersion"]; ok {
+		m.AvSigVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["avEngVersion"]; ok {
+		m.AvEngVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["vulnSigVersion"]; ok {
+		m.VulnSigVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["vulnEngVersion"]; ok {
+		m.VulnEngVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["appSigVersion"]; ok {
+		m.AppSigVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["appEngVersion"]; ok {
+		m.AppEngVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["rsSigVersion"]; ok {
+		m.RsSigVersion = parseStringValue(v)
+	}
+
+	if v, ok := o["rsEngVersion"]; ok {
+		m.RsEngVersion = parseStringValue(v)
 	}
 
 	if v, ok := o["avLastScanType"]; ok {
@@ -1003,6 +1293,18 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 		m.VulnEventsMaxSeverity = parseFloat64Value(v)
 	}
 
+	if v, ok := o["classificationImportanceTagId"]; ok {
+		m.ClassificationImportanceTagId = parseFloat64Value(v)
+	}
+
+	if v, ok := o["classificationTags"]; ok {
+		m.ClassificationTags = m.flattenEndpointsDetailClassificationTagsList(ctx, v, &diags)
+	}
+
+	if v, ok := o["complianceVerificationTags"]; ok {
+		m.ComplianceVerificationTags = m.flattenEndpointsDetailComplianceVerificationTagsList(ctx, v, &diags)
+	}
+
 	if v, ok := o["connDetails"]; ok {
 		m.ConnDetails = m.flattenEndpointsDetailConnDetailsList(ctx, v, &diags)
 	}
@@ -1019,10 +1321,6 @@ func (m *datasourceEndpointsDetailModel) refreshEndpointsDetail(ctx context.Cont
 		m.ForensicsEnabled = parseBoolValue(v)
 	}
 
-	if v, ok := o["tags"]; ok {
-		m.Tags = m.flattenEndpointsDetailTagsList(ctx, v, &diags)
-	}
-
 	return diags
 }
 
@@ -1033,6 +1331,16 @@ func (data *datasourceEndpointsDetailModel) getURLObjectEndpointsDetail(ctx cont
 	}
 
 	return &result
+}
+
+type datasourceEndpointsDetailClassificationTagsModel struct {
+	Id   types.String `tfsdk:"id"`
+	Name types.String `tfsdk:"name"`
+}
+
+type datasourceEndpointsDetailComplianceVerificationTagsModel struct {
+	Id   types.String `tfsdk:"id"`
+	Name types.String `tfsdk:"name"`
 }
 
 type datasourceEndpointsDetailConnDetailsModel struct {
@@ -1072,9 +1380,106 @@ type datasourceEndpointsDetailForensicsModel struct {
 	FsrTaskId      types.Float64 `tfsdk:"fsr_task_id"`
 }
 
-type datasourceEndpointsDetailTagsModel struct {
-	Id   types.Float64 `tfsdk:"id"`
-	Name types.String  `tfsdk:"name"`
+func (m *datasourceEndpointsDetailClassificationTagsModel) flattenEndpointsDetailClassificationTags(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointsDetailClassificationTagsModel {
+	if input == nil {
+		return &datasourceEndpointsDetailClassificationTagsModel{}
+	}
+	if m == nil {
+		m = &datasourceEndpointsDetailClassificationTagsModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["id"]; ok {
+		m.Id = parseStringValue(v)
+	}
+
+	if v, ok := o["name"]; ok {
+		m.Name = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (s *datasourceEndpointsDetailModel) flattenEndpointsDetailClassificationTagsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceEndpointsDetailClassificationTagsModel {
+	if o == nil {
+		return []datasourceEndpointsDetailClassificationTagsModel{}
+	}
+
+	var l []interface{}
+	switch v := o.(type) {
+	case []interface{}:
+		l = v
+	case map[string]interface{}:
+		l = []interface{}{v}
+	default:
+		diags.AddError("Argument classification_tags is not type of []interface{}.", "")
+		return []datasourceEndpointsDetailClassificationTagsModel{}
+	}
+
+	if len(l) == 0 || l[0] == nil {
+		return []datasourceEndpointsDetailClassificationTagsModel{}
+	}
+
+	values := make([]datasourceEndpointsDetailClassificationTagsModel, len(l))
+	for i, ele := range l {
+		var m datasourceEndpointsDetailClassificationTagsModel
+		if i < len(s.ClassificationTags) {
+			m = s.ClassificationTags[i]
+		}
+		values[i] = *m.flattenEndpointsDetailClassificationTags(ctx, ele, diags)
+	}
+
+	return values
+}
+
+func (m *datasourceEndpointsDetailComplianceVerificationTagsModel) flattenEndpointsDetailComplianceVerificationTags(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointsDetailComplianceVerificationTagsModel {
+	if input == nil {
+		return &datasourceEndpointsDetailComplianceVerificationTagsModel{}
+	}
+	if m == nil {
+		m = &datasourceEndpointsDetailComplianceVerificationTagsModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["id"]; ok {
+		m.Id = parseStringValue(v)
+	}
+
+	if v, ok := o["name"]; ok {
+		m.Name = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (s *datasourceEndpointsDetailModel) flattenEndpointsDetailComplianceVerificationTagsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceEndpointsDetailComplianceVerificationTagsModel {
+	if o == nil {
+		return []datasourceEndpointsDetailComplianceVerificationTagsModel{}
+	}
+
+	var l []interface{}
+	switch v := o.(type) {
+	case []interface{}:
+		l = v
+	case map[string]interface{}:
+		l = []interface{}{v}
+	default:
+		diags.AddError("Argument compliance_verification_tags is not type of []interface{}.", "")
+		return []datasourceEndpointsDetailComplianceVerificationTagsModel{}
+	}
+
+	if len(l) == 0 || l[0] == nil {
+		return []datasourceEndpointsDetailComplianceVerificationTagsModel{}
+	}
+
+	values := make([]datasourceEndpointsDetailComplianceVerificationTagsModel, len(l))
+	for i, ele := range l {
+		var m datasourceEndpointsDetailComplianceVerificationTagsModel
+		if i < len(s.ComplianceVerificationTags) {
+			m = s.ComplianceVerificationTags[i]
+		}
+		values[i] = *m.flattenEndpointsDetailComplianceVerificationTags(ctx, ele, diags)
+	}
+
+	return values
 }
 
 func (m *datasourceEndpointsDetailConnDetailsModel) flattenEndpointsDetailConnDetails(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointsDetailConnDetailsModel {
@@ -1251,55 +1656,4 @@ func (m *datasourceEndpointsDetailForensicsModel) flattenEndpointsDetailForensic
 	}
 
 	return m
-}
-
-func (m *datasourceEndpointsDetailTagsModel) flattenEndpointsDetailTags(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointsDetailTagsModel {
-	if input == nil {
-		return &datasourceEndpointsDetailTagsModel{}
-	}
-	if m == nil {
-		m = &datasourceEndpointsDetailTagsModel{}
-	}
-	o := input.(map[string]interface{})
-	if v, ok := o["id"]; ok {
-		m.Id = parseFloat64Value(v)
-	}
-
-	if v, ok := o["name"]; ok {
-		m.Name = parseStringValue(v)
-	}
-
-	return m
-}
-
-func (s *datasourceEndpointsDetailModel) flattenEndpointsDetailTagsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceEndpointsDetailTagsModel {
-	if o == nil {
-		return []datasourceEndpointsDetailTagsModel{}
-	}
-
-	var l []interface{}
-	switch v := o.(type) {
-	case []interface{}:
-		l = v
-	case map[string]interface{}:
-		l = []interface{}{v}
-	default:
-		diags.AddError("Argument tags is not type of []interface{}.", "")
-		return []datasourceEndpointsDetailTagsModel{}
-	}
-
-	if len(l) == 0 || l[0] == nil {
-		return []datasourceEndpointsDetailTagsModel{}
-	}
-
-	values := make([]datasourceEndpointsDetailTagsModel, len(l))
-	for i, ele := range l {
-		var m datasourceEndpointsDetailTagsModel
-		if i < len(s.Tags) {
-			m = s.Tags[i]
-		}
-		values[i] = *m.flattenEndpointsDetailTags(ctx, ele, diags)
-	}
-
-	return values
 }

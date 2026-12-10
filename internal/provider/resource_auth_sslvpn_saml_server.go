@@ -55,7 +55,7 @@ func (r *resourceAuthSslvpnSamlServer) Metadata(ctx context.Context, req resourc
 
 func (r *resourceAuthSslvpnSamlServer) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "SSLVPN User SSO Resource API V2 for FortiSASE.",
+		MarkdownDescription: "SSL VPN User SSO Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,

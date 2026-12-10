@@ -13,6 +13,7 @@ Outbound Proxy Policy Resource API V2 for FortiSASE.
 ## Example Usage
 
 ```terraform
+# Enable SWG under Network -> Proxy configuration before creating this resource.
 # Note: Destroy this resource won't delete the cloned policy.
 resource "fortisase_security_outbound_proxy_policy_clone" "clone_example" {
   based_on    = "existing_proxy_policy_name" # The policy to clone from

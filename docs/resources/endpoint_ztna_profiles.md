@@ -44,7 +44,7 @@ resource "fortisase_endpoint_ztna_profile" "example" {
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Optional
 
@@ -70,7 +70,7 @@ Optional:
 - `mask` (String)
 - `name` (String)
 - `port` (String)
-- `redirect` (String) Application-level SAML external-browser redirect. Applies to EMS 7.4+. Omitted on earlier EMS, where redirect is per-gateway.
+- `redirect` (String) Application-level SAML external-browser redirect. Applies to Endpoint Management 7.4 or later. Omitted on earlier versions, where redirect is per-gateway.
 Supported values: enable, disable.
 - `uid` (String)
 
@@ -82,7 +82,7 @@ Optional:
 - `alias` (String)
 - `id` (Number)
 - `private_app_count` (Number)
-- `redirect` (String) Per-gateway SAML external-browser redirect. Applies to EMS versions below 7.4. Omitted on EMS 7.4+, where redirect is application-level.
+- `redirect` (String) Per-gateway SAML external-browser redirect. Applies to Endpoint Management versions below 7.4. Omitted on 7.4 or later, where redirect is application-level.
 Supported values: enable, disable.
 - `vip` (String)
 

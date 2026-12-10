@@ -3,17 +3,17 @@
 page_title: "fortisase_endpoint_mdm_integration Resource - fortisase"
 subcategory: "Endpoint"
 description: |-
-  MDM Integration Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+  MDM Integration Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 ---
 
 # fortisase_endpoint_mdm_integration (Resource)
 
-MDM Integration Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+MDM Integration Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 
 ## Example Usage
 
 ```terraform
-# This resource is available only with EMS 7.4.
+# This resource requires EMS >= 7.4.
 resource "fortisase_endpoint_mdm_integration" "example" {
   primary_key     = "$sase-global"
   enabled         = false

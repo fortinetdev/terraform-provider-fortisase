@@ -35,10 +35,11 @@ resource "fortisase_security_cert_remote_ca_cert" "remote_ca_cert" {
 ### Optional
 
 - `cert_name` (String)
-- `file_content` (String)
+- `file_content` (String) Base64-encoded certificate content, at most 64 KB.
 
 ### Read-Only
 
+- `additional_parameters` (Attributes) (see [below for nested schema](#nestedatt--additional_parameters))
 - `ftntid` (Number)
 - `id` (String) Identifier, required by Terraform, not configurable.
 - `issuer` (Attributes) (see [below for nested schema](#nestedatt--issuer))
@@ -51,6 +52,14 @@ resource "fortisase_security_cert_remote_ca_cert" "remote_ca_cert" {
 - `usages` (Attributes List) (see [below for nested schema](#nestedatt--usages))
 - `valid_from` (String)
 - `valid_to` (String)
+
+<a id="nestedatt--additional_parameters"></a>
+### Nested Schema for `additional_parameters`
+
+Read-Only:
+
+- `rotating` (Boolean) Whether the certificate rotates automatically.
+
 
 <a id="nestedatt--issuer"></a>
 ### Nested Schema for `issuer`

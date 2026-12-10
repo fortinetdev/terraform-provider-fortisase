@@ -86,7 +86,7 @@ func (r *resourceEndpointFssoProfile) Schema(ctx context.Context, req resource.S
 				Optional: true,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),

@@ -34,6 +34,8 @@ type resourceDemSpaApplication struct {
 type resourceDemSpaApplicationModel struct {
 	ID                  types.String  `tfsdk:"id"`
 	PrimaryKey          types.String  `tfsdk:"primary_key"`
+	HealthCheck         types.String  `tfsdk:"health_check"`
+	Hubs                types.Set     `tfsdk:"hubs"`
 	Server              types.String  `tfsdk:"server"`
 	LatencyThreshold    types.Float64 `tfsdk:"latency_threshold"`
 	JitterThreshold     types.Float64 `tfsdk:"jitter_threshold"`
@@ -62,17 +64,34 @@ func (r *resourceDemSpaApplication) Schema(ctx context.Context, req resource.Sch
 				Validators: []validator.String{
 					stringvalidatorwarning.LengthBetween(1, 35),
 				},
-				Required: true,
+				MarkdownDescription: "Deprecated: the row key is now the `healthCheck@server` composite. Still returned on GET for monitors created before 26.4.1, which are read-only. Planned for removal two releases after 26.4.1.\nLength between 1 and 35.",
+				Computed:            true,
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
+			"health_check": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidatorwarning.LengthBetween(1, 33),
+				},
+				MarkdownDescription: "With server and the '@' separator, the total must not exceed 35 characters, the health-check name limit. Commas are not allowed: the `monitorKeys` query parameter is comma-separated.\nLength between 1 and 33.",
+				Computed:            true,
+				Optional:            true,
+			},
+			"hubs": schema.SetAttribute{
+				MarkdownDescription: "Empty means all hubs, including hubs added later.",
+				Computed:            true,
+				Optional:            true,
+				ElementType:         types.StringType,
+			},
 			"server": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.LengthBetween(1, 79),
+					stringvalidatorwarning.LengthBetween(1, 33),
 				},
-				Computed: true,
-				Optional: true,
+				MarkdownDescription: "With `healthCheck` and the '@' separator, the total must not exceed 35 characters, the health-check name limit.\nLength between 1 and 33.",
+				Computed:            true,
+				Optional:            true,
 			},
 			"latency_threshold": schema.Float64Attribute{
 				Validators: []validator.Float64{
@@ -364,6 +383,20 @@ func (m *resourceDemSpaApplicationModel) refreshDemSpaApplication(ctx context.Co
 		return diags
 	}
 
+	if v, ok := o["primaryKey"]; ok {
+		m.PrimaryKey = parseStringValue(v)
+	}
+
+	if v, ok := o["healthCheck"]; ok {
+		m.HealthCheck = parseStringValue(v)
+	}
+
+	if v, ok := o["hubs"]; ok {
+		m.Hubs = parseSetValue(ctx, v, types.StringType)
+	} else {
+		m.Hubs = types.SetNull(types.StringType)
+	}
+
 	if v, ok := o["server"]; ok {
 		m.Server = parseStringValue(v)
 	}
@@ -398,7 +431,18 @@ func (m *resourceDemSpaApplicationModel) refreshDemSpaApplication(ctx context.Co
 func (data *resourceDemSpaApplicationModel) getCreateObjectDemSpaApplication(ctx context.Context, diags *diag.Diagnostics) *map[string]interface{} {
 	result := make(map[string]interface{})
 	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
+		diags.AddWarning("\"primary_key\" is deprecated and may be removed in future.",
+			"It is recommended to recreate the resource without \"primary_key\" to avoid unexpected behavior in future.",
+		)
 		result["primaryKey"] = data.PrimaryKey.ValueString()
+	}
+
+	if !data.HealthCheck.IsNull() && !data.HealthCheck.IsUnknown() {
+		result["healthCheck"] = data.HealthCheck.ValueString()
+	}
+
+	if !data.Hubs.IsNull() && !data.Hubs.IsUnknown() {
+		result["hubs"] = expandSetToStringList(data.Hubs)
 	}
 
 	if !data.Server.IsNull() && !data.Server.IsUnknown() {
@@ -436,6 +480,14 @@ func (data *resourceDemSpaApplicationModel) getUpdateObjectDemSpaApplication(ctx
 	result := make(map[string]interface{})
 	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
 		result["primaryKey"] = data.PrimaryKey.ValueString()
+	}
+
+	if !data.HealthCheck.IsNull() && !data.HealthCheck.IsUnknown() {
+		result["healthCheck"] = data.HealthCheck.ValueString()
+	}
+
+	if !data.Hubs.IsNull() && !data.Hubs.IsUnknown() {
+		result["hubs"] = expandSetToStringList(data.Hubs)
 	}
 
 	if !data.Server.IsNull() && !data.Server.IsUnknown() {

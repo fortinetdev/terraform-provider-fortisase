@@ -23,9 +23,12 @@ data "fortisase_security_application_control_profile" "example" {
 
 ### Required
 
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
 - `primary_key` (String)
+
+### Optional
+
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 
 ### Read-Only
 
@@ -45,8 +48,8 @@ Read-Only:
 - `applications` (Attributes List) (see [below for nested schema](#nestedatt--controls--applications))
 - `categories` (Attributes List) Set the control action for a given application category. For the 'Proxy' category, the action cannot be set to 'block' if the linked profile group is referenced by a proxy policy. (see [below for nested schema](#nestedatt--controls--categories))
 - `ips_attributes` (Attributes List) (see [below for nested schema](#nestedatt--controls--ips_attributes))
-- `popularity` (Set of Number) Popularity level(s) with 1 being lowest and 5 being highest
-- `risk` (Set of Number) Risk level(s) with 1 being lowest and 5 being highest
+- `popularity` (Set of Number) Popularity levels, from 1 (lowest) to 5 (highest).
+- `risk` (Set of Number) Risk levels, from 1 (lowest) to 5 (highest).
 
 <a id="nestedatt--controls--applications"></a>
 ### Nested Schema for `controls.applications`

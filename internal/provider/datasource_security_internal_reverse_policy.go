@@ -31,13 +31,13 @@ type datasourceSecurityInternalReversePolicyModel struct {
 	Enabled      types.Bool                                                 `tfsdk:"enabled"`
 	Scope        types.String                                               `tfsdk:"scope"`
 	Sources      []datasourceSecurityInternalReversePolicySourcesModel      `tfsdk:"sources"`
+	Destinations []datasourceSecurityInternalReversePolicyDestinationsModel `tfsdk:"destinations"`
 	Services     []datasourceSecurityInternalReversePolicyServicesModel     `tfsdk:"services"`
 	Action       types.String                                               `tfsdk:"action"`
 	Schedule     *datasourceSecurityInternalReversePolicyScheduleModel      `tfsdk:"schedule"`
 	Comments     types.String                                               `tfsdk:"comments"`
 	ProfileGroup *datasourceSecurityInternalReversePolicyProfileGroupModel  `tfsdk:"profile_group"`
 	LogTraffic   types.String                                               `tfsdk:"log_traffic"`
-	Destinations []datasourceSecurityInternalReversePolicyDestinationsModel `tfsdk:"destinations"`
 }
 
 func (r *datasourceSecurityInternalReversePolicy) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -89,7 +89,24 @@ func (r *datasourceSecurityInternalReversePolicy) Schema(ctx context.Context, re
 						},
 						"datasource": schema.StringAttribute{
 							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds"),
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds", "infra/spac/apps"),
+							},
+							Computed: true,
+						},
+					},
+				},
+				Computed: true,
+			},
+			"destinations": schema.ListNestedAttribute{
+				MarkdownDescription: "Policy destinations. Under `scope=specify` this is the edge-device selection; under `scope=vpn-user` it narrows the matched agent users to those holding an address from the named IPAM profiles.",
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"primary_key": schema.StringAttribute{
+							Computed: true,
+						},
+						"datasource": schema.StringAttribute{
+							Validators: []validator.String{
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "infra/ssids", "infra/fortigates", "infra/extenders", "network/ipam-profiles"),
 							},
 							Computed: true,
 						},
@@ -145,22 +162,6 @@ func (r *datasourceSecurityInternalReversePolicy) Schema(ctx context.Context, re
 							},
 						},
 						Computed: true,
-					},
-				},
-				Computed: true,
-			},
-			"destinations": schema.ListNestedAttribute{
-				NestedObject: schema.NestedAttributeObject{
-					Attributes: map[string]schema.Attribute{
-						"primary_key": schema.StringAttribute{
-							Computed: true,
-						},
-						"datasource": schema.StringAttribute{
-							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "infra/ssids", "infra/fortigates", "infra/extenders"),
-							},
-							Computed: true,
-						},
 					},
 				},
 				Computed: true,
@@ -244,6 +245,10 @@ func (m *datasourceSecurityInternalReversePolicyModel) refreshSecurityInternalRe
 		m.Sources = m.flattenSecurityInternalReversePolicySourcesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["destinations"]; ok {
+		m.Destinations = m.flattenSecurityInternalReversePolicyDestinationsList(ctx, v, &diags)
+	}
+
 	if v, ok := o["services"]; ok {
 		m.Services = m.flattenSecurityInternalReversePolicyServicesList(ctx, v, &diags)
 	}
@@ -268,10 +273,6 @@ func (m *datasourceSecurityInternalReversePolicyModel) refreshSecurityInternalRe
 		m.LogTraffic = parseStringValue(v)
 	}
 
-	if v, ok := o["destinations"]; ok {
-		m.Destinations = m.flattenSecurityInternalReversePolicyDestinationsList(ctx, v, &diags)
-	}
-
 	return diags
 }
 
@@ -285,6 +286,11 @@ func (data *datasourceSecurityInternalReversePolicyModel) getURLObjectSecurityIn
 }
 
 type datasourceSecurityInternalReversePolicySourcesModel struct {
+	PrimaryKey types.String `tfsdk:"primary_key"`
+	Datasource types.String `tfsdk:"datasource"`
+}
+
+type datasourceSecurityInternalReversePolicyDestinationsModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -305,11 +311,6 @@ type datasourceSecurityInternalReversePolicyProfileGroupModel struct {
 }
 
 type datasourceSecurityInternalReversePolicyProfileGroupGroupModel struct {
-	PrimaryKey types.String `tfsdk:"primary_key"`
-	Datasource types.String `tfsdk:"datasource"`
-}
-
-type datasourceSecurityInternalReversePolicyDestinationsModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -360,6 +361,57 @@ func (s *datasourceSecurityInternalReversePolicyModel) flattenSecurityInternalRe
 			m = s.Sources[i]
 		}
 		values[i] = *m.flattenSecurityInternalReversePolicySources(ctx, ele, diags)
+	}
+
+	return values
+}
+
+func (m *datasourceSecurityInternalReversePolicyDestinationsModel) flattenSecurityInternalReversePolicyDestinations(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityInternalReversePolicyDestinationsModel {
+	if input == nil {
+		return &datasourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+	if m == nil {
+		m = &datasourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["primaryKey"]; ok {
+		m.PrimaryKey = parseStringValue(v)
+	}
+
+	if v, ok := o["datasource"]; ok {
+		m.Datasource = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (s *datasourceSecurityInternalReversePolicyModel) flattenSecurityInternalReversePolicyDestinationsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceSecurityInternalReversePolicyDestinationsModel {
+	if o == nil {
+		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	var l []interface{}
+	switch v := o.(type) {
+	case []interface{}:
+		l = v
+	case map[string]interface{}:
+		l = []interface{}{v}
+	default:
+		diags.AddError("Argument destinations is not type of []interface{}.", "")
+		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	if len(l) == 0 || l[0] == nil {
+		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	values := make([]datasourceSecurityInternalReversePolicyDestinationsModel, len(l))
+	for i, ele := range l {
+		var m datasourceSecurityInternalReversePolicyDestinationsModel
+		if i < len(s.Destinations) {
+			m = s.Destinations[i]
+		}
+		values[i] = *m.flattenSecurityInternalReversePolicyDestinations(ctx, ele, diags)
 	}
 
 	return values
@@ -471,55 +523,4 @@ func (m *datasourceSecurityInternalReversePolicyProfileGroupGroupModel) flattenS
 	}
 
 	return m
-}
-
-func (m *datasourceSecurityInternalReversePolicyDestinationsModel) flattenSecurityInternalReversePolicyDestinations(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityInternalReversePolicyDestinationsModel {
-	if input == nil {
-		return &datasourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-	if m == nil {
-		m = &datasourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-	o := input.(map[string]interface{})
-	if v, ok := o["primaryKey"]; ok {
-		m.PrimaryKey = parseStringValue(v)
-	}
-
-	if v, ok := o["datasource"]; ok {
-		m.Datasource = parseStringValue(v)
-	}
-
-	return m
-}
-
-func (s *datasourceSecurityInternalReversePolicyModel) flattenSecurityInternalReversePolicyDestinationsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceSecurityInternalReversePolicyDestinationsModel {
-	if o == nil {
-		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	var l []interface{}
-	switch v := o.(type) {
-	case []interface{}:
-		l = v
-	case map[string]interface{}:
-		l = []interface{}{v}
-	default:
-		diags.AddError("Argument destinations is not type of []interface{}.", "")
-		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	if len(l) == 0 || l[0] == nil {
-		return []datasourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	values := make([]datasourceSecurityInternalReversePolicyDestinationsModel, len(l))
-	for i, ele := range l {
-		var m datasourceSecurityInternalReversePolicyDestinationsModel
-		if i < len(s.Destinations) {
-			m = s.Destinations[i]
-		}
-		values[i] = *m.flattenSecurityInternalReversePolicyDestinations(ctx, ele, diags)
-	}
-
-	return values
 }

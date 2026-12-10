@@ -27,17 +27,18 @@ type datasourceSecurityEndpointToEndpointPolicy struct {
 
 // datasourceSecurityEndpointToEndpointPolicyModel describes the datasource data model.
 type datasourceSecurityEndpointToEndpointPolicyModel struct {
-	PrimaryKey   types.String                                                 `tfsdk:"primary_key"`
-	Enabled      types.Bool                                                   `tfsdk:"enabled"`
-	Users        []datasourceSecurityEndpointToEndpointPolicyUsersModel       `tfsdk:"users"`
-	Sources      []datasourceSecurityEndpointToEndpointPolicySourcesModel     `tfsdk:"sources"`
-	Services     []datasourceSecurityEndpointToEndpointPolicyServicesModel    `tfsdk:"services"`
-	Action       types.String                                                 `tfsdk:"action"`
-	Schedule     *datasourceSecurityEndpointToEndpointPolicyScheduleModel     `tfsdk:"schedule"`
-	Comments     types.String                                                 `tfsdk:"comments"`
-	ProfileGroup *datasourceSecurityEndpointToEndpointPolicyProfileGroupModel `tfsdk:"profile_group"`
-	LogTraffic   types.String                                                 `tfsdk:"log_traffic"`
-	NatEnabled   types.Bool                                                   `tfsdk:"nat_enabled"`
+	PrimaryKey   types.String                                                  `tfsdk:"primary_key"`
+	Enabled      types.Bool                                                    `tfsdk:"enabled"`
+	Users        []datasourceSecurityEndpointToEndpointPolicyUsersModel        `tfsdk:"users"`
+	Sources      []datasourceSecurityEndpointToEndpointPolicySourcesModel      `tfsdk:"sources"`
+	Destinations []datasourceSecurityEndpointToEndpointPolicyDestinationsModel `tfsdk:"destinations"`
+	Services     []datasourceSecurityEndpointToEndpointPolicyServicesModel     `tfsdk:"services"`
+	Action       types.String                                                  `tfsdk:"action"`
+	Schedule     *datasourceSecurityEndpointToEndpointPolicyScheduleModel      `tfsdk:"schedule"`
+	Comments     types.String                                                  `tfsdk:"comments"`
+	ProfileGroup *datasourceSecurityEndpointToEndpointPolicyProfileGroupModel  `tfsdk:"profile_group"`
+	LogTraffic   types.String                                                  `tfsdk:"log_traffic"`
+	NatEnabled   types.Bool                                                    `tfsdk:"nat_enabled"`
 }
 
 func (r *datasourceSecurityEndpointToEndpointPolicy) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -103,7 +104,24 @@ func (r *datasourceSecurityEndpointToEndpointPolicy) Schema(ctx context.Context,
 						},
 						"datasource": schema.StringAttribute{
 							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("endpoint/ztna-tags", "endpoint/ztna-tag-rules"),
+								stringvalidatorwarning.OneOf("endpoint/ztna-tags", "endpoint/ztna-tag-rules", "network/ipam-profiles"),
+							},
+							Computed: true,
+						},
+					},
+				},
+				Computed: true,
+			},
+			"destinations": schema.ListNestedAttribute{
+				MarkdownDescription: "Restricts the destination agent users to those holding an address from the named IPAM profiles. Omit or leave empty to match all agent users.",
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"primary_key": schema.StringAttribute{
+							Computed: true,
+						},
+						"datasource": schema.StringAttribute{
+							Validators: []validator.String{
+								stringvalidatorwarning.OneOf("network/ipam-profiles"),
 							},
 							Computed: true,
 						},
@@ -242,6 +260,10 @@ func (m *datasourceSecurityEndpointToEndpointPolicyModel) refreshSecurityEndpoin
 		m.Sources = m.flattenSecurityEndpointToEndpointPolicySourcesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["destinations"]; ok {
+		m.Destinations = m.flattenSecurityEndpointToEndpointPolicyDestinationsList(ctx, v, &diags)
+	}
+
 	if v, ok := o["services"]; ok {
 		m.Services = m.flattenSecurityEndpointToEndpointPolicyServicesList(ctx, v, &diags)
 	}
@@ -288,6 +310,11 @@ type datasourceSecurityEndpointToEndpointPolicyUsersModel struct {
 }
 
 type datasourceSecurityEndpointToEndpointPolicySourcesModel struct {
+	PrimaryKey types.String `tfsdk:"primary_key"`
+	Datasource types.String `tfsdk:"datasource"`
+}
+
+type datasourceSecurityEndpointToEndpointPolicyDestinationsModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -409,6 +436,57 @@ func (s *datasourceSecurityEndpointToEndpointPolicyModel) flattenSecurityEndpoin
 			m = s.Sources[i]
 		}
 		values[i] = *m.flattenSecurityEndpointToEndpointPolicySources(ctx, ele, diags)
+	}
+
+	return values
+}
+
+func (m *datasourceSecurityEndpointToEndpointPolicyDestinationsModel) flattenSecurityEndpointToEndpointPolicyDestinations(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityEndpointToEndpointPolicyDestinationsModel {
+	if input == nil {
+		return &datasourceSecurityEndpointToEndpointPolicyDestinationsModel{}
+	}
+	if m == nil {
+		m = &datasourceSecurityEndpointToEndpointPolicyDestinationsModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["primaryKey"]; ok {
+		m.PrimaryKey = parseStringValue(v)
+	}
+
+	if v, ok := o["datasource"]; ok {
+		m.Datasource = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (s *datasourceSecurityEndpointToEndpointPolicyModel) flattenSecurityEndpointToEndpointPolicyDestinationsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []datasourceSecurityEndpointToEndpointPolicyDestinationsModel {
+	if o == nil {
+		return []datasourceSecurityEndpointToEndpointPolicyDestinationsModel{}
+	}
+
+	var l []interface{}
+	switch v := o.(type) {
+	case []interface{}:
+		l = v
+	case map[string]interface{}:
+		l = []interface{}{v}
+	default:
+		diags.AddError("Argument destinations is not type of []interface{}.", "")
+		return []datasourceSecurityEndpointToEndpointPolicyDestinationsModel{}
+	}
+
+	if len(l) == 0 || l[0] == nil {
+		return []datasourceSecurityEndpointToEndpointPolicyDestinationsModel{}
+	}
+
+	values := make([]datasourceSecurityEndpointToEndpointPolicyDestinationsModel, len(l))
+	for i, ele := range l {
+		var m datasourceSecurityEndpointToEndpointPolicyDestinationsModel
+		if i < len(s.Destinations) {
+			m = s.Destinations[i]
+		}
+		values[i] = *m.flattenSecurityEndpointToEndpointPolicyDestinations(ctx, ele, diags)
 	}
 
 	return values

@@ -31,23 +31,24 @@ type resourceSecurityCertLocalCert struct {
 
 // resourceSecurityCertLocalCertModel describes the resource data model.
 type resourceSecurityCertLocalCertModel struct {
-	ID             types.String                               `tfsdk:"id"`
-	Ftntid         types.Float64                              `tfsdk:"ftntid"`
-	Name           types.String                               `tfsdk:"name"`
-	PrimaryKey     types.String                               `tfsdk:"primary_key"`
-	Type           types.String                               `tfsdk:"type"`
-	Source         types.String                               `tfsdk:"source"`
-	Issuer         *resourceSecurityCertLocalCertIssuerModel  `tfsdk:"issuer"`
-	Subject        *resourceSecurityCertLocalCertSubjectModel `tfsdk:"subject"`
-	ValidFrom      types.String                               `tfsdk:"valid_from"`
-	ValidTo        types.String                               `tfsdk:"valid_to"`
-	SerialNumber   types.String                               `tfsdk:"serial_number"`
-	Usages         []resourceSecurityCertLocalCertUsagesModel `tfsdk:"usages"`
-	Format         types.String                               `tfsdk:"format"`
-	CertName       types.String                               `tfsdk:"cert_name"`
-	Password       types.String                               `tfsdk:"password"`
-	FileContent    types.String                               `tfsdk:"file_content"`
-	KeyFileContent types.String                               `tfsdk:"key_file_content"`
+	ID                   types.String                                            `tfsdk:"id"`
+	Ftntid               types.Float64                                           `tfsdk:"ftntid"`
+	Name                 types.String                                            `tfsdk:"name"`
+	PrimaryKey           types.String                                            `tfsdk:"primary_key"`
+	Type                 types.String                                            `tfsdk:"type"`
+	Source               types.String                                            `tfsdk:"source"`
+	Issuer               *resourceSecurityCertLocalCertIssuerModel               `tfsdk:"issuer"`
+	Subject              *resourceSecurityCertLocalCertSubjectModel              `tfsdk:"subject"`
+	ValidFrom            types.String                                            `tfsdk:"valid_from"`
+	ValidTo              types.String                                            `tfsdk:"valid_to"`
+	SerialNumber         types.String                                            `tfsdk:"serial_number"`
+	Usages               []resourceSecurityCertLocalCertUsagesModel              `tfsdk:"usages"`
+	AdditionalParameters *resourceSecurityCertLocalCertAdditionalParametersModel `tfsdk:"additional_parameters"`
+	Format               types.String                                            `tfsdk:"format"`
+	CertName             types.String                                            `tfsdk:"cert_name"`
+	Password             types.String                                            `tfsdk:"password"`
+	FileContent          types.String                                            `tfsdk:"file_content"`
+	KeyFileContent       types.String                                            `tfsdk:"key_file_content"`
 }
 
 func (r *resourceSecurityCertLocalCert) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -77,7 +78,7 @@ func (r *resourceSecurityCertLocalCert) Schema(ctx context.Context, req resource
 			},
 			"type": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("local-cer", "emote-ca"),
+					stringvalidatorwarning.OneOf("local-cer", "remote-ca"),
 				},
 				Computed: true,
 			},
@@ -94,31 +95,42 @@ func (r *resourceSecurityCertLocalCert) Schema(ctx context.Context, req resource
 				Computed: true,
 			},
 			"format": schema.StringAttribute{
-				Optional: true,
+				Validators: []validator.String{
+					stringvalidatorwarning.OneOf("regular", "pkcs12"),
+				},
+				MarkdownDescription: "`pkcs12` requires `password`; omitting it fails with 500.\nSupported values: regular, pkcs12.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"cert_name": schema.StringAttribute{
-				Optional: true,
+				Validators: []validator.String{
+					stringvalidatorwarning.LengthAtMost(35),
+				},
+				MarkdownDescription: "Must not contain any of `<`, `>`, `(`, `)`, `#`, `\"` or `'`.\nLength at most 35.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"password": schema.StringAttribute{
-				Optional: true,
+				MarkdownDescription: "Required when `format` is `pkcs12`.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"file_content": schema.StringAttribute{
-				Optional: true,
+				MarkdownDescription: "Base64-encoded certificate content, at most 64 KB.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"key_file_content": schema.StringAttribute{
-				Optional: true,
+				MarkdownDescription: "Base64-encoded private key, at most 64 KB.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -184,6 +196,15 @@ func (r *resourceSecurityCertLocalCert) Schema(ctx context.Context, req resource
 						"count": schema.Float64Attribute{
 							Computed: true,
 						},
+					},
+				},
+				Computed: true,
+			},
+			"additional_parameters": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"rotating": schema.BoolAttribute{
+						MarkdownDescription: "Whether the certificate rotates automatically.",
+						Computed:            true,
 					},
 				},
 				Computed: true,
@@ -427,6 +448,10 @@ func (m *resourceSecurityCertLocalCertModel) refreshSecurityCertLocalCert(ctx co
 		m.Usages = m.flattenSecurityCertLocalCertUsagesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["additionalParameters"]; ok {
+		m.AdditionalParameters = m.AdditionalParameters.flattenSecurityCertLocalCertAdditionalParameters(ctx, v, &diags)
+	}
+
 	return diags
 }
 
@@ -545,6 +570,10 @@ type resourceSecurityCertLocalCertSubjectModel struct {
 type resourceSecurityCertLocalCertUsagesModel struct {
 	Type  types.String  `tfsdk:"type"`
 	Count types.Float64 `tfsdk:"count"`
+}
+
+type resourceSecurityCertLocalCertAdditionalParametersModel struct {
+	Rotating types.Bool `tfsdk:"rotating"`
 }
 
 func (m *resourceSecurityCertLocalCertIssuerModel) flattenSecurityCertLocalCertIssuer(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityCertLocalCertIssuerModel {
@@ -676,6 +705,21 @@ func (s *resourceSecurityCertLocalCertModel) flattenSecurityCertLocalCertUsagesL
 	return values
 }
 
+func (m *resourceSecurityCertLocalCertAdditionalParametersModel) flattenSecurityCertLocalCertAdditionalParameters(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityCertLocalCertAdditionalParametersModel {
+	if input == nil {
+		return &resourceSecurityCertLocalCertAdditionalParametersModel{}
+	}
+	if m == nil {
+		m = &resourceSecurityCertLocalCertAdditionalParametersModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["rotating"]; ok {
+		m.Rotating = parseBoolValue(v)
+	}
+
+	return m
+}
+
 func (data *resourceSecurityCertLocalCertIssuerModel) expandSecurityCertLocalCertIssuer(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
 	result := make(map[string]interface{})
 
@@ -699,5 +743,11 @@ func (s *resourceSecurityCertLocalCertModel) expandSecurityCertLocalCertUsagesLi
 	for i, item := range l {
 		result[i] = item.expandSecurityCertLocalCertUsages(ctx, diags)
 	}
+	return result
+}
+
+func (data *resourceSecurityCertLocalCertAdditionalParametersModel) expandSecurityCertLocalCertAdditionalParameters(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
+	result := make(map[string]interface{})
+
 	return result
 }

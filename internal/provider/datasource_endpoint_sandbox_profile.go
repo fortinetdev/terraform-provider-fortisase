@@ -57,7 +57,7 @@ func (r *datasourceEndpointSandboxProfile) Schema(ctx context.Context, req datas
 				Computed: true,
 			},
 			"notification_type": schema.Float64Attribute{
-				MarkdownDescription: "Integer representing how notifications should be handled on FortiSandbox file submission. 0 - display notification balloon when malware is detected in a submission. 1 - display a popup for all file submissions.",
+				MarkdownDescription: "Integer representing how notifications should be handled on FortiSandbox file submission. 0: display a notification balloon when malware is detected in a submission. 1: display a popup for all file submissions.",
 				Computed:            true,
 			},
 			"timeout_awaiting_sandbox_results": schema.Float64Attribute{
@@ -100,7 +100,7 @@ func (r *datasourceEndpointSandboxProfile) Schema(ctx context.Context, req datas
 				Computed: true,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 			},
 			"file_submission_options": schema.SingleNestedAttribute{

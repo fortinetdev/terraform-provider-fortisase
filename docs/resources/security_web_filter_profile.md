@@ -106,8 +106,8 @@ resource "fortisase_network_host" "header_destination" {
 
 - `block_invalid_url` (String)
 - `content_filters` (Attributes List) (see [below for nested schema](#nestedatt--content_filters))
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `enforce_safe_search` (String)
 - `fortiguard_filters` (Attributes List) (see [below for nested schema](#nestedatt--fortiguard_filters))
 - `fortiguard_local_category_filters` (Attributes List) (see [below for nested schema](#nestedatt--fortiguard_local_category_filters))

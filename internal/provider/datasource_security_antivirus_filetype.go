@@ -35,7 +35,7 @@ func (r *datasourceSecurityAntivirusFiletype) Metadata(ctx context.Context, req 
 
 func (r *datasourceSecurityAntivirusFiletype) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "AntiVirus File Type Resource API V2 for FortiSASE.",
+		MarkdownDescription: "Antivirus File Type Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Required: true,

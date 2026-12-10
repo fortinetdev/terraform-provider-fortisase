@@ -1,3 +1,4 @@
+# Enable SWG under Network -> Proxy configuration before creating this resource.
 # GUI: Security -> Proxy policies
 resource "fortisase_security_outbound_proxy_policy" "example" {
   primary_key = "outbound_proxy_name"
@@ -22,7 +23,7 @@ resource "fortisase_security_outbound_proxy_policy" "example" {
   sources = [
     # {
     #   primary_key = "existing_tag_rule_name"
-    #   datasource  = "endpoint/ztna-tag-rules" # EMS 7.4; for EMS 7.2, use "endpoint/ztna-tags" and the tag's primary key.
+    #   datasource  = "endpoint/ztna-tag-rules" # EMS >= 7.4; for EMS < 7.4, use "endpoint/ztna-tags" and the tag's primary key.
     # }
   ]
 

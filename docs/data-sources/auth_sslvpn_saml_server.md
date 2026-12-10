@@ -3,12 +3,12 @@
 page_title: "fortisase_auth_sslvpn_saml_server Data Source - fortisase"
 subcategory: "Autentication"
 description: |-
-  SSLVPN User SSO Resource API V2 for FortiSASE.
+  SSL VPN User SSO Resource API V2 for FortiSASE.
 ---
 
 # fortisase_auth_sslvpn_saml_server (Data Source)
 
-SSLVPN User SSO Resource API V2 for FortiSASE.
+SSL VPN User SSO Resource API V2 for FortiSASE.
 
 ## Example Usage
 

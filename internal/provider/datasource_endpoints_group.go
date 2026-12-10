@@ -43,11 +43,11 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 		MarkdownDescription: "Endpoint Domain monitor API for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"guid": schema.StringAttribute{
-				MarkdownDescription: "UID of the group to expand to find child groups.",
+				MarkdownDescription: "GUID of the group whose child groups to return.",
 				Optional:            true,
 			},
 			"offset": schema.Float64Attribute{
-				MarkdownDescription: "Specifies the starting position of AD groups. Based on this the results will be seperated in AD groups and non AD groups, with AD groups containing a \"total\" count.",
+				MarkdownDescription: "Specifies the starting position of the groups. The response separates AD groups from non-AD groups and includes a total for the AD groups; every group returned here is an AD group, so the non-AD group list is empty.",
 				Optional:            true,
 			},
 			"primary_key": schema.StringAttribute{
@@ -63,7 +63,7 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
 								"id": schema.Float64Attribute{
-									MarkdownDescription: "Id of the group.",
+									MarkdownDescription: "ID of the group.",
 									Computed:            true,
 								},
 								"name": schema.StringAttribute{
@@ -71,11 +71,11 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 									Computed:            true,
 								},
 								"parent_id": schema.Float64Attribute{
-									MarkdownDescription: "Parent id of the group.",
+									MarkdownDescription: "Parent ID of the group.",
 									Computed:            true,
 								},
 								"guid": schema.StringAttribute{
-									MarkdownDescription: "UID of the group.",
+									MarkdownDescription: "GUID of the group.",
 									Computed:            true,
 								},
 								"path": schema.StringAttribute{
@@ -83,22 +83,22 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 									Computed:            true,
 								},
 								"has_child": schema.BoolAttribute{
-									MarkdownDescription: "Indicate if the group has child or not.",
+									MarkdownDescription: "Whether the group has child groups.",
 									Computed:            true,
 								},
 								"is_custom_group": schema.BoolAttribute{
-									MarkdownDescription: "Indicate if the group is custom group or not.",
+									MarkdownDescription: "Whether the group is a custom group.",
 									Computed:            true,
 								},
 								"domain_type": schema.StringAttribute{
 									Validators: []validator.String{
 										stringvalidatorwarning.OneOf("azure", "adfs"),
 									},
-									MarkdownDescription: "Type of the endpint/domains entry the group belongs to.\nSupported values: azure, adfs.",
+									MarkdownDescription: "Type of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.\nSupported values: azure, adfs.",
 									Computed:            true,
 								},
 								"domain": schema.SingleNestedAttribute{
-									MarkdownDescription: "Reference of the endpoint/domains entry the group belongs to.",
+									MarkdownDescription: "Reference of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.",
 									Attributes: map[string]schema.Attribute{
 										"primary_key": schema.StringAttribute{
 											Computed: true,
@@ -126,7 +126,7 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
 								"id": schema.Float64Attribute{
-									MarkdownDescription: "Id of the group.",
+									MarkdownDescription: "ID of the group.",
 									Computed:            true,
 								},
 								"name": schema.StringAttribute{
@@ -134,11 +134,11 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 									Computed:            true,
 								},
 								"parent_id": schema.Float64Attribute{
-									MarkdownDescription: "Parent id of the group.",
+									MarkdownDescription: "Parent ID of the group.",
 									Computed:            true,
 								},
 								"guid": schema.StringAttribute{
-									MarkdownDescription: "UID of the group.",
+									MarkdownDescription: "GUID of the group.",
 									Computed:            true,
 								},
 								"path": schema.StringAttribute{
@@ -146,22 +146,22 @@ func (r *datasourceEndpointsGroup) Schema(ctx context.Context, req datasource.Sc
 									Computed:            true,
 								},
 								"has_child": schema.BoolAttribute{
-									MarkdownDescription: "Indicate if the group has child or not.",
+									MarkdownDescription: "Whether the group has child groups.",
 									Computed:            true,
 								},
 								"is_custom_group": schema.BoolAttribute{
-									MarkdownDescription: "Indicate if the group is custom group or not.",
+									MarkdownDescription: "Whether the group is a custom group.",
 									Computed:            true,
 								},
 								"domain_type": schema.StringAttribute{
 									Validators: []validator.String{
 										stringvalidatorwarning.OneOf("azure", "adfs"),
 									},
-									MarkdownDescription: "Type of the endpint/domains entry the group belongs to.\nSupported values: azure, adfs.",
+									MarkdownDescription: "Type of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.\nSupported values: azure, adfs.",
 									Computed:            true,
 								},
 								"domain": schema.SingleNestedAttribute{
-									MarkdownDescription: "Reference of the endpoint/domains entry the group belongs to.",
+									MarkdownDescription: "Reference of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.",
 									Attributes: map[string]schema.Attribute{
 										"primary_key": schema.StringAttribute{
 											Computed: true,

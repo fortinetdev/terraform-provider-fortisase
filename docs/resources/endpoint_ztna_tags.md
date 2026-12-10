@@ -3,19 +3,20 @@
 page_title: "fortisase_endpoint_ztna_tags Resource - fortisase"
 subcategory: "Endpoint"
 description: |-
-  ZTNA Tag Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.2.
+  ZTNA Tag Resource API V2 for FortiSASE. This resource requires an Endpoint Management version earlier than 7.4.
   fortisase_endpoint_ztna_tags is deprecated. Please use fortisase_endpoint_ztna_tag instead.
 ---
 
 # fortisase_endpoint_ztna_tags (Resource)
 
-ZTNA Tag Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.2.
+ZTNA Tag Resource API V2 for FortiSASE. This resource requires an Endpoint Management version earlier than 7.4.
 fortisase_endpoint_ztna_tags is deprecated. Please use fortisase_endpoint_ztna_tag instead.
 
 ## Example Usage
 
 ```terraform
-# This resource is only available for EMS 7.2
+# For EMS >= 7.4, use fortisase_endpoint_ztna_tag_rule instead.
+# This resource requires EMS < 7.4.
 resource "fortisase_endpoint_ztna_tag" "ztna_tag" {
   primary_key = "tag_primary_key"
 }

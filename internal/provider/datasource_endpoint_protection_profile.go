@@ -73,7 +73,7 @@ func (r *datasourceEndpointProtectionProfile) Schema(ctx context.Context, req da
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("enable", "disable"),
 				},
-				MarkdownDescription: "Deprecated by PMDB 42138. Replaced by the finer-grained scanOnRegistration, scanOnOsUpdate, and scanOnSignatureUpdate fields; the fetch layer keeps emitting this as the OR of the three replacements for backward compatibility.\nSupported values: enable, disable.",
+				MarkdownDescription: "Deprecated. Use `scanOnRegistration`, `scanOnOsUpdate` and `scanOnSignatureUpdate` instead. On GET it is `enable` when any of the three is enabled.\nSupported values: enable, disable.",
 				Computed:            true,
 			},
 			"scan_on_registration": schema.StringAttribute{
@@ -141,7 +141,7 @@ func (r *datasourceEndpointProtectionProfile) Schema(ctx context.Context, req da
 				ElementType: types.StringType,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 			},
 			"rules": schema.ListNestedAttribute{

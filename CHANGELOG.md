@@ -1,4 +1,31 @@
-## 1.6.0 (Unreleased)
+## 1.7.0 (Unreleased)
+
+## 1.6.0 (December 9, 2026)
+
+FEATURES:
+- **New Resource:** `fortisase_network_ipam_profile`; Use resource `fortisase_network_ipam_profile` to configure IPAM on FortiSASE 7.6. For FortiSASE 7.4, use resource `fortisase_infra_ipam_setting`;
+
+- **New Data Source:** `fortisase_network_ipam_profile`;
+- **New Data Source:** `fortisase_network_internet_service`;
+
+
+IMPROVEMENTS:
+- Adopt the schema of FortiSASE API 26.4.1;
+- Profile data sources: Make the `direction` parameter optional;
+- Resource `fortisase_private_access_service_connection`: Fix `region_cost` serialization;
+- Resource and data source `fortisase_dem_spa_application`: Add `health_check` and `hubs`; reduce the `server` length limit from 79 to 33 characters. The resource's deprecated `primary_key` is now optional;
+- Resource and data source `fortisase_endpoint_connection_profile`: Add IPsec tunnel configuration references, `network_id`, and `prevent_multi_user_sessions`;
+- Resource and data source `fortisase_private_access_network_configuration`: Add `hub_solution`, `remote_asn`, and `spac_bgp_router_ids_subnet`; add resource-only `multi_as`;
+- Resource and data source `fortisase_private_access_service_connection`: Add managed hub fields under `common_config` and the `resetting` configuration state;
+- Resources and data sources `fortisase_security_cert_local_cert` and `fortisase_security_cert_remote_ca_cert`: Expose automatic certificate rotation status through `additional_parameters.rotating`;
+- Resource `fortisase_security_cert_local_cert`: Warn about unsupported formats (expected `regular` or `pkcs12`) and certificate names longer than 35 characters;
+- Resource and data source `fortisase_security_dlp_file_pattern`: Support additional file types;
+- Resource and data source `fortisase_security_endpoint_to_endpoint_policy`: Add IPAM profile references to `sources` and new `destinations`;
+- Resources and data sources `fortisase_security_internal_policy` and `fortisase_security_internal_reverse_policy`: Support SPA application and IPAM profile references;
+- Resource `fortisase_security_web_filter_profile`: Deprecate `content_filters.lang`; existing configurations remain accepted with a warning;
+- Data sources `fortisase_endpoints_detail` and `fortisase_endpoints_client_user_detail`: Add endpoint, component, version, and classification fields; replace `tags` with `classification_tags` and `compliance_verification_tags`; change `is_excluded` and `is_quarantined` from Boolean to Number;
+- Data source `fortisase_endpoints_endpoints_with_software`: Add filtering, pagination, and sorting parameters;
+
 
 ## 1.5.0 (October 29, 2026)
 

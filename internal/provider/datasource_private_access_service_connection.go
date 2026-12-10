@@ -47,81 +47,81 @@ func (r *datasourcePrivateAccessServiceConnection) Schema(ctx context.Context, r
 		MarkdownDescription: "Secure Private Access Resource API for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"ftntid": schema.StringAttribute{
-				MarkdownDescription: "unique id for service connection",
+				MarkdownDescription: "Unique ID of the service connection.",
 				Computed:            true,
 			},
 			"type": schema.StringAttribute{
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("overlay", "loopback"),
 				},
-				MarkdownDescription: "BGP Routing Design. Must be same as network configuration.\nSupported values: overlay, loopback.",
+				MarkdownDescription: "BGP routing design. Must match the network configuration.\nSupported values: overlay, loopback.",
 				Computed:            true,
 			},
 			"config_state": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("success", "failed", "creating", "updating", "deleting"),
+					stringvalidatorwarning.OneOf("success", "failed", "creating", "updating", "deleting", "resetting"),
 				},
-				MarkdownDescription: "Configuration state of service connection.\nSupported values: success, failed, creating, updating, deleting.",
+				MarkdownDescription: "Configuration state of service connection. `resetting` while a reset is running.\nSupported values: success, failed, creating, updating, deleting, resetting.",
 				Computed:            true,
 			},
 			"seq_num": schema.Float64Attribute{
-				MarkdownDescription: "sequential unique number for service connection",
+				MarkdownDescription: "Sequence number of the service connection, unique per tenant.",
 				Computed:            true,
 			},
 			"failed_message": schema.StringAttribute{
-				MarkdownDescription: "failure message while config service connection",
+				MarkdownDescription: "Failure message from configuring the service connection.",
 				Computed:            true,
 			},
 			"service_connection_id": schema.StringAttribute{
-				MarkdownDescription: "the unique uuid for service connection",
+				MarkdownDescription: "The UUID of the service connection.",
 				Required:            true,
 			},
 			"config": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"alias": schema.StringAttribute{
-						MarkdownDescription: "alias for serivce connection",
+						MarkdownDescription: "Alias for the service connection.",
 						Computed:            true,
 					},
 					"auth": schema.StringAttribute{
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("pki", "psk"),
 						},
-						MarkdownDescription: "IPSEC authentication method.\nSupported values: pki, psk.",
+						MarkdownDescription: "IPsec authentication method.\nSupported values: pki, psk.",
 						Computed:            true,
 					},
 					"bgp_peer_ip": schema.StringAttribute{
-						MarkdownDescription: "BGP Routing Peer IP.",
+						MarkdownDescription: "BGP peer IP.",
 						Computed:            true,
 					},
 					"ipsec_cert_name": schema.StringAttribute{
-						MarkdownDescription: "the name of IPSEC authentication certificate that uploaded to SASE",
+						MarkdownDescription: "Name of the IPsec authentication certificate uploaded to FortiSASE.",
 						Computed:            true,
 					},
 					"ipsec_ike_version": schema.StringAttribute{
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("2"),
 						},
-						MarkdownDescription: "IKE version for IPSEC.\nSupported values: 2.",
+						MarkdownDescription: "IKE version for IPsec.\nSupported values: 2.",
 						Computed:            true,
 					},
 					"ipsec_peer_name": schema.StringAttribute{
-						MarkdownDescription: "Peer PKI user name that created on SASE for IPSEC authentication",
+						MarkdownDescription: "Name of the peer PKI user created on FortiSASE for IPsec authentication.",
 						Computed:            true,
 					},
 					"ipsec_remote_gw": schema.StringAttribute{
-						MarkdownDescription: "IPSEC Remote Gateway IP",
+						MarkdownDescription: "IPsec remote gateway IP.",
 						Computed:            true,
 					},
 					"overlay_network_id": schema.StringAttribute{
-						MarkdownDescription: "integer id for overlay",
+						MarkdownDescription: "Integer ID of the overlay.",
 						Computed:            true,
 					},
 					"route_map_tag": schema.StringAttribute{
-						MarkdownDescription: "route map tag",
+						MarkdownDescription: "Route map tag.",
 						Computed:            true,
 					},
 					"region_cost": schema.MapAttribute{
-						MarkdownDescription: "cost value to determine the priority of SASE spokes",
+						MarkdownDescription: "Cost value that sets the priority of each FortiSASE spoke.",
 						Computed:            true,
 						ElementType:         types.Int64Type,
 					},
@@ -129,41 +129,41 @@ func (r *datasourcePrivateAccessServiceConnection) Schema(ctx context.Context, r
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
 								"id": schema.StringAttribute{
-									MarkdownDescription: "unique id for additional IPsec overlays.",
+									MarkdownDescription: "Unique ID of the additional IPsec overlay.",
 									Computed:            true,
 								},
 								"alias": schema.StringAttribute{
-									MarkdownDescription: "alias for serivce connection additional overlay",
+									MarkdownDescription: "Alias for the additional overlay of the service connection.",
 									Computed:            true,
 								},
 								"auth": schema.StringAttribute{
 									Validators: []validator.String{
 										stringvalidatorwarning.OneOf("pki", "psk"),
 									},
-									MarkdownDescription: "IPSEC authentication method.\nSupported values: pki, psk.",
+									MarkdownDescription: "IPsec authentication method.\nSupported values: pki, psk.",
 									Computed:            true,
 								},
 								"ipsec_cert_name": schema.StringAttribute{
-									MarkdownDescription: "the name of IPSEC authentication certificate that uploaded to SASE",
+									MarkdownDescription: "Name of the IPsec authentication certificate uploaded to FortiSASE.",
 									Computed:            true,
 								},
 								"ipsec_ike_version": schema.StringAttribute{
 									Validators: []validator.String{
 										stringvalidatorwarning.OneOf("2"),
 									},
-									MarkdownDescription: "IKE version for IPSEC.\nSupported values: 2.",
+									MarkdownDescription: "IKE version for IPsec.\nSupported values: 2.",
 									Computed:            true,
 								},
 								"ipsec_peer_name": schema.StringAttribute{
-									MarkdownDescription: "Peer PKI user name that created on SASE for IPSEC authentication",
+									MarkdownDescription: "Name of the peer PKI user created on FortiSASE for IPsec authentication.",
 									Computed:            true,
 								},
 								"ipsec_remote_gw": schema.StringAttribute{
-									MarkdownDescription: "IPSEC Remote Gateway IP",
+									MarkdownDescription: "IPsec remote gateway IP.",
 									Computed:            true,
 								},
 								"overlay_network_id": schema.StringAttribute{
-									MarkdownDescription: "integer id for overlay",
+									MarkdownDescription: "Integer ID of the overlay.",
 									Computed:            true,
 								},
 							},
@@ -179,18 +179,18 @@ func (r *datasourcePrivateAccessServiceConnection) Schema(ctx context.Context, r
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("success", "failed", "creating", "updating", "deleting"),
 						},
-						MarkdownDescription: "Configuration state of network configuration.\nSupported values: success, failed, creating, updating, deleting.",
+						MarkdownDescription: "Configuration state of the network configuration.\nSupported values: success, failed, creating, updating, deleting.",
 						Computed:            true,
 					},
 					"bgp_design": schema.StringAttribute{
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("overlay", "loopback"),
 						},
-						MarkdownDescription: "BGP Routing Design.\nSupported values: overlay, loopback.",
+						MarkdownDescription: "BGP routing design.\nSupported values: overlay, loopback.",
 						Computed:            true,
 					},
 					"bgp_router_ids_subnet": schema.StringAttribute{
-						MarkdownDescription: "Available/unused subnet that can be used to assign loopback interface IP addresses used for BGP router IDs parameter on the FortiSASE security PoPs. /28 is the minimum subnet size.",
+						MarkdownDescription: "Unused subnet from which FortiSASE assigns the loopback interface IP addresses used as BGP router IDs on its security PoPs. The minimum size is /28.",
 						Computed:            true,
 					},
 					"as_number": schema.StringAttribute{
@@ -198,15 +198,30 @@ func (r *datasourcePrivateAccessServiceConnection) Schema(ctx context.Context, r
 						Computed:            true,
 					},
 					"recursive_next_hop": schema.BoolAttribute{
-						MarkdownDescription: "BGP Recursive Routing. Enabling this setting allows for interhub connectivity. When use BGP design on-loopback this has to be enabled.",
+						MarkdownDescription: "BGP recursive routing. Enabling this setting allows inter-hub connectivity. It must be enabled when `bgp_design` is loopback.",
 						Computed:            true,
 					},
 					"sdwan_rule_enable": schema.BoolAttribute{
-						MarkdownDescription: "Hub Selection Method. Enabling this setting the highest priority service connection that meets minimum SLA requirements is selected. Otherwise BGP MED (Multi-Exit Discriminator) will be used",
+						MarkdownDescription: "Hub selection method. When enabled, the highest-priority service connection that meets the minimum SLA requirements is selected. Otherwise, BGP MED (Multi-Exit Discriminator) is used.",
 						Computed:            true,
 					},
 					"sdwan_health_check_vm": schema.StringAttribute{
-						MarkdownDescription: "Health Check IP. Must be provided when enable sdwan rule which used to obtain Jitter, latency and packet loss measurements.",
+						MarkdownDescription: "Health check IP, used to measure jitter, latency, and packet loss.",
+						Computed:            true,
+					},
+					"hub_solution": schema.StringAttribute{
+						Validators: []validator.String{
+							stringvalidatorwarning.OneOf("self", "managed"),
+						},
+						MarkdownDescription: "Who runs the hub. `self` is a hub of your own; `managed` is a hub\nFortiSASE runs for you.\n.\nSupported values: self, managed.",
+						Computed:            true,
+					},
+					"remote_asn": schema.StringAttribute{
+						MarkdownDescription: "Remote AS number expression for a managed hub.\n",
+						Computed:            true,
+					},
+					"spac_bgp_router_ids_subnet": schema.StringAttribute{
+						MarkdownDescription: "Router ID subnet of the managed hub, in CIDR notation.\n",
 						Computed:            true,
 					},
 				},
@@ -216,23 +231,23 @@ func (r *datasourcePrivateAccessServiceConnection) Schema(ctx context.Context, r
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"id": schema.StringAttribute{
-							MarkdownDescription: "unique id for bgp router id assignment",
+							MarkdownDescription: "Unique ID of the BGP router ID assignment.",
 							Computed:            true,
 						},
 						"sdwan_common_id": schema.StringAttribute{
-							MarkdownDescription: "unique id related to network configuration",
+							MarkdownDescription: "Unique ID of the related network configuration.",
 							Computed:            true,
 						},
 						"bgp_router_id": schema.StringAttribute{
-							MarkdownDescription: "BGP Router ID generated from Router ID Subnets",
+							MarkdownDescription: "BGP router ID assigned from the router ID subnet.",
 							Computed:            true,
 						},
 						"site_id": schema.StringAttribute{
-							MarkdownDescription: "id for SASE spoke",
+							MarkdownDescription: "ID of the FortiSASE spoke.",
 							Computed:            true,
 						},
 						"region": schema.StringAttribute{
-							MarkdownDescription: "air port code for SASE spoke physical region",
+							MarkdownDescription: "Airport code of the FortiSASE spoke region.",
 							Computed:            true,
 						},
 					},
@@ -376,13 +391,16 @@ type datasourcePrivateAccessServiceConnectionConfigBackupLinksModel struct {
 }
 
 type datasourcePrivateAccessServiceConnectionCommonConfigModel struct {
-	ConfigState        types.String `tfsdk:"config_state"`
-	BgpDesign          types.String `tfsdk:"bgp_design"`
-	BgpRouterIdsSubnet types.String `tfsdk:"bgp_router_ids_subnet"`
-	AsNumber           types.String `tfsdk:"as_number"`
-	RecursiveNextHop   types.Bool   `tfsdk:"recursive_next_hop"`
-	SdwanRuleEnable    types.Bool   `tfsdk:"sdwan_rule_enable"`
-	SdwanHealthCheckVm types.String `tfsdk:"sdwan_health_check_vm"`
+	ConfigState            types.String `tfsdk:"config_state"`
+	BgpDesign              types.String `tfsdk:"bgp_design"`
+	BgpRouterIdsSubnet     types.String `tfsdk:"bgp_router_ids_subnet"`
+	AsNumber               types.String `tfsdk:"as_number"`
+	RecursiveNextHop       types.Bool   `tfsdk:"recursive_next_hop"`
+	SdwanRuleEnable        types.Bool   `tfsdk:"sdwan_rule_enable"`
+	SdwanHealthCheckVm     types.String `tfsdk:"sdwan_health_check_vm"`
+	HubSolution            types.String `tfsdk:"hub_solution"`
+	RemoteAsn              types.String `tfsdk:"remote_asn"`
+	SpacBgpRouterIdsSubnet types.String `tfsdk:"spac_bgp_router_ids_subnet"`
 }
 
 type datasourcePrivateAccessServiceConnectionIpAssignedModel struct {
@@ -557,6 +575,18 @@ func (m *datasourcePrivateAccessServiceConnectionCommonConfigModel) flattenPriva
 
 	if v, ok := o["sdwan_health_check_vm"]; ok {
 		m.SdwanHealthCheckVm = parseStringValue(v)
+	}
+
+	if v, ok := o["hub_solution"]; ok {
+		m.HubSolution = parseStringValue(v)
+	}
+
+	if v, ok := o["remote_asn"]; ok {
+		m.RemoteAsn = parseStringValue(v)
+	}
+
+	if v, ok := o["spac_bgp_router_ids_subnet"]; ok {
+		m.SpacBgpRouterIdsSubnet = parseStringValue(v)
 	}
 
 	return m

@@ -38,13 +38,13 @@ func (r *datasourceDemCustomSaasApp) Metadata(ctx context.Context, req datasourc
 
 func (r *datasourceDemCustomSaasApp) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "DEM Custom SaaS Applications Resource API V2 for FortiSASE.",
+		MarkdownDescription: "DEM Custom SaaS Application Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Validators: []validator.String{
 					stringvalidatorwarning.LengthBetween(1, 253),
 				},
-				MarkdownDescription: "The primary key object of the DEM custom SaaS application. Can not be updated once created.\nLength between 1 and 253.",
+				MarkdownDescription: "The primary key of the DEM custom SaaS application. It cannot be changed after creation.\nLength between 1 and 253.",
 				Required:            true,
 			},
 			"alias": schema.StringAttribute{

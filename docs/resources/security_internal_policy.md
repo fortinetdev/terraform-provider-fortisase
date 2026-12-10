@@ -25,7 +25,7 @@ resource "fortisase_security_internal_policy" "example" {
   sources = [
     {
       primary_key = fortisase_endpoint_ztna_tag_rule.compliant.primary_key
-      datasource  = "endpoint/ztna-tag-rules" # EMS 7.4: use fortisase_endpoint_ztna_tag_rule; EMS 7.2: use "endpoint/ztna-tags"
+      datasource  = "endpoint/ztna-tag-rules" # EMS >= 7.4: use fortisase_endpoint_ztna_tag_rule; EMS < 7.4: use "endpoint/ztna-tags"
     }
   ]
   # Option 2: No security posture tag 

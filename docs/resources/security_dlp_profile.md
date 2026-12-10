@@ -59,8 +59,8 @@ resource "fortisase_security_dlp_file_pattern" "all_files" {
 
 ### Optional
 
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `dlp_rules` (Attributes List) (see [below for nested schema](#nestedatt--dlp_rules))
 
 ### Read-Only

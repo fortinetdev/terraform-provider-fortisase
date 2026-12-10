@@ -28,34 +28,35 @@ type datasourceEndpointConnectionProfile struct {
 
 // datasourceEndpointConnectionProfileModel describes the datasource data model.
 type datasourceEndpointConnectionProfileModel struct {
-	ConnectToFortisase             types.String                                                  `tfsdk:"connect_to_fortisase"`
-	ConnectToFortiSase             types.String                                                  `tfsdk:"connect_to_forti_sase"`
-	AvailableVpns                  []datasourceEndpointConnectionProfileAvailableVpnsModel       `tfsdk:"available_vpns"`
-	AvailableVpNs                  []datasourceEndpointConnectionProfileAvailableVpnsModel       `tfsdk:"available_vp_ns"`
-	Lockdown                       *datasourceEndpointConnectionProfileLockdownModel             `tfsdk:"lockdown"`
-	OnFabricRuleSet                *datasourceEndpointConnectionProfileOnFabricRuleSetModel      `tfsdk:"on_fabric_rule_set"`
-	OffNetSplitTunnel              *datasourceEndpointConnectionProfileOffNetSplitTunnelModel    `tfsdk:"off_net_split_tunnel"`
-	SplitTunnel                    *datasourceEndpointConnectionProfileSplitTunnelModel          `tfsdk:"split_tunnel"`
-	AllowInvalidServerCertificate  types.String                                                  `tfsdk:"allow_invalid_server_certificate"`
-	EndpointOnNetBypass            types.Bool                                                    `tfsdk:"endpoint_on_net_bypass"`
-	AuthBeforeUserLogon            types.Bool                                                    `tfsdk:"auth_before_user_logon"`
-	SecureInternetAccess           *datasourceEndpointConnectionProfileSecureInternetAccessModel `tfsdk:"secure_internet_access"`
-	PreferredDtlsTunnel            types.String                                                  `tfsdk:"preferred_dtls_tunnel"`
-	UseGuiSamlAuth                 types.String                                                  `tfsdk:"use_gui_saml_auth"`
-	UseWebview2SamlAuth            types.String                                                  `tfsdk:"use_webview2_saml_auth"`
-	BeforeLogonSamlAuth            types.String                                                  `tfsdk:"before_logon_saml_auth"`
-	AfterLogonSamlAuth             types.String                                                  `tfsdk:"after_logon_saml_auth"`
-	AllowPersonalVpns              types.Bool                                                    `tfsdk:"allow_personal_vpns"`
-	MtuSize                        types.Float64                                                 `tfsdk:"mtu_size"`
-	VpnType                        types.String                                                  `tfsdk:"vpn_type"`
-	DisableInternetCheck           types.String                                                  `tfsdk:"disable_internet_check"`
-	DnsRegistration                *datasourceEndpointConnectionProfileDnsRegistrationModel      `tfsdk:"dns_registration"`
-	PreferIpsecVpnDns              types.String                                                  `tfsdk:"prefer_ipsec_vpn_dns"`
-	PreferIpsecVpnDnsOffNet        types.String                                                  `tfsdk:"prefer_ipsec_vpn_dns_off_net"`
-	ShowDisconnectBtn              types.String                                                  `tfsdk:"show_disconnect_btn"`
-	EnableInvalidServerCertWarning types.String                                                  `tfsdk:"enable_invalid_server_cert_warning"`
-	PreLogon                       *datasourceEndpointConnectionProfilePreLogonModel             `tfsdk:"pre_logon"`
-	PrimaryKey                     types.String                                                  `tfsdk:"primary_key"`
+	ConnectToFortisase              types.String                                                             `tfsdk:"connect_to_fortisase"`
+	ConnectToFortiSase              types.String                                                             `tfsdk:"connect_to_forti_sase"`
+	AvailableVpns                   []datasourceEndpointConnectionProfileAvailableVpnsModel                  `tfsdk:"available_vpns"`
+	AvailableVpNs                   []datasourceEndpointConnectionProfileAvailableVpnsModel                  `tfsdk:"available_vp_ns"`
+	Lockdown                        *datasourceEndpointConnectionProfileLockdownModel                        `tfsdk:"lockdown"`
+	OnFabricRuleSet                 *datasourceEndpointConnectionProfileOnFabricRuleSetModel                 `tfsdk:"on_fabric_rule_set"`
+	OffNetSplitTunnel               *datasourceEndpointConnectionProfileOffNetSplitTunnelModel               `tfsdk:"off_net_split_tunnel"`
+	SplitTunnel                     *datasourceEndpointConnectionProfileSplitTunnelModel                     `tfsdk:"split_tunnel"`
+	AllowInvalidServerCertificate   types.String                                                             `tfsdk:"allow_invalid_server_certificate"`
+	EndpointOnNetBypass             types.Bool                                                               `tfsdk:"endpoint_on_net_bypass"`
+	AuthBeforeUserLogon             types.Bool                                                               `tfsdk:"auth_before_user_logon"`
+	SecureInternetAccess            *datasourceEndpointConnectionProfileSecureInternetAccessModel            `tfsdk:"secure_internet_access"`
+	PreferredDtlsTunnel             types.String                                                             `tfsdk:"preferred_dtls_tunnel"`
+	UseGuiSamlAuth                  types.String                                                             `tfsdk:"use_gui_saml_auth"`
+	UseWebview2SamlAuth             types.String                                                             `tfsdk:"use_webview2_saml_auth"`
+	BeforeLogonSamlAuth             types.String                                                             `tfsdk:"before_logon_saml_auth"`
+	AfterLogonSamlAuth              types.String                                                             `tfsdk:"after_logon_saml_auth"`
+	AllowPersonalVpns               types.Bool                                                               `tfsdk:"allow_personal_vpns"`
+	MtuSize                         types.Float64                                                            `tfsdk:"mtu_size"`
+	VpnType                         types.String                                                             `tfsdk:"vpn_type"`
+	DisableInternetCheck            types.String                                                             `tfsdk:"disable_internet_check"`
+	IpsecTunnelConfigurationProfile *datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel `tfsdk:"ipsec_tunnel_configuration_profile"`
+	DnsRegistration                 *datasourceEndpointConnectionProfileDnsRegistrationModel                 `tfsdk:"dns_registration"`
+	PreferIpsecVpnDns               types.String                                                             `tfsdk:"prefer_ipsec_vpn_dns"`
+	PreferIpsecVpnDnsOffNet         types.String                                                             `tfsdk:"prefer_ipsec_vpn_dns_off_net"`
+	ShowDisconnectBtn               types.String                                                             `tfsdk:"show_disconnect_btn"`
+	EnableInvalidServerCertWarning  types.String                                                             `tfsdk:"enable_invalid_server_cert_warning"`
+	PreLogon                        *datasourceEndpointConnectionProfilePreLogonModel                        `tfsdk:"pre_logon"`
+	PrimaryKey                      types.String                                                             `tfsdk:"primary_key"`
 }
 
 func (r *datasourceEndpointConnectionProfile) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -113,7 +114,7 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("webBrowser", "electron"),
 				},
-				MarkdownDescription: "Specifies the browser framework used for Pre-logon VPN SAML authentication.\nSupported values: webBrowser, electron.",
+				MarkdownDescription: "Specifies the browser framework used for pre-logon VPN SAML authentication.\nSupported values: webBrowser, electron.",
 				Computed:            true,
 			},
 			"after_logon_saml_auth": schema.StringAttribute{
@@ -148,14 +149,14 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("enable", "disable"),
 				},
-				MarkdownDescription: "Add both the tunnel DNS and the physical DNS to the default NRPT rule for every IPsec tunnel in this profile. Also controls DNS suffix capacity: enable applies every suffix to the global search list, disable applies only the first suffix per tunnel. Cannot be enabled at the same time as any tunnel's dnsResolution. Windows only, FortiClient 7.4.8 and later.\nSupported values: enable, disable.",
+				MarkdownDescription: "Add both the tunnel DNS and the physical DNS to the default NRPT rule for every IPsec tunnel in this profile. Also controls DNS suffix capacity: enable applies every suffix to the global search list, disable applies only the first suffix per tunnel. Cannot be enabled at the same time as any tunnel's `dnsResolution`. Windows only, FortiClient 7.4.8 or later.\nSupported values: enable, disable.",
 				Computed:            true,
 			},
 			"prefer_ipsec_vpn_dns_off_net": schema.StringAttribute{
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("enable", "disable"),
 				},
-				MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors preferIpsecVpnDns when the policy has no off-net profile.\nSupported values: enable, disable.",
+				MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors `preferIpsecVpnDns` when the policy has no off-net profile.\nSupported values: enable, disable.",
 				Computed:            true,
 			},
 			"show_disconnect_btn": schema.StringAttribute{
@@ -171,7 +172,7 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 				Computed: true,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 			},
 			"available_vpns": schema.ListNestedAttribute{
@@ -243,6 +244,12 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							},
 							Computed: true,
 						},
+						"prevent_multi_user_sessions": schema.StringAttribute{
+							Validators: []validator.String{
+								stringvalidatorwarning.OneOf("enable", "disable"),
+							},
+							Computed: true,
+						},
 						"encapsulation_mode": schema.StringAttribute{
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("Auto", "TCP", "UDP"),
@@ -262,7 +269,7 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Computed: true,
 						},
 						"pinned": schema.BoolAttribute{
-							MarkdownDescription: "Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
+							MarkdownDescription: "Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
 							Computed:            true,
 						},
 						"port": schema.Float64Attribute{
@@ -303,18 +310,18 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 							},
-							MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+							MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 							Computed:            true,
 						},
 						"dns_resolution_off_net": schema.StringAttribute{
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 							},
-							MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+							MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 							Computed:            true,
 						},
 						"dns_resolution_conflict": schema.BoolAttribute{
-							MarkdownDescription: "Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
+							MarkdownDescription: "Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
 							Computed:            true,
 						},
 						"dns_resolution_conflict_off_net": schema.BoolAttribute{
@@ -328,18 +335,18 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Computed: true,
 						},
 						"eap_enabled": schema.BoolAttribute{
-							MarkdownDescription: "Per-tunnel EAP for this manual IPsec VPN entry in availableVPNs.",
+							MarkdownDescription: "Per-tunnel EAP for this manual IPsec VPN entry in `availableVPNs`.",
 							Computed:            true,
 						},
 						"allow_concurrent_vpn": schema.BoolAttribute{
-							MarkdownDescription: "When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level allowConcurrentVPN is enabled. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later. The property is rejected on writes and omitted from reads on older EMS.",
+							MarkdownDescription: "When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level `allowConcurrentVPN` is enabled. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later. The property is rejected on writes and omitted from reads on older Endpoint Management versions.",
 							Computed:            true,
 						},
 						"dns_priority": schema.Float64Attribute{
 							Validators: []validator.Float64{
 								float64validatorwarning.Between(1, 50),
 							},
-							MarkdownDescription: "DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
+							MarkdownDescription: "DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
 							Computed:            true,
 						},
 						"dpd": schema.StringAttribute{
@@ -357,6 +364,12 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 						"dpd_retry_interval": schema.Float64Attribute{
 							Validators: []validator.Float64{
 								float64validatorwarning.AtMost(3600),
+							},
+							Computed: true,
+						},
+						"network_id": schema.Float64Attribute{
+							Validators: []validator.Float64{
+								float64validatorwarning.AtMost(255),
 							},
 							Computed: true,
 						},
@@ -420,6 +433,20 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 											},
 											Computed: true,
 										},
+									},
+									Computed: true,
+								},
+							},
+							Computed: true,
+						},
+						"ipsec_tunnel_configuration_profile": schema.SingleNestedAttribute{
+							Attributes: map[string]schema.Attribute{
+								"primary_key": schema.StringAttribute{
+									Computed: true,
+								},
+								"datasource": schema.StringAttribute{
+									Validators: []validator.String{
+										stringvalidatorwarning.OneOf("endpoint/ipsec-tunnel-configuration-profiles"),
 									},
 									Computed: true,
 								},
@@ -500,6 +527,12 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							},
 							Computed: true,
 						},
+						"prevent_multi_user_sessions": schema.StringAttribute{
+							Validators: []validator.String{
+								stringvalidatorwarning.OneOf("enable", "disable"),
+							},
+							Computed: true,
+						},
 						"encapsulation_mode": schema.StringAttribute{
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("Auto", "TCP", "UDP"),
@@ -519,7 +552,7 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Computed: true,
 						},
 						"pinned": schema.BoolAttribute{
-							MarkdownDescription: "Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
+							MarkdownDescription: "Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
 							Computed:            true,
 						},
 						"port": schema.Float64Attribute{
@@ -560,18 +593,18 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 							},
-							MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+							MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 							Computed:            true,
 						},
 						"dns_resolution_off_net": schema.StringAttribute{
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 							},
-							MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+							MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 							Computed:            true,
 						},
 						"dns_resolution_conflict": schema.BoolAttribute{
-							MarkdownDescription: "Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
+							MarkdownDescription: "Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
 							Computed:            true,
 						},
 						"dns_resolution_conflict_off_net": schema.BoolAttribute{
@@ -585,18 +618,18 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 							Computed: true,
 						},
 						"eap_enabled": schema.BoolAttribute{
-							MarkdownDescription: "Per-tunnel EAP for this manual IPsec VPN entry in availableVPNs.",
+							MarkdownDescription: "Per-tunnel EAP for this manual IPsec VPN entry in `availableVPNs`.",
 							Computed:            true,
 						},
 						"allow_concurrent_vpn": schema.BoolAttribute{
-							MarkdownDescription: "When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level allowConcurrentVPN is enabled. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later. The property is rejected on writes and omitted from reads on older EMS.",
+							MarkdownDescription: "When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level `allowConcurrentVPN` is enabled. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later. The property is rejected on writes and omitted from reads on older Endpoint Management versions.",
 							Computed:            true,
 						},
 						"dns_priority": schema.Float64Attribute{
 							Validators: []validator.Float64{
 								float64validatorwarning.Between(1, 50),
 							},
-							MarkdownDescription: "DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
+							MarkdownDescription: "DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
 							Computed:            true,
 						},
 						"dpd": schema.StringAttribute{
@@ -614,6 +647,12 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 						"dpd_retry_interval": schema.Float64Attribute{
 							Validators: []validator.Float64{
 								float64validatorwarning.AtMost(3600),
+							},
+							Computed: true,
+						},
+						"network_id": schema.Float64Attribute{
+							Validators: []validator.Float64{
+								float64validatorwarning.AtMost(255),
 							},
 							Computed: true,
 						},
@@ -677,6 +716,20 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 											},
 											Computed: true,
 										},
+									},
+									Computed: true,
+								},
+							},
+							Computed: true,
+						},
+						"ipsec_tunnel_configuration_profile": schema.SingleNestedAttribute{
+							Attributes: map[string]schema.Attribute{
+								"primary_key": schema.StringAttribute{
+									Computed: true,
+								},
+								"datasource": schema.StringAttribute{
+									Validators: []validator.String{
+										stringvalidatorwarning.OneOf("endpoint/ipsec-tunnel-configuration-profiles"),
 									},
 									Computed: true,
 								},
@@ -901,27 +954,33 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 						},
 						Computed: true,
 					},
+					"prevent_multi_user_sessions": schema.StringAttribute{
+						Validators: []validator.String{
+							stringvalidatorwarning.OneOf("enable", "disable"),
+						},
+						Computed: true,
+					},
 					"failover_sequence": schema.SetAttribute{
 						Computed:    true,
 						ElementType: types.StringType,
 					},
 					"eap_enabled": schema.BoolAttribute{
-						MarkdownDescription: "When vpnType is ipSecVPN, sets EAP (eap_method) on the Secure Internet Access tunnel(s) only (SIA-named connections), for both on-net and off-net EMS profiles. Custom/manual IPsec tunnels use availableVPNs[].eapEnabled.",
+						MarkdownDescription: "When `vpnType` is `ipSecVPN`, enables EAP on the Secure Internet Access tunnels only, in both the on-net and off-net Endpoint Management profiles. Manual IPsec tunnels use `availableVPNs[].eapEnabled`.",
 						Computed:            true,
 					},
 					"allow_concurrent_vpn": schema.BoolAttribute{
-						MarkdownDescription: "Allows the Secure Internet Access tunnel to run concurrently with other VPN tunnels on the FortiClient. Only valid when vpnType is ipSecVPN. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
+						MarkdownDescription: "Allows the Secure Internet Access tunnel to run concurrently with other VPN tunnels on the FortiClient. Only valid when `vpnType` is `ipSecVPN`. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
 						Computed:            true,
 					},
 					"dns_priority": schema.Float64Attribute{
 						Validators: []validator.Float64{
 							float64validatorwarning.Between(1, 50),
 						},
-						MarkdownDescription: "DNS priority for the Secure Internet Access IPsec tunnel. Lower values take higher priority. Valid range is 1-50. Only valid when vpnType is ipSecVPN. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
+						MarkdownDescription: "DNS priority for the Secure Internet Access IPsec tunnel. Lower values take higher priority. Valid range is 1-50. Only valid when `vpnType` is `ipSecVPN`. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.\nValue between 1 and 50.",
 						Computed:            true,
 					},
 					"pinned": schema.BoolAttribute{
-						MarkdownDescription: "Pins the Secure Internet Access tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting this one. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
+						MarkdownDescription: "Pins the Secure Internet Access tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting this one. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.",
 						Computed:            true,
 					},
 					"dpd": schema.StringAttribute{
@@ -952,18 +1011,18 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 						},
-						MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+						MarkdownDescription: "Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 						Computed:            true,
 					},
 					"dns_resolution_off_net": schema.StringAttribute{
 						Validators: []validator.String{
 							stringvalidatorwarning.OneOf("default", "vpnDnsOnly", "physicalDnsOnly"),
 						},
-						MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
+						MarkdownDescription: "Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.\nSupported values: default, vpnDnsOnly, physicalDnsOnly.",
 						Computed:            true,
 					},
 					"dns_resolution_conflict": schema.BoolAttribute{
-						MarkdownDescription: "Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
+						MarkdownDescription: "Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.",
 						Computed:            true,
 					},
 					"dns_resolution_conflict_off_net": schema.BoolAttribute{
@@ -1036,8 +1095,19 @@ func (r *datasourceEndpointConnectionProfile) Schema(ctx context.Context, req da
 				},
 				Computed: true,
 			},
+			"ipsec_tunnel_configuration_profile": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"datasource": schema.StringAttribute{
+						Validators: []validator.String{
+							stringvalidatorwarning.OneOf("endpoint/ipsec-tunnel-configuration-profiles"),
+						},
+						Computed: true,
+					},
+				},
+				Computed: true,
+			},
 			"dns_registration": schema.SingleNestedAttribute{
-				MarkdownDescription: "Which adapter addresses FortiClient registers with the DNS server, selected per profile scope: onNet applies to the on-net endpoint profile, offNet to the off-net profile. On GET, offNet mirrors onNet when the policy has no off-net profile.",
+				MarkdownDescription: "Which adapter addresses FortiClient registers with the DNS server, selected per profile scope: `onNet` applies to the on-net endpoint profile, `offNet` to the off-net profile. On GET, `offNet` mirrors `onNet` when the policy has no off-net profile.",
 				Attributes: map[string]schema.Attribute{
 					"on_net": schema.StringAttribute{
 						Validators: []validator.String{
@@ -1262,6 +1332,10 @@ func (m *datasourceEndpointConnectionProfileModel) refreshEndpointConnectionProf
 		m.DisableInternetCheck = parseStringValue(v)
 	}
 
+	if v, ok := o["ipsecTunnelConfigurationProfile"]; ok {
+		m.IpsecTunnelConfigurationProfile = m.IpsecTunnelConfigurationProfile.flattenEndpointConnectionProfileIpsecTunnelConfigurationProfile(ctx, v, &diags)
+	}
+
 	if v, ok := o["dnsRegistration"]; ok {
 		m.DnsRegistration = m.DnsRegistration.flattenEndpointConnectionProfileDnsRegistration(ctx, v, &diags)
 	}
@@ -1299,42 +1373,45 @@ func (data *datasourceEndpointConnectionProfileModel) getURLObjectEndpointConnec
 }
 
 type datasourceEndpointConnectionProfileAvailableVpnsModel struct {
-	Type                        types.String                                                                   `tfsdk:"type"`
-	Name                        types.String                                                                   `tfsdk:"name"`
-	RemoteGateway               types.String                                                                   `tfsdk:"remote_gateway"`
-	UsernamePrompt              types.String                                                                   `tfsdk:"username_prompt"`
-	SaveUsername                types.String                                                                   `tfsdk:"save_username"`
-	ShowAlwaysUp                types.String                                                                   `tfsdk:"show_always_up"`
-	ShowAutoConnect             types.String                                                                   `tfsdk:"show_auto_connect"`
-	ShowRememberPassword        types.String                                                                   `tfsdk:"show_remember_password"`
-	AuthenticateWithSso         types.String                                                                   `tfsdk:"authenticate_with_sso"`
-	AllowFidoAuth               types.String                                                                   `tfsdk:"allow_fido_auth"`
-	EnableLocalLan              types.String                                                                   `tfsdk:"enable_local_lan"`
-	EncapsulationMode           types.String                                                                   `tfsdk:"encapsulation_mode"`
-	UdpPort                     types.Float64                                                                  `tfsdk:"udp_port"`
-	TcpPort                     types.Float64                                                                  `tfsdk:"tcp_port"`
-	ConnectDisconnectScripts    *datasourceEndpointConnectionProfileAvailableVpnsConnectDisconnectScriptsModel `tfsdk:"connect_disconnect_scripts"`
-	Pinned                      types.Bool                                                                     `tfsdk:"pinned"`
-	Port                        types.Float64                                                                  `tfsdk:"port"`
-	RequireCertificate          types.String                                                                   `tfsdk:"require_certificate"`
-	Ipv4Only                    types.String                                                                   `tfsdk:"ipv4_only"`
-	ExternalBrowserSamlLogin    types.String                                                                   `tfsdk:"external_browser_saml_login"`
-	AuthMethod                  types.String                                                                   `tfsdk:"auth_method"`
-	DnsSuffixes                 types.Set                                                                      `tfsdk:"dns_suffixes"`
-	DnsResolution               types.String                                                                   `tfsdk:"dns_resolution"`
-	DnsResolutionOffNet         types.String                                                                   `tfsdk:"dns_resolution_off_net"`
-	DnsResolutionConflict       types.Bool                                                                     `tfsdk:"dns_resolution_conflict"`
-	DnsResolutionConflictOffNet types.Bool                                                                     `tfsdk:"dns_resolution_conflict_off_net"`
-	ShowPasscode                types.String                                                                   `tfsdk:"show_passcode"`
-	PostureCheck                *datasourceEndpointConnectionProfileAvailableVpnsPostureCheckModel             `tfsdk:"posture_check"`
-	EapEnabled                  types.Bool                                                                     `tfsdk:"eap_enabled"`
-	AllowConcurrentVpn          types.Bool                                                                     `tfsdk:"allow_concurrent_vpn"`
-	DnsPriority                 types.Float64                                                                  `tfsdk:"dns_priority"`
-	Dpd                         types.String                                                                   `tfsdk:"dpd"`
-	DpdRetryCount               types.Float64                                                                  `tfsdk:"dpd_retry_count"`
-	DpdRetryInterval            types.Float64                                                                  `tfsdk:"dpd_retry_interval"`
-	SamlPort                    types.Float64                                                                  `tfsdk:"saml_port"`
-	PreSharedKey                types.String                                                                   `tfsdk:"pre_shared_key"`
+	Type                            types.String                                                                          `tfsdk:"type"`
+	Name                            types.String                                                                          `tfsdk:"name"`
+	RemoteGateway                   types.String                                                                          `tfsdk:"remote_gateway"`
+	UsernamePrompt                  types.String                                                                          `tfsdk:"username_prompt"`
+	SaveUsername                    types.String                                                                          `tfsdk:"save_username"`
+	ShowAlwaysUp                    types.String                                                                          `tfsdk:"show_always_up"`
+	ShowAutoConnect                 types.String                                                                          `tfsdk:"show_auto_connect"`
+	ShowRememberPassword            types.String                                                                          `tfsdk:"show_remember_password"`
+	AuthenticateWithSso             types.String                                                                          `tfsdk:"authenticate_with_sso"`
+	AllowFidoAuth                   types.String                                                                          `tfsdk:"allow_fido_auth"`
+	EnableLocalLan                  types.String                                                                          `tfsdk:"enable_local_lan"`
+	PreventMultiUserSessions        types.String                                                                          `tfsdk:"prevent_multi_user_sessions"`
+	EncapsulationMode               types.String                                                                          `tfsdk:"encapsulation_mode"`
+	UdpPort                         types.Float64                                                                         `tfsdk:"udp_port"`
+	TcpPort                         types.Float64                                                                         `tfsdk:"tcp_port"`
+	ConnectDisconnectScripts        *datasourceEndpointConnectionProfileAvailableVpnsConnectDisconnectScriptsModel        `tfsdk:"connect_disconnect_scripts"`
+	Pinned                          types.Bool                                                                            `tfsdk:"pinned"`
+	Port                            types.Float64                                                                         `tfsdk:"port"`
+	RequireCertificate              types.String                                                                          `tfsdk:"require_certificate"`
+	Ipv4Only                        types.String                                                                          `tfsdk:"ipv4_only"`
+	ExternalBrowserSamlLogin        types.String                                                                          `tfsdk:"external_browser_saml_login"`
+	AuthMethod                      types.String                                                                          `tfsdk:"auth_method"`
+	DnsSuffixes                     types.Set                                                                             `tfsdk:"dns_suffixes"`
+	DnsResolution                   types.String                                                                          `tfsdk:"dns_resolution"`
+	DnsResolutionOffNet             types.String                                                                          `tfsdk:"dns_resolution_off_net"`
+	DnsResolutionConflict           types.Bool                                                                            `tfsdk:"dns_resolution_conflict"`
+	DnsResolutionConflictOffNet     types.Bool                                                                            `tfsdk:"dns_resolution_conflict_off_net"`
+	ShowPasscode                    types.String                                                                          `tfsdk:"show_passcode"`
+	PostureCheck                    *datasourceEndpointConnectionProfileAvailableVpnsPostureCheckModel                    `tfsdk:"posture_check"`
+	EapEnabled                      types.Bool                                                                            `tfsdk:"eap_enabled"`
+	AllowConcurrentVpn              types.Bool                                                                            `tfsdk:"allow_concurrent_vpn"`
+	DnsPriority                     types.Float64                                                                         `tfsdk:"dns_priority"`
+	Dpd                             types.String                                                                          `tfsdk:"dpd"`
+	DpdRetryCount                   types.Float64                                                                         `tfsdk:"dpd_retry_count"`
+	DpdRetryInterval                types.Float64                                                                         `tfsdk:"dpd_retry_interval"`
+	IpsecTunnelConfigurationProfile *datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel `tfsdk:"ipsec_tunnel_configuration_profile"`
+	NetworkId                       types.Float64                                                                         `tfsdk:"network_id"`
+	SamlPort                        types.Float64                                                                         `tfsdk:"saml_port"`
+	PreSharedKey                    types.String                                                                          `tfsdk:"pre_shared_key"`
 }
 
 type datasourceEndpointConnectionProfileAvailableVpnsConnectDisconnectScriptsModel struct {
@@ -1351,6 +1428,11 @@ type datasourceEndpointConnectionProfileAvailableVpnsPostureCheckModel struct {
 }
 
 type datasourceEndpointConnectionProfileAvailableVpnsPostureCheckTagModel struct {
+	PrimaryKey types.String `tfsdk:"primary_key"`
+	Datasource types.String `tfsdk:"datasource"`
+}
+
+type datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -1428,6 +1510,7 @@ type datasourceEndpointConnectionProfileSecureInternetAccessModel struct {
 	ConnectDisconnectScripts    *datasourceEndpointConnectionProfileSecureInternetAccessConnectDisconnectScriptsModel `tfsdk:"connect_disconnect_scripts"`
 	DnsSuffixes                 types.Set                                                                             `tfsdk:"dns_suffixes"`
 	EnableLocalLan              types.String                                                                          `tfsdk:"enable_local_lan"`
+	PreventMultiUserSessions    types.String                                                                          `tfsdk:"prevent_multi_user_sessions"`
 	FailoverSequence            types.Set                                                                             `tfsdk:"failover_sequence"`
 	PostureCheck                *datasourceEndpointConnectionProfileSecureInternetAccessPostureCheckModel             `tfsdk:"posture_check"`
 	EapEnabled                  types.Bool                                                                            `tfsdk:"eap_enabled"`
@@ -1460,6 +1543,10 @@ type datasourceEndpointConnectionProfileSecureInternetAccessPostureCheckModel st
 
 type datasourceEndpointConnectionProfileSecureInternetAccessPostureCheckTagModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
+	Datasource types.String `tfsdk:"datasource"`
+}
+
+type datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel struct {
 	Datasource types.String `tfsdk:"datasource"`
 }
 
@@ -1536,6 +1623,10 @@ func (m *datasourceEndpointConnectionProfileAvailableVpnsModel) flattenEndpointC
 
 	if v, ok := o["enableLocalLan"]; ok {
 		m.EnableLocalLan = parseStringValue(v)
+	}
+
+	if v, ok := o["preventMultiUserSessions"]; ok {
+		m.PreventMultiUserSessions = parseStringValue(v)
 	}
 
 	if v, ok := o["encapsulationMode"]; ok {
@@ -1630,6 +1721,14 @@ func (m *datasourceEndpointConnectionProfileAvailableVpnsModel) flattenEndpointC
 
 	if v, ok := o["dpdRetryInterval"]; ok {
 		m.DpdRetryInterval = parseFloat64Value(v)
+	}
+
+	if v, ok := o["ipsecTunnelConfigurationProfile"]; ok {
+		m.IpsecTunnelConfigurationProfile = m.IpsecTunnelConfigurationProfile.flattenEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfile(ctx, v, diags)
+	}
+
+	if v, ok := o["networkId"]; ok {
+		m.NetworkId = parseFloat64Value(v)
 	}
 
 	if v, ok := o["samlPort"]; ok {
@@ -1731,6 +1830,25 @@ func (m *datasourceEndpointConnectionProfileAvailableVpnsPostureCheckTagModel) f
 	}
 	if m == nil {
 		m = &datasourceEndpointConnectionProfileAvailableVpnsPostureCheckTagModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["primaryKey"]; ok {
+		m.PrimaryKey = parseStringValue(v)
+	}
+
+	if v, ok := o["datasource"]; ok {
+		m.Datasource = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (m *datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel) flattenEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfile(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel {
+	if input == nil {
+		return &datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel{}
+	}
+	if m == nil {
+		m = &datasourceEndpointConnectionProfileAvailableVpnsIpsecTunnelConfigurationProfileModel{}
 	}
 	o := input.(map[string]interface{})
 	if v, ok := o["primaryKey"]; ok {
@@ -2235,6 +2353,10 @@ func (m *datasourceEndpointConnectionProfileSecureInternetAccessModel) flattenEn
 		m.EnableLocalLan = parseStringValue(v)
 	}
 
+	if v, ok := o["preventMultiUserSessions"]; ok {
+		m.PreventMultiUserSessions = parseStringValue(v)
+	}
+
 	if v, ok := o["failoverSequence"]; ok {
 		m.FailoverSequence = parseSetValue(ctx, v, types.StringType)
 	} else {
@@ -2362,6 +2484,21 @@ func (m *datasourceEndpointConnectionProfileSecureInternetAccessPostureCheckTagM
 		m.PrimaryKey = parseStringValue(v)
 	}
 
+	if v, ok := o["datasource"]; ok {
+		m.Datasource = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (m *datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel) flattenEndpointConnectionProfileIpsecTunnelConfigurationProfile(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel {
+	if input == nil {
+		return &datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel{}
+	}
+	if m == nil {
+		m = &datasourceEndpointConnectionProfileIpsecTunnelConfigurationProfileModel{}
+	}
+	o := input.(map[string]interface{})
 	if v, ok := o["datasource"]; ok {
 		m.Datasource = parseStringValue(v)
 	}

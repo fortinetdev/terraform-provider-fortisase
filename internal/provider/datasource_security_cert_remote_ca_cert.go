@@ -27,17 +27,18 @@ type datasourceSecurityCertRemoteCaCert struct {
 
 // datasourceSecurityCertRemoteCaCertModel describes the datasource data model.
 type datasourceSecurityCertRemoteCaCertModel struct {
-	Ftntid       types.Float64                                   `tfsdk:"ftntid"`
-	Name         types.String                                    `tfsdk:"name"`
-	PrimaryKey   types.String                                    `tfsdk:"primary_key"`
-	Type         types.String                                    `tfsdk:"type"`
-	Source       types.String                                    `tfsdk:"source"`
-	Issuer       *datasourceSecurityCertRemoteCaCertIssuerModel  `tfsdk:"issuer"`
-	Subject      *datasourceSecurityCertRemoteCaCertSubjectModel `tfsdk:"subject"`
-	ValidFrom    types.String                                    `tfsdk:"valid_from"`
-	ValidTo      types.String                                    `tfsdk:"valid_to"`
-	SerialNumber types.String                                    `tfsdk:"serial_number"`
-	Usages       []datasourceSecurityCertRemoteCaCertUsagesModel `tfsdk:"usages"`
+	Ftntid               types.Float64                                                `tfsdk:"ftntid"`
+	Name                 types.String                                                 `tfsdk:"name"`
+	PrimaryKey           types.String                                                 `tfsdk:"primary_key"`
+	Type                 types.String                                                 `tfsdk:"type"`
+	Source               types.String                                                 `tfsdk:"source"`
+	Issuer               *datasourceSecurityCertRemoteCaCertIssuerModel               `tfsdk:"issuer"`
+	Subject              *datasourceSecurityCertRemoteCaCertSubjectModel              `tfsdk:"subject"`
+	ValidFrom            types.String                                                 `tfsdk:"valid_from"`
+	ValidTo              types.String                                                 `tfsdk:"valid_to"`
+	SerialNumber         types.String                                                 `tfsdk:"serial_number"`
+	Usages               []datasourceSecurityCertRemoteCaCertUsagesModel              `tfsdk:"usages"`
+	AdditionalParameters *datasourceSecurityCertRemoteCaCertAdditionalParametersModel `tfsdk:"additional_parameters"`
 }
 
 func (r *datasourceSecurityCertRemoteCaCert) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -60,7 +61,7 @@ func (r *datasourceSecurityCertRemoteCaCert) Schema(ctx context.Context, req dat
 			},
 			"type": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("local-cer", "emote-ca"),
+					stringvalidatorwarning.OneOf("local-cer", "remote-ca"),
 				},
 				Computed: true,
 			},
@@ -137,6 +138,15 @@ func (r *datasourceSecurityCertRemoteCaCert) Schema(ctx context.Context, req dat
 						"count": schema.Float64Attribute{
 							Computed: true,
 						},
+					},
+				},
+				Computed: true,
+			},
+			"additional_parameters": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"rotating": schema.BoolAttribute{
+						MarkdownDescription: "Whether the certificate rotates automatically.",
+						Computed:            true,
 					},
 				},
 				Computed: true,
@@ -248,6 +258,10 @@ func (m *datasourceSecurityCertRemoteCaCertModel) refreshSecurityCertRemoteCaCer
 		m.Usages = m.flattenSecurityCertRemoteCaCertUsagesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["additionalParameters"]; ok {
+		m.AdditionalParameters = m.AdditionalParameters.flattenSecurityCertRemoteCaCertAdditionalParameters(ctx, v, &diags)
+	}
+
 	return diags
 }
 
@@ -283,6 +297,10 @@ type datasourceSecurityCertRemoteCaCertSubjectModel struct {
 type datasourceSecurityCertRemoteCaCertUsagesModel struct {
 	Type  types.String  `tfsdk:"type"`
 	Count types.Float64 `tfsdk:"count"`
+}
+
+type datasourceSecurityCertRemoteCaCertAdditionalParametersModel struct {
+	Rotating types.Bool `tfsdk:"rotating"`
 }
 
 func (m *datasourceSecurityCertRemoteCaCertIssuerModel) flattenSecurityCertRemoteCaCertIssuer(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityCertRemoteCaCertIssuerModel {
@@ -412,4 +430,19 @@ func (s *datasourceSecurityCertRemoteCaCertModel) flattenSecurityCertRemoteCaCer
 	}
 
 	return values
+}
+
+func (m *datasourceSecurityCertRemoteCaCertAdditionalParametersModel) flattenSecurityCertRemoteCaCertAdditionalParameters(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityCertRemoteCaCertAdditionalParametersModel {
+	if input == nil {
+		return &datasourceSecurityCertRemoteCaCertAdditionalParametersModel{}
+	}
+	if m == nil {
+		m = &datasourceSecurityCertRemoteCaCertAdditionalParametersModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["rotating"]; ok {
+		m.Rotating = parseBoolValue(v)
+	}
+
+	return m
 }

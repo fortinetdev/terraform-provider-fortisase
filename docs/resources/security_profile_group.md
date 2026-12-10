@@ -70,8 +70,8 @@ resource "fortisase_security_profile_group" "example" {
 
 - `antivirus_profile` (Attributes) (see [below for nested schema](#nestedatt--antivirus_profile))
 - `application_control_profile` (Attributes) (see [below for nested schema](#nestedatt--application_control_profile))
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `dlp_filter_profile` (Attributes) (see [below for nested schema](#nestedatt--dlp_filter_profile))
 - `dns_filter_profile` (Attributes) (see [below for nested schema](#nestedatt--dns_filter_profile))
 - `file_filter_profile` (Attributes) (see [below for nested schema](#nestedatt--file_filter_profile))

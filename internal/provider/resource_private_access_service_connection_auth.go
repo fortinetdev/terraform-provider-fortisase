@@ -57,23 +57,23 @@ func (r *resourcePrivateAccessServiceConnectionAuth2Edl) Schema(ctx context.Cont
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("pki", "psk"),
 				},
-				MarkdownDescription: "IPSEC authentication method.\nSupported values: pki, psk.",
+				MarkdownDescription: "IPsec authentication method.\nSupported values: pki, psk.",
 				Optional:            true,
 			},
 			"ipsec_pre_shared_key": schema.StringAttribute{
-				MarkdownDescription: "IPSEC auth by pre shared key.",
+				MarkdownDescription: "IPsec pre-shared key.",
 				Optional:            true,
 			},
 			"ipsec_peer_name": schema.StringAttribute{
-				MarkdownDescription: "Peer PKI user name that created on SASE for IPSEC authentication",
+				MarkdownDescription: "Name of the peer PKI user created on FortiSASE for IPsec authentication.",
 				Optional:            true,
 			},
 			"ipsec_cert_name": schema.StringAttribute{
-				MarkdownDescription: "the name of IPSEC authentication certificate that uploaded to SASE",
+				MarkdownDescription: "Name of the IPsec authentication certificate uploaded to FortiSASE.",
 				Optional:            true,
 			},
 			"service_connection_id": schema.StringAttribute{
-				MarkdownDescription: "the unique uuid for service connection",
+				MarkdownDescription: "The UUID of the service connection.",
 				Optional:            true,
 			},
 		},

@@ -40,7 +40,7 @@ func (r *datasourceSecurityOnetimeSchedule) Metadata(ctx context.Context, req da
 
 func (r *datasourceSecurityOnetimeSchedule) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Onetime Schedule Resource API V2 for FortiSASE.",
+		MarkdownDescription: "One-time Schedule Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Validators: []validator.String{

@@ -58,9 +58,9 @@ func (r *resourceSecurityProfileGroupClone2Edl) Schema(ctx context.Context, req 
 			},
 			"direction": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("internal-profiles", "outbound-profiles"),
+					stringvalidatorwarning.OneOf("internal", "internal-profiles", "outbound", "outbound-profiles"),
 				},
-				MarkdownDescription: "The direction of the target resource.\nSupported values: internal-profiles, outbound-profiles.",
+				MarkdownDescription: "The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.\nSupported values: internal, internal-profiles, outbound, outbound-profiles.",
 				Optional:            true,
 			},
 			"based_on": schema.StringAttribute{
@@ -200,6 +200,10 @@ func (data *resourceSecurityProfileGroupClone2EdlModel) getURLObjectSecurityProf
 			"It is recommended to recreate the resource without \"direction\" to avoid unexpected behavior in future.",
 		)
 		result["direction"] = data.Direction.ValueString()
+	}
+
+	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
+		result["primaryKey"] = data.PrimaryKey.ValueString()
 	}
 
 	if !data.BasedOn.IsNull() && !data.BasedOn.IsUnknown() {

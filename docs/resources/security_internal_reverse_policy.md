@@ -92,7 +92,7 @@ resource "fortisase_security_profile_group" "internal_reverse" {
 - `after_policy` (String) Move this policy after the target policy.
 - `before_policy` (String) Move this policy before the target policy.
 - `comments` (String)
-- `destinations` (Attributes List) (see [below for nested schema](#nestedatt--destinations))
+- `destinations` (Attributes List) Policy destinations. Under `scope=specify` this is the edge-device selection; under `scope=vpn-user` it narrows the matched agent users to those holding an address from the named IPAM profiles. (see [below for nested schema](#nestedatt--destinations))
 - `enabled` (Boolean)
 - `log_traffic` (String)
 - `profile_group` (Attributes) (see [below for nested schema](#nestedatt--profile_group))

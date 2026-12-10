@@ -55,8 +55,8 @@ resource "fortisase_security_dns_filter_profile" "dns_filter_profile" {
 ### Optional
 
 - `allow_dns_requests_on_rating_error` (String)
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `dns_translation_entries` (Attributes List) (see [below for nested schema](#nestedatt--dns_translation_entries))
 - `domain_filters` (Attributes List) (see [below for nested schema](#nestedatt--domain_filters))
 - `domain_threat_feed_filters` (Attributes List) (see [below for nested schema](#nestedatt--domain_threat_feed_filters))

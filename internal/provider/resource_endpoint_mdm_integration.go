@@ -55,7 +55,7 @@ func (r *resourceEndpointMdmIntegration) Metadata(ctx context.Context, req resou
 
 func (r *resourceEndpointMdmIntegration) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "MDM Integration Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.",
+		MarkdownDescription: "MDM Integration Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -180,12 +180,12 @@ func (r *resourceEndpointMdmIntegration) Configure(ctx context.Context, req reso
 	}
 
 	support_versions := map[string][]string{
-		"EMS": {"7.4"},
+		"EMS": {">= 7.4"},
 	}
 	ok, err := checkVersionMatch(client.Client, support_versions)
 	if !ok {
 		resp.Diagnostics.AddError(
-			"FortiSASE EMS version do not support this resource.",
+			"Endpoint Management version does not support this resource.",
 			fmt.Sprintf("%v", err),
 		)
 

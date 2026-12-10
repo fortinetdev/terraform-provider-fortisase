@@ -29,6 +29,7 @@ data "fortisase_security_endpoint_to_endpoint_policy" "example" {
 
 - `action` (String)
 - `comments` (String)
+- `destinations` (Attributes List) Restricts the destination agent users to those holding an address from the named IPAM profiles. Omit or leave empty to match all agent users. (see [below for nested schema](#nestedatt--destinations))
 - `enabled` (Boolean)
 - `log_traffic` (String)
 - `nat_enabled` (Boolean) Source NAT for traffic matching this policy. Same-PoP client-to-client traffic does not need NAT, and NAT breaks protocols that carry the peer address in the payload (for example SIP). When omitted on create the policy is created with NAT disabled; when omitted on update the current setting is kept.
@@ -37,6 +38,15 @@ data "fortisase_security_endpoint_to_endpoint_policy" "example" {
 - `services` (Attributes List) (see [below for nested schema](#nestedatt--services))
 - `sources` (Attributes List) (see [below for nested schema](#nestedatt--sources))
 - `users` (Attributes List) (see [below for nested schema](#nestedatt--users))
+
+<a id="nestedatt--destinations"></a>
+### Nested Schema for `destinations`
+
+Read-Only:
+
+- `datasource` (String)
+- `primary_key` (String)
+
 
 <a id="nestedatt--profile_group"></a>
 ### Nested Schema for `profile_group`

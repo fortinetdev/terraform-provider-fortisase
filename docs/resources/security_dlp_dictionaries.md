@@ -41,7 +41,7 @@ resource "fortisase_security_dlp_dictionary" "dlp_dictionary" {
 
 ### Optional
 
-- `dictionary_type` (String) This property is used to classify DLP Dictionaries. It is server-generated and cannot be modified.
+- `dictionary_type` (String) This property is used to classify DLP dictionaries. It is server-generated and cannot be modified.
 Supported values: mip-label, sensor.
 - `entries` (Attributes List) (see [below for nested schema](#nestedatt--entries))
 - `entries_to_evaluate` (String)

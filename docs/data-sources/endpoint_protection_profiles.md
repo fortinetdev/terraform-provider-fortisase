@@ -25,7 +25,7 @@ data "fortisase_endpoint_protection_profile" "example" {
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Read-Only
 
@@ -35,7 +35,7 @@ data "fortisase_endpoint_protection_profile" "example" {
 - `automatic_vulnerability_patch_level` (String)
 - `automatically_patch_vulnerabilities` (String)
 - `default_action` (String)
-- `event_based_scanning` (String) Deprecated by PMDB 42138. Replaced by the finer-grained scanOnRegistration, scanOnOsUpdate, and scanOnSignatureUpdate fields; the fetch layer keeps emitting this as the OR of the three replacements for backward compatibility.
+- `event_based_scanning` (String) Deprecated. Use `scanOnRegistration`, `scanOnOsUpdate` and `scanOnSignatureUpdate` instead. On GET it is `enable` when any of the three is enabled.
 Supported values: enable, disable.
 - `exclusions` (Attributes) (see [below for nested schema](#nestedatt--exclusions))
 - `notify_endpoint_of_blocks` (String)

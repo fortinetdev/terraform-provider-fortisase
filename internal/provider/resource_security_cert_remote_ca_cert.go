@@ -31,20 +31,21 @@ type resourceSecurityCertRemoteCaCert struct {
 
 // resourceSecurityCertRemoteCaCertModel describes the resource data model.
 type resourceSecurityCertRemoteCaCertModel struct {
-	ID           types.String                                  `tfsdk:"id"`
-	Ftntid       types.Float64                                 `tfsdk:"ftntid"`
-	Name         types.String                                  `tfsdk:"name"`
-	PrimaryKey   types.String                                  `tfsdk:"primary_key"`
-	Type         types.String                                  `tfsdk:"type"`
-	Source       types.String                                  `tfsdk:"source"`
-	Issuer       *resourceSecurityCertRemoteCaCertIssuerModel  `tfsdk:"issuer"`
-	Subject      *resourceSecurityCertRemoteCaCertSubjectModel `tfsdk:"subject"`
-	ValidFrom    types.String                                  `tfsdk:"valid_from"`
-	ValidTo      types.String                                  `tfsdk:"valid_to"`
-	SerialNumber types.String                                  `tfsdk:"serial_number"`
-	Usages       []resourceSecurityCertRemoteCaCertUsagesModel `tfsdk:"usages"`
-	CertName     types.String                                  `tfsdk:"cert_name"`
-	FileContent  types.String                                  `tfsdk:"file_content"`
+	ID                   types.String                                               `tfsdk:"id"`
+	Ftntid               types.Float64                                              `tfsdk:"ftntid"`
+	Name                 types.String                                               `tfsdk:"name"`
+	PrimaryKey           types.String                                               `tfsdk:"primary_key"`
+	Type                 types.String                                               `tfsdk:"type"`
+	Source               types.String                                               `tfsdk:"source"`
+	Issuer               *resourceSecurityCertRemoteCaCertIssuerModel               `tfsdk:"issuer"`
+	Subject              *resourceSecurityCertRemoteCaCertSubjectModel              `tfsdk:"subject"`
+	ValidFrom            types.String                                               `tfsdk:"valid_from"`
+	ValidTo              types.String                                               `tfsdk:"valid_to"`
+	SerialNumber         types.String                                               `tfsdk:"serial_number"`
+	Usages               []resourceSecurityCertRemoteCaCertUsagesModel              `tfsdk:"usages"`
+	AdditionalParameters *resourceSecurityCertRemoteCaCertAdditionalParametersModel `tfsdk:"additional_parameters"`
+	CertName             types.String                                               `tfsdk:"cert_name"`
+	FileContent          types.String                                               `tfsdk:"file_content"`
 }
 
 func (r *resourceSecurityCertRemoteCaCert) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -74,7 +75,7 @@ func (r *resourceSecurityCertRemoteCaCert) Schema(ctx context.Context, req resou
 			},
 			"type": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("local-cer", "emote-ca"),
+					stringvalidatorwarning.OneOf("local-cer", "remote-ca"),
 				},
 				Computed: true,
 			},
@@ -97,7 +98,8 @@ func (r *resourceSecurityCertRemoteCaCert) Schema(ctx context.Context, req resou
 				},
 			},
 			"file_content": schema.StringAttribute{
-				Optional: true,
+				MarkdownDescription: "Base64-encoded certificate content, at most 64 KB.",
+				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -163,6 +165,15 @@ func (r *resourceSecurityCertRemoteCaCert) Schema(ctx context.Context, req resou
 						"count": schema.Float64Attribute{
 							Computed: true,
 						},
+					},
+				},
+				Computed: true,
+			},
+			"additional_parameters": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"rotating": schema.BoolAttribute{
+						MarkdownDescription: "Whether the certificate rotates automatically.",
+						Computed:            true,
 					},
 				},
 				Computed: true,
@@ -406,6 +417,10 @@ func (m *resourceSecurityCertRemoteCaCertModel) refreshSecurityCertRemoteCaCert(
 		m.Usages = m.flattenSecurityCertRemoteCaCertUsagesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["additionalParameters"]; ok {
+		m.AdditionalParameters = m.AdditionalParameters.flattenSecurityCertRemoteCaCertAdditionalParameters(ctx, v, &diags)
+	}
+
 	return diags
 }
 
@@ -500,6 +515,10 @@ type resourceSecurityCertRemoteCaCertSubjectModel struct {
 type resourceSecurityCertRemoteCaCertUsagesModel struct {
 	Type  types.String  `tfsdk:"type"`
 	Count types.Float64 `tfsdk:"count"`
+}
+
+type resourceSecurityCertRemoteCaCertAdditionalParametersModel struct {
+	Rotating types.Bool `tfsdk:"rotating"`
 }
 
 func (m *resourceSecurityCertRemoteCaCertIssuerModel) flattenSecurityCertRemoteCaCertIssuer(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityCertRemoteCaCertIssuerModel {
@@ -631,6 +650,21 @@ func (s *resourceSecurityCertRemoteCaCertModel) flattenSecurityCertRemoteCaCertU
 	return values
 }
 
+func (m *resourceSecurityCertRemoteCaCertAdditionalParametersModel) flattenSecurityCertRemoteCaCertAdditionalParameters(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityCertRemoteCaCertAdditionalParametersModel {
+	if input == nil {
+		return &resourceSecurityCertRemoteCaCertAdditionalParametersModel{}
+	}
+	if m == nil {
+		m = &resourceSecurityCertRemoteCaCertAdditionalParametersModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["rotating"]; ok {
+		m.Rotating = parseBoolValue(v)
+	}
+
+	return m
+}
+
 func (data *resourceSecurityCertRemoteCaCertIssuerModel) expandSecurityCertRemoteCaCertIssuer(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
 	result := make(map[string]interface{})
 
@@ -654,5 +688,11 @@ func (s *resourceSecurityCertRemoteCaCertModel) expandSecurityCertRemoteCaCertUs
 	for i, item := range l {
 		result[i] = item.expandSecurityCertRemoteCaCertUsages(ctx, diags)
 	}
+	return result
+}
+
+func (data *resourceSecurityCertRemoteCaCertAdditionalParametersModel) expandSecurityCertRemoteCaCertAdditionalParameters(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
+	result := make(map[string]interface{})
+
 	return result
 }

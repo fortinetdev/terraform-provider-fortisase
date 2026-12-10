@@ -1,4 +1,4 @@
-# This resource is only available for EMS 7.4
+# This resource requires EMS >= 7.4.
 resource "fortisase_endpoint_ztna_tag_rule" "your_rule" {
   primary_key = "your_rule"
   status      = "enable"

@@ -3,12 +3,12 @@
 page_title: "fortisase_security_html_template Resource - fortisase"
 subcategory: "Security"
 description: |-
-  HTML Templates Resource API V2 for FortiSASE.
+  HTML Template Resource API V2 for FortiSASE.
 ---
 
 # fortisase_security_html_template (Resource)
 
-HTML Templates Resource API V2 for FortiSASE.
+HTML Template Resource API V2 for FortiSASE.
 
 ## Example Usage
 

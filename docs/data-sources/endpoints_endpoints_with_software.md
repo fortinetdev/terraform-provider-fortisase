@@ -23,8 +23,43 @@ data "fortisase_endpoints_endpoints_with_software" "example" {
 
 ### Required
 
-- `software_id` (Number) The ID property of a specific software.
+- `software_id` (Number) The software ID.
 Value at least 1.
+
+### Optional
+
+- `filters` (String) Filters can use these operators:
+1. eq *(Equal)*
+2. ne *(Not Equal)*
+3. gt *(Greater Than)*
+4. lt *(Less Than)*
+5. ge *(Greater Than or Equal)*
+6. le *(Less Than or Equal)*
+
+To use contains or not, use this format:
+1. contains(*filter*)
+2. not(*filter*)
+
+Filters can be combined with:
+1. or
+2. and
+
+The filter is passed to endpoint management, which reads the logic
+operators differently from the rest of this API. `and` and `or` make no
+difference between different keys: every key is applied, and the values
+of one key are combined on that key, so `name eq 'a' and name eq 'b'`
+matches either name.
+
+String values must be single-quoted.
+
+*Example: to find endpoints that contain 'endpoint1' with memory greater than or equal to 3 and less than or equal to 10:*
+*filters: contains(endpoint, 'endpoint1') and memory ge 3 and memory le 10*
+- `ftntcount` (Number) Specifies the maximum number of results.
+Value between 1 and 50.
+- `offset` (Number) Specifies the starting position of results.
+- `sort_key` (String) Key to use for sorting.
+- `sort_order` (String) Sorting order (ASC or DESC). Required if `sortKey` is given.
+Supported values: ASC, DESC.
 
 ### Read-Only
 

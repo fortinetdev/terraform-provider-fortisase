@@ -73,7 +73,7 @@ func (r *resourceSecurityDlpDictionary) Schema(ctx context.Context, req resource
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("mip-label", "sensor"),
 				},
-				MarkdownDescription: "This property is used to classify DLP Dictionaries. It is server-generated and cannot be modified.\nSupported values: mip-label, sensor.",
+				MarkdownDescription: "This property is used to classify DLP dictionaries. It is server-generated and cannot be modified.\nSupported values: mip-label, sensor.",
 				Computed:            true,
 				Optional:            true,
 			},

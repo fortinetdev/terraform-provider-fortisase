@@ -46,14 +46,17 @@ resource "fortisase_security_cert_local_cert" "local_cert" {
 
 ### Optional
 
-- `cert_name` (String)
-- `file_content` (String)
-- `format` (String)
-- `key_file_content` (String)
-- `password` (String)
+- `cert_name` (String) Must not contain any of `<`, `>`, `(`, `)`, `#`, `"` or `'`.
+Length at most 35.
+- `file_content` (String) Base64-encoded certificate content, at most 64 KB.
+- `format` (String) `pkcs12` requires `password`; omitting it fails with 500.
+Supported values: regular, pkcs12.
+- `key_file_content` (String) Base64-encoded private key, at most 64 KB.
+- `password` (String) Required when `format` is `pkcs12`.
 
 ### Read-Only
 
+- `additional_parameters` (Attributes) (see [below for nested schema](#nestedatt--additional_parameters))
 - `ftntid` (Number)
 - `id` (String) Identifier, required by Terraform, not configurable.
 - `issuer` (Attributes) (see [below for nested schema](#nestedatt--issuer))
@@ -66,6 +69,14 @@ resource "fortisase_security_cert_local_cert" "local_cert" {
 - `usages` (Attributes List) (see [below for nested schema](#nestedatt--usages))
 - `valid_from` (String)
 - `valid_to` (String)
+
+<a id="nestedatt--additional_parameters"></a>
+### Nested Schema for `additional_parameters`
+
+Read-Only:
+
+- `rotating` (Boolean) Whether the certificate rotates automatically.
+
 
 <a id="nestedatt--issuer"></a>
 ### Nested Schema for `issuer`

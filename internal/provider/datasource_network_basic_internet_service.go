@@ -39,7 +39,7 @@ func (r *datasourceNetworkBasicInternetService) Metadata(ctx context.Context, re
 
 func (r *datasourceNetworkBasicInternetService) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Internet Service Resource API V2 for FortiSASE.",
+		MarkdownDescription: "Basic Internet Service Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Required: true,

@@ -3,22 +3,24 @@
 page_title: "fortisase_endpoint_ztna_rule Resource - fortisase"
 subcategory: "Endpoint"
 description: |-
-  ZTNA Rule Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.2.
+  ZTNA Rule Resource API V2 for FortiSASE. This resource requires an Endpoint Management version earlier than 7.4.
 ---
 
 # fortisase_endpoint_ztna_rule (Resource)
 
-ZTNA Rule Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.2.
+ZTNA Rule Resource API V2 for FortiSASE. This resource requires an Endpoint Management version earlier than 7.4.
 
 ## Example Usage
 
 ```terraform
+# For EMS >= 7.4, use fortisase_endpoint_ztna_tag_rule instead.
+# This resource requires EMS < 7.4.
 resource "fortisase_endpoint_ztna_tag" "ztna_tag" {
   name        = "Compliant"
   primary_key = "Compliant"
 }
 
-# This resource is only available for EMS 7.2
+# This resource requires EMS < 7.4.
 resource "fortisase_endpoint_ztna_rule" "ztna_rule" {
   primary_key = "Compliant Endpoints"
   status      = "enable"
@@ -111,8 +113,8 @@ resource "fortisase_endpoint_ztna_rule" "ztna_rule" {
 ### Optional
 
 - `comments` (String)
-- `logic` (Attributes) The property 'logic' is required when 'rules' are modified; otherwise, 'logic' will be set to a default value. This resource is restricted to EMS version: 7.2. (see [below for nested schema](#nestedatt--logic))
-- `rules` (Attributes List) The property 'logic' is required when 'rules' are modified; otherwise, 'logic' will be set to a default value. This resource is restricted to EMS version: 7.2. (see [below for nested schema](#nestedatt--rules))
+- `logic` (Attributes) The property 'logic' is required when 'rules' are modified; otherwise, 'logic' will be set to a default value. (see [below for nested schema](#nestedatt--logic))
+- `rules` (Attributes List) The property 'logic' is required when 'rules' are modified; otherwise, 'logic' will be set to a default value. (see [below for nested schema](#nestedatt--rules))
 - `status` (String)
 - `tag` (Attributes) (see [below for nested schema](#nestedatt--tag))
 

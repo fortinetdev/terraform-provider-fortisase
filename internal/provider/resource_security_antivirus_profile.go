@@ -108,9 +108,9 @@ func (r *resourceSecurityAntivirusProfile) Schema(ctx context.Context, req resou
 			},
 			"direction": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("internal-profiles", "outbound-profiles"),
+					stringvalidatorwarning.OneOf("internal", "internal-profiles", "outbound", "outbound-profiles"),
 				},
-				MarkdownDescription: "The direction of the target resource.\nSupported values: internal-profiles, outbound-profiles.",
+				MarkdownDescription: "The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.\nSupported values: internal, internal-profiles, outbound, outbound-profiles.",
 				Computed:            true,
 				Optional:            true,
 			},

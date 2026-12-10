@@ -126,8 +126,8 @@ resource "fortisase_security_ssl_ssh_profile" "no_inspection" {
 
 - `ca_certificate` (Attributes) (see [below for nested schema](#nestedatt--ca_certificate))
 - `cert_probe_failure` (String)
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `expired_certificate_action` (String)
 - `host_exemptions` (Attributes List) (see [below for nested schema](#nestedatt--host_exemptions))
 - `inspection_mode` (String)

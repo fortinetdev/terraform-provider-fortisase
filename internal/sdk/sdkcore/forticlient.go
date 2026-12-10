@@ -111,9 +111,6 @@ func (c *FortiSDKClient) GetFSSStatus() error {
 	if err != nil {
 		err = fmt.Errorf("Could not get EMS version: %v", err)
 		log.Printf("%v", err)
-	} else if ems_version == "" {
-		err = fmt.Errorf("EMS version is empty.")
-		log.Printf("%v", err)
 	} else {
 		fssstatus.EMSVersion = ems_version
 		c.FSSStatus = fssstatus

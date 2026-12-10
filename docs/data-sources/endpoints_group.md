@@ -27,8 +27,8 @@ data "fortisase_endpoints_group" "example" {
 
 ### Optional
 
-- `guid` (String) UID of the group to expand to find child groups.
-- `offset` (Number) Specifies the starting position of AD groups. Based on this the results will be seperated in AD groups and non AD groups, with AD groups containing a "total" count.
+- `guid` (String) GUID of the group whose child groups to return.
+- `offset` (Number) Specifies the starting position of the groups. The response separates AD groups from non-AD groups and includes a total for the AD groups; every group returned here is an AD group, so the non-AD group list is empty.
 
 ### Read-Only
 
@@ -48,15 +48,15 @@ Read-Only:
 
 Read-Only:
 
-- `domain` (Attributes) Reference of the endpoint/domains entry the group belongs to. (see [below for nested schema](#nestedatt--ad_groups--data--domain))
-- `domain_type` (String) Type of the endpint/domains entry the group belongs to.
+- `domain` (Attributes) Reference of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only. (see [below for nested schema](#nestedatt--ad_groups--data--domain))
+- `domain_type` (String) Type of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.
 Supported values: azure, adfs.
-- `guid` (String) UID of the group.
-- `has_child` (Boolean) Indicate if the group has child or not.
-- `id` (Number) Id of the group.
-- `is_custom_group` (Boolean) Indicate if the group is custom group or not.
+- `guid` (String) GUID of the group.
+- `has_child` (Boolean) Whether the group has child groups.
+- `id` (Number) ID of the group.
+- `is_custom_group` (Boolean) Whether the group is a custom group.
 - `name` (String) Name of the group.
-- `parent_id` (Number) Parent id of the group.
+- `parent_id` (Number) Parent ID of the group.
 - `path` (String) Path of the group.
 
 <a id="nestedatt--ad_groups--data--domain"></a>
@@ -82,15 +82,15 @@ Read-Only:
 
 Read-Only:
 
-- `domain` (Attributes) Reference of the endpoint/domains entry the group belongs to. (see [below for nested schema](#nestedatt--non_ad_groups--data--domain))
-- `domain_type` (String) Type of the endpint/domains entry the group belongs to.
+- `domain` (Attributes) Reference of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only. (see [below for nested schema](#nestedatt--non_ad_groups--data--domain))
+- `domain_type` (String) Type of the endpoint/domains entry the group belongs to. Returned by `GET /monitor-api/v1/endpoints/groups` only.
 Supported values: azure, adfs.
-- `guid` (String) UID of the group.
-- `has_child` (Boolean) Indicate if the group has child or not.
-- `id` (Number) Id of the group.
-- `is_custom_group` (Boolean) Indicate if the group is custom group or not.
+- `guid` (String) GUID of the group.
+- `has_child` (Boolean) Whether the group has child groups.
+- `id` (Number) ID of the group.
+- `is_custom_group` (Boolean) Whether the group is a custom group.
 - `name` (String) Name of the group.
-- `parent_id` (Number) Parent id of the group.
+- `parent_id` (Number) Parent ID of the group.
 - `path` (String) Path of the group.
 
 <a id="nestedatt--non_ad_groups--data--domain"></a>

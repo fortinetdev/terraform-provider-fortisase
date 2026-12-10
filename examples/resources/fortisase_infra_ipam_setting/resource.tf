@@ -1,11 +1,5 @@
-resource "random_string" "unique_id" {
-  length  = 8
-  upper   = false
-  lower   = true
-  numeric = true
-  special = false
-}
-
+# GUI: Network -> IP management -> IPAM
+# This resource is for FortiSASE 7.4. For FortiSASE 7.6, use fortisase_network_ipam_profile.
 # Note: Destroying this resource couldn't remove the IPAM setting. You need to set pools = [] to remove the IPAM setting.
 resource "fortisase_infra_ipam_setting" "example" {
   pools = [
@@ -24,4 +18,12 @@ resource "fortisase_infra_ipam_setting" "example" {
       ],
     }
   ]
+}
+
+resource "random_string" "unique_id" {
+  length  = 8
+  upper   = false
+  lower   = true
+  numeric = true
+  special = false
 }

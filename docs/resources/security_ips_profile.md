@@ -67,8 +67,8 @@ resource "fortisase_security_ips_profile" "ips_profile" {
 - `botnet_scanning` (String)
 - `comment` (String)
 - `custom_rule_groups` (Attributes List) (see [below for nested schema](#nestedatt--custom_rule_groups))
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `entries` (Attributes List) (see [below for nested schema](#nestedatt--entries))
 - `is_blocking_malicious_url` (Boolean)
 - `is_extended_log_enabled` (Boolean)

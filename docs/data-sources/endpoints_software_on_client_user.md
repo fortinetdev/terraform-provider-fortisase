@@ -23,7 +23,7 @@ data "fortisase_endpoints_software_on_client_user" "example" {
 
 ### Required
 
-- `client_user_id` (Number) The client user ID of the endpoint client.
+- `client_user_id` (Number) The client user ID of the endpoint.
 Value at least 1.
 
 ### Read-Only

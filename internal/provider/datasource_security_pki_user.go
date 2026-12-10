@@ -42,7 +42,7 @@ func (r *datasourceSecurityPkiUser) Schema(ctx context.Context, req datasource.S
 		MarkdownDescription: "PKI User Resource API for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "Primary Key of PKI User.",
+				MarkdownDescription: "Primary key of the PKI user.",
 				Required:            true,
 			},
 			"subject": schema.StringAttribute{
@@ -60,7 +60,7 @@ func (r *datasourceSecurityPkiUser) Schema(ctx context.Context, req datasource.S
 			"ca": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"name": schema.StringAttribute{
-						MarkdownDescription: "CA Cert Name",
+						MarkdownDescription: "CA certificate name",
 						Computed:            true,
 					},
 				},

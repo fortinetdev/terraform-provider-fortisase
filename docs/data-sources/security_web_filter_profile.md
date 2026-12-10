@@ -23,9 +23,12 @@ data "fortisase_security_web_filter_profile" "example" {
 
 ### Required
 
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
 - `primary_key` (String)
+
+### Optional
+
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 
 ### Read-Only
 

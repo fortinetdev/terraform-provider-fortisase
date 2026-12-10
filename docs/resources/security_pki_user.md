@@ -26,7 +26,7 @@ resource "fortisase_security_pki_user" "pki_user" {
 
 ### Required
 
-- `primary_key` (String) Primary Key of PKI User.
+- `primary_key` (String) Primary key of the PKI user.
 
 ### Optional
 
@@ -45,7 +45,7 @@ resource "fortisase_security_pki_user" "pki_user" {
 
 Optional:
 
-- `name` (String) CA Cert Name
+- `name` (String) CA certificate name
 
 ## Import
 

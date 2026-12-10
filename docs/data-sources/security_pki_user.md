@@ -23,7 +23,7 @@ data "fortisase_security_pki_user" "example" {
 
 ### Required
 
-- `primary_key` (String) Primary Key of PKI User.
+- `primary_key` (String) Primary key of the PKI user.
 
 ### Read-Only
 
@@ -38,4 +38,4 @@ data "fortisase_security_pki_user" "example" {
 
 Read-Only:
 
-- `name` (String) CA Cert Name
+- `name` (String) CA certificate name

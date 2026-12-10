@@ -44,7 +44,7 @@ func (r *resourceSecurityHtmlTemplate) Metadata(ctx context.Context, req resourc
 
 func (r *resourceSecurityHtmlTemplate) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "HTML Templates Resource API V2 for FortiSASE.",
+		MarkdownDescription: "HTML Template Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,

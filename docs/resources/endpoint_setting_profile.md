@@ -29,7 +29,7 @@ resource "fortisase_endpoint_setting_profile" "endpoint_setting_profile" {
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Optional
 

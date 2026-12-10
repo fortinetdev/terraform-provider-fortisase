@@ -1,9 +1,11 @@
+# For EMS >= 7.4, use fortisase_endpoint_ztna_tag_rule instead.
+# This resource requires EMS < 7.4.
 resource "fortisase_endpoint_ztna_tag" "ztna_tag" {
   name        = "Compliant"
   primary_key = "Compliant"
 }
 
-# This resource is only available for EMS 7.2
+# This resource requires EMS < 7.4.
 resource "fortisase_endpoint_ztna_rule" "ztna_rule" {
   primary_key = "Compliant Endpoints"
   status      = "enable"

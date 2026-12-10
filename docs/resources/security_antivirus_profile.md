@@ -44,8 +44,8 @@ resource "fortisase_security_antivirus_profile" "antivirus_profile" {
 
 - `cdr` (Attributes) (see [below for nested schema](#nestedatt--cdr))
 - `cifs` (String)
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `ftp` (String)
 - `http` (String)
 - `imap` (String)

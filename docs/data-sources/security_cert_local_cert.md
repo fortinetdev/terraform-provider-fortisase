@@ -27,6 +27,7 @@ data "fortisase_security_cert_local_cert" "example" {
 
 ### Read-Only
 
+- `additional_parameters` (Attributes) (see [below for nested schema](#nestedatt--additional_parameters))
 - `ftntid` (Number)
 - `issuer` (Attributes) (see [below for nested schema](#nestedatt--issuer))
 - `name` (String)
@@ -37,6 +38,14 @@ data "fortisase_security_cert_local_cert" "example" {
 - `usages` (Attributes List) (see [below for nested schema](#nestedatt--usages))
 - `valid_from` (String)
 - `valid_to` (String)
+
+<a id="nestedatt--additional_parameters"></a>
+### Nested Schema for `additional_parameters`
+
+Read-Only:
+
+- `rotating` (Boolean) Whether the certificate rotates automatically.
+
 
 <a id="nestedatt--issuer"></a>
 ### Nested Schema for `issuer`

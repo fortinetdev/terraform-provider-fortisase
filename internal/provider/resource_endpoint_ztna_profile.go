@@ -69,7 +69,7 @@ func (r *resourceEndpointZtnaProfile) Schema(ctx context.Context, req resource.S
 				Optional: true,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -117,7 +117,7 @@ func (r *resourceEndpointZtnaProfile) Schema(ctx context.Context, req resource.S
 							Validators: []validator.String{
 								stringvalidatorwarning.OneOf("enable", "disable"),
 							},
-							MarkdownDescription: "Application-level SAML external-browser redirect. Applies to EMS 7.4+. Omitted on earlier EMS, where redirect is per-gateway.\nSupported values: enable, disable.",
+							MarkdownDescription: "Application-level SAML external-browser redirect. Applies to Endpoint Management 7.4 or later. Omitted on earlier versions, where redirect is per-gateway.\nSupported values: enable, disable.",
 							Computed:            true,
 							Optional:            true,
 						},
@@ -144,7 +144,7 @@ func (r *resourceEndpointZtnaProfile) Schema(ctx context.Context, req resource.S
 										Validators: []validator.String{
 											stringvalidatorwarning.OneOf("enable", "disable"),
 										},
-										MarkdownDescription: "Per-gateway SAML external-browser redirect. Applies to EMS versions below 7.4. Omitted on EMS 7.4+, where redirect is application-level.\nSupported values: enable, disable.",
+										MarkdownDescription: "Per-gateway SAML external-browser redirect. Applies to Endpoint Management versions below 7.4. Omitted on 7.4 or later, where redirect is application-level.\nSupported values: enable, disable.",
 										Computed:            true,
 										Optional:            true,
 									},

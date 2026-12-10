@@ -3,13 +3,13 @@
 page_title: "fortisase_network_basic_internet_services Data Source - fortisase"
 subcategory: "Network"
 description: |-
-  Internet Service Resource API V2 for FortiSASE.
+  Basic Internet Service Resource API V2 for FortiSASE.
   fortisase_network_basic_internet_services is deprecated. Please use fortisase_network_basic_internet_service instead.
 ---
 
 # fortisase_network_basic_internet_services (Data Source)
 
-Internet Service Resource API V2 for FortiSASE.
+Basic Internet Service Resource API V2 for FortiSASE.
 fortisase_network_basic_internet_services is deprecated. Please use fortisase_network_basic_internet_service instead.
 
 ## Example Usage

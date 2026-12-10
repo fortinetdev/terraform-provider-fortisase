@@ -42,7 +42,7 @@ func (r *resourceEndpointZtnaTag) Metadata(ctx context.Context, req resource.Met
 
 func (r *resourceEndpointZtnaTag) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "ZTNA Tag Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.2.",
+		MarkdownDescription: "ZTNA Tag Resource API V2 for FortiSASE. This resource requires an Endpoint Management version earlier than 7.4.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -93,12 +93,12 @@ func (r *resourceEndpointZtnaTag) Configure(ctx context.Context, req resource.Co
 	}
 
 	support_versions := map[string][]string{
-		"EMS": {"7.2"},
+		"EMS": {"< 7.4"},
 	}
 	ok, err := checkVersionMatch(client.Client, support_versions)
 	if !ok {
 		resp.Diagnostics.AddError(
-			"FortiSASE EMS version do not support this resource.",
+			"Endpoint Management version does not support this resource.",
 			fmt.Sprintf("%v", err),
 		)
 

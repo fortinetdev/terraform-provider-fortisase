@@ -28,8 +28,14 @@ Value at least 1.
 
 ### Read-Only
 
+- `ae_enabled` (Boolean)
+- `ae_hidden` (Boolean)
+- `ae_installed` (Boolean)
 - `alias` (String)
+- `app_eng_version` (String)
+- `app_sig_version` (String)
 - `av_enabled` (Boolean)
+- `av_eng_version` (String)
 - `av_events_count` (Number)
 - `av_hidden` (Boolean)
 - `av_installed` (Boolean)
@@ -44,15 +50,25 @@ Value at least 1.
 - `av_next_scan_type` (Number)
 - `av_next_sch_type` (Number)
 - `av_scan_scheduled` (Boolean)
+- `av_sig_version` (String)
 - `caps` (Number)
+- `classification_importance_tag_id` (Number)
+- `classification_tags` (Attributes List) (see [below for nested schema](#nestedatt--classification_tags))
 - `comparable_fct_version` (Number)
+- `compliance_verification_tags` (Attributes List) (see [below for nested schema](#nestedatt--compliance_verification_tags))
 - `conn_details` (Attributes List) (see [below for nested schema](#nestedatt--conn_details))
+- `cpu` (String)
+- `cs_enabled` (Boolean)
+- `cs_hidden` (Boolean)
+- `cs_installed` (Boolean)
 - `deployment_state` (Number)
 - `deployment_state_data` (String)
 - `deployment_state_time` (String)
 - `deregister` (Number)
 - `distinguished_name` (String)
 - `domain_id` (Number)
+- `endpoint_policy_id` (Number)
+- `endpoint_policy_name` (String)
 - `fct_sn` (String)
 - `fct_version` (String)
 - `fgt_sn` (String)
@@ -67,6 +83,7 @@ Value at least 1.
 - `group_name` (String)
 - `group_tag` (String)
 - `hardware_details` (Attributes) (see [below for nested schema](#nestedatt--hardware_details))
+- `hdd` (Number)
 - `host` (String)
 - `installation_state` (Number)
 - `installer_name` (String)
@@ -76,44 +93,62 @@ Value at least 1.
 - `is_ems_online` (Boolean)
 - `is_ems_onnet` (Boolean)
 - `is_ems_registered` (Boolean)
-- `is_excluded` (Boolean)
+- `is_excluded` (Number)
 - `is_installed` (Boolean)
+- `is_ip_list_synced` (Boolean)
 - `is_managed` (Boolean)
 - `is_migrating` (Boolean)
-- `is_quarantined` (Boolean)
+- `is_quarantined` (Number)
 - `is_vuln_scanning` (Boolean)
 - `last_seen` (Number)
 - `last_vuln_scan` (Number)
 - `mac_addr` (String)
+- `memory` (String)
+- `model` (String)
 - `name` (String)
 - `orig_group_id` (Number)
 - `orig_group_name` (String)
 - `os_service_pack` (String)
 - `os_version` (String)
+- `owner` (String)
 - `profile_name` (String)
+- `public_ip_addr` (String)
 - `quarantine_access_code` (String)
 - `quarantine_message` (String)
+- `rm_enabled` (Boolean)
+- `rm_hidden` (Boolean)
+- `rm_installed` (Boolean)
 - `rs_enabled` (Boolean)
+- `rs_eng_version` (String)
 - `rs_hidden` (Boolean)
 - `rs_installed` (Boolean)
+- `rs_sig_version` (String)
+- `rtp_enabled` (Boolean)
+- `rtp_hidden` (Boolean)
+- `rtp_installed` (Boolean)
 - `run_cmd` (Number)
+- `sb_cloud_enabled` (Boolean)
+- `sb_cloud_hidden` (Boolean)
+- `sb_cloud_installed` (Boolean)
 - `sb_enabled` (Boolean)
 - `sb_events_count` (Number)
 - `sb_hidden` (Boolean)
 - `sb_installed` (Boolean)
 - `scheduled_install_time` (String)
 - `service` (String)
+- `sn` (String)
 - `ssoma_enabled` (Boolean)
 - `ssoma_hidden` (Boolean)
 - `ssoma_installed` (Boolean)
 - `sys_events_count` (Number)
-- `tags` (Attributes List) (see [below for nested schema](#nestedatt--tags))
 - `uid` (String)
 - `user_domain` (String)
+- `vendor` (String)
 - `vpn_enabled` (Boolean)
 - `vpn_hidden` (Boolean)
 - `vpn_installed` (Boolean)
 - `vuln_enabled` (Boolean)
+- `vuln_eng_version` (String)
 - `vuln_events_count` (Number)
 - `vuln_events_max_severity` (Number)
 - `vuln_hidden` (Boolean)
@@ -124,12 +159,31 @@ Value at least 1.
 - `vuln_next_start_hour` (Number)
 - `vuln_next_start_min` (Number)
 - `vuln_scan_status` (String)
+- `vuln_sig_version` (String)
 - `wf_enabled` (Boolean)
 - `wf_events_count` (Number)
 - `wf_hidden` (Boolean)
 - `wf_installed` (Boolean)
 - `ztna_enabled` (Boolean)
 - `ztna_serial` (String)
+
+<a id="nestedatt--classification_tags"></a>
+### Nested Schema for `classification_tags`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+
+
+<a id="nestedatt--compliance_verification_tags"></a>
+### Nested Schema for `compliance_verification_tags`
+
+Read-Only:
+
+- `id` (String)
+- `name` (String)
+
 
 <a id="nestedatt--conn_details"></a>
 ### Nested Schema for `conn_details`
@@ -182,12 +236,3 @@ Read-Only:
 - `ram` (String)
 - `s_n` (String)
 - `vendor` (String)
-
-
-<a id="nestedatt--tags"></a>
-### Nested Schema for `tags`
-
-Read-Only:
-
-- `id` (Number)
-- `name` (String)

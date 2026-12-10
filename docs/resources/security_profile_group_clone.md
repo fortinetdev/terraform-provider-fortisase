@@ -38,8 +38,8 @@ resource "fortisase_security_profile_group_clone" "clone_default_internal_profil
 ### Optional
 
 - `based_on` (String) The profile group you what to clone.
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `primary_key` (String)
 
 ### Read-Only

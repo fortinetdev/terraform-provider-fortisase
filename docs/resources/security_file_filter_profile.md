@@ -57,8 +57,8 @@ resource "fortisase_security_file_filter_profile" "file_filter_profile" {
 
 - `block` (Attributes List) (see [below for nested schema](#nestedatt--block))
 - `block_password_protected_files` (Boolean)
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `monitor` (Attributes List) (see [below for nested schema](#nestedatt--monitor))
 
 ### Read-Only

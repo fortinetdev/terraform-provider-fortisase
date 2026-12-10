@@ -54,7 +54,7 @@ func (r *resourceSecurityPkiUser) Schema(ctx context.Context, req resource.Schem
 				},
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "Primary Key of PKI User.",
+				MarkdownDescription: "Primary key of the PKI user.",
 				Required:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -76,7 +76,7 @@ func (r *resourceSecurityPkiUser) Schema(ctx context.Context, req resource.Schem
 			"ca": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"name": schema.StringAttribute{
-						MarkdownDescription: "CA Cert Name",
+						MarkdownDescription: "CA certificate name",
 						Computed:            true,
 						Optional:            true,
 					},

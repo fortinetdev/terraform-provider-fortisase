@@ -23,14 +23,19 @@ data "fortisase_dem_spa_application" "example" {
 
 ### Required
 
-- `primary_key` (String)
+- `primary_key` (String) Deprecated: the row key is now the `healthCheck@server` composite. Still returned on GET for monitors created before 26.4.1, which are read-only. Planned for removal two releases after 26.4.1.
+Length between 1 and 35.
 
 ### Read-Only
 
 - `fail_time` (Number)
+- `health_check` (String) With server and the '@' separator, the total must not exceed 35 characters, the health-check name limit. Commas are not allowed: the `monitorKeys` query parameter is comma-separated.
+Length between 1 and 33.
+- `hubs` (Set of String) Empty means all hubs, including hubs added later.
 - `interval` (Number)
 - `jitter_threshold` (Number)
 - `latency_threshold` (Number)
 - `packetloss_threshold` (Number)
 - `recovery_time` (Number)
-- `server` (String)
+- `server` (String) With `healthCheck` and the '@' separator, the total must not exceed 35 characters, the health-check name limit.
+Length between 1 and 33.

@@ -3,12 +3,12 @@
 page_title: "fortisase_security_per_ip_traffic_shaper Resource - fortisase"
 subcategory: "Security"
 description: |-
-  Per IP Traffic Shaper Resource API V2 for FortiSASE.
+  Per-IP Traffic Shaper Resource API V2 for FortiSASE.
 ---
 
 # fortisase_security_per_ip_traffic_shaper (Resource)
 
-Per IP Traffic Shaper Resource API V2 for FortiSASE.
+Per-IP Traffic Shaper Resource API V2 for FortiSASE.
 
 ## Example Usage
 

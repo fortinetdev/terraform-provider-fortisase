@@ -1,6 +1,8 @@
 # Proxy user single sign-on (SSO)
-# To configure this resource, please enable proxy configuration.
-# Populate the following fields with configuration from your Identity Provider.
+# To configure this resource, please enable "Network -> Proxy Configuration"
+
+# Proxy user single sign-on (SSO)
+# GUI: Access & authentication -> SSO -> Proxy
 resource "fortisase_auth_swg_saml_server" "swg_sso" {
   # [Identity Provider Configuration]
   idp_entity_id   = "https://sts.windows.net/example/"

@@ -37,7 +37,7 @@ func (r *datasourceSecurityVideoFilterYoutubeKey) Metadata(ctx context.Context, 
 
 func (r *datasourceSecurityVideoFilterYoutubeKey) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Video Filter Youtube API Key Resource API V2 for FortiSASE.",
+		MarkdownDescription: "Video Filter YouTube API Key Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Validators: []validator.String{

@@ -43,7 +43,7 @@ func (r *datasourceEndpointsSoftwareOnClientUser) Schema(ctx context.Context, re
 				Validators: []validator.Float64{
 					float64validatorwarning.AtLeast(1),
 				},
-				MarkdownDescription: "The client user ID of the endpoint client.\nValue at least 1.",
+				MarkdownDescription: "The client user ID of the endpoint.\nValue at least 1.",
 				Required:            true,
 			},
 			"software": schema.ListNestedAttribute{

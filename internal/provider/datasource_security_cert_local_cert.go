@@ -27,17 +27,18 @@ type datasourceSecurityCertLocalCert struct {
 
 // datasourceSecurityCertLocalCertModel describes the datasource data model.
 type datasourceSecurityCertLocalCertModel struct {
-	Ftntid       types.Float64                                `tfsdk:"ftntid"`
-	Name         types.String                                 `tfsdk:"name"`
-	PrimaryKey   types.String                                 `tfsdk:"primary_key"`
-	Type         types.String                                 `tfsdk:"type"`
-	Source       types.String                                 `tfsdk:"source"`
-	Issuer       *datasourceSecurityCertLocalCertIssuerModel  `tfsdk:"issuer"`
-	Subject      *datasourceSecurityCertLocalCertSubjectModel `tfsdk:"subject"`
-	ValidFrom    types.String                                 `tfsdk:"valid_from"`
-	ValidTo      types.String                                 `tfsdk:"valid_to"`
-	SerialNumber types.String                                 `tfsdk:"serial_number"`
-	Usages       []datasourceSecurityCertLocalCertUsagesModel `tfsdk:"usages"`
+	Ftntid               types.Float64                                             `tfsdk:"ftntid"`
+	Name                 types.String                                              `tfsdk:"name"`
+	PrimaryKey           types.String                                              `tfsdk:"primary_key"`
+	Type                 types.String                                              `tfsdk:"type"`
+	Source               types.String                                              `tfsdk:"source"`
+	Issuer               *datasourceSecurityCertLocalCertIssuerModel               `tfsdk:"issuer"`
+	Subject              *datasourceSecurityCertLocalCertSubjectModel              `tfsdk:"subject"`
+	ValidFrom            types.String                                              `tfsdk:"valid_from"`
+	ValidTo              types.String                                              `tfsdk:"valid_to"`
+	SerialNumber         types.String                                              `tfsdk:"serial_number"`
+	Usages               []datasourceSecurityCertLocalCertUsagesModel              `tfsdk:"usages"`
+	AdditionalParameters *datasourceSecurityCertLocalCertAdditionalParametersModel `tfsdk:"additional_parameters"`
 }
 
 func (r *datasourceSecurityCertLocalCert) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -60,7 +61,7 @@ func (r *datasourceSecurityCertLocalCert) Schema(ctx context.Context, req dataso
 			},
 			"type": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("local-cer", "emote-ca"),
+					stringvalidatorwarning.OneOf("local-cer", "remote-ca"),
 				},
 				Computed: true,
 			},
@@ -137,6 +138,15 @@ func (r *datasourceSecurityCertLocalCert) Schema(ctx context.Context, req dataso
 						"count": schema.Float64Attribute{
 							Computed: true,
 						},
+					},
+				},
+				Computed: true,
+			},
+			"additional_parameters": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"rotating": schema.BoolAttribute{
+						MarkdownDescription: "Whether the certificate rotates automatically.",
+						Computed:            true,
 					},
 				},
 				Computed: true,
@@ -248,6 +258,10 @@ func (m *datasourceSecurityCertLocalCertModel) refreshSecurityCertLocalCert(ctx 
 		m.Usages = m.flattenSecurityCertLocalCertUsagesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["additionalParameters"]; ok {
+		m.AdditionalParameters = m.AdditionalParameters.flattenSecurityCertLocalCertAdditionalParameters(ctx, v, &diags)
+	}
+
 	return diags
 }
 
@@ -283,6 +297,10 @@ type datasourceSecurityCertLocalCertSubjectModel struct {
 type datasourceSecurityCertLocalCertUsagesModel struct {
 	Type  types.String  `tfsdk:"type"`
 	Count types.Float64 `tfsdk:"count"`
+}
+
+type datasourceSecurityCertLocalCertAdditionalParametersModel struct {
+	Rotating types.Bool `tfsdk:"rotating"`
 }
 
 func (m *datasourceSecurityCertLocalCertIssuerModel) flattenSecurityCertLocalCertIssuer(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityCertLocalCertIssuerModel {
@@ -412,4 +430,19 @@ func (s *datasourceSecurityCertLocalCertModel) flattenSecurityCertLocalCertUsage
 	}
 
 	return values
+}
+
+func (m *datasourceSecurityCertLocalCertAdditionalParametersModel) flattenSecurityCertLocalCertAdditionalParameters(ctx context.Context, input interface{}, diags *diag.Diagnostics) *datasourceSecurityCertLocalCertAdditionalParametersModel {
+	if input == nil {
+		return &datasourceSecurityCertLocalCertAdditionalParametersModel{}
+	}
+	if m == nil {
+		m = &datasourceSecurityCertLocalCertAdditionalParametersModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["rotating"]; ok {
+		m.Rotating = parseBoolValue(v)
+	}
+
+	return m
 }

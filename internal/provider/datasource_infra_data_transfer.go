@@ -40,10 +40,10 @@ func (r *datasourceInfraDataTransfer) Metadata(ctx context.Context, req datasour
 
 func (r *datasourceInfraDataTransfer) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Get data transfer usage information.",
+		MarkdownDescription: "Data Transfer monitor API for FortiSASE: data transfer usage.",
 		Attributes: map[string]schema.Attribute{
 			"tenant_id": schema.StringAttribute{
-				MarkdownDescription: "Tenant ID",
+				MarkdownDescription: "Tenant ID.",
 				Computed:            true,
 			},
 			"license_start": schema.Float64Attribute{
@@ -59,11 +59,11 @@ func (r *datasourceInfraDataTransfer) Schema(ctx context.Context, req datasource
 				Computed:            true,
 			},
 			"consumed_bytes": schema.Float64Attribute{
-				MarkdownDescription: "Number of bytes the tenant has consumed since licenseStart.",
+				MarkdownDescription: "Number of bytes the tenant has consumed since `licenseStart`.",
 				Computed:            true,
 			},
 			"consumed_percent": schema.Float64Attribute{
-				MarkdownDescription: "Percent of annualAllotment that the tenant has consumed.",
+				MarkdownDescription: "Percent of `annualAllotment` that the tenant has consumed.",
 				Computed:            true,
 			},
 			"remaining_allotment": schema.Float64Attribute{

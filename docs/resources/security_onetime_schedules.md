@@ -3,13 +3,13 @@
 page_title: "fortisase_security_onetime_schedules Resource - fortisase"
 subcategory: "Security"
 description: |-
-  Onetime Schedule Resource API V2 for FortiSASE.
+  One-time Schedule Resource API V2 for FortiSASE.
   fortisase_security_onetime_schedules is deprecated. Please use fortisase_security_onetime_schedule instead.
 ---
 
 # fortisase_security_onetime_schedules (Resource)
 
-Onetime Schedule Resource API V2 for FortiSASE.
+One-time Schedule Resource API V2 for FortiSASE.
 fortisase_security_onetime_schedules is deprecated. Please use fortisase_security_onetime_schedule instead.
 
 ## Example Usage

@@ -39,12 +39,12 @@ resource "fortisase_private_access_service_connection_auth" "example" {
 
 ### Optional
 
-- `auth` (String) IPSEC authentication method.
+- `auth` (String) IPsec authentication method.
 Supported values: pki, psk.
-- `ipsec_cert_name` (String) the name of IPSEC authentication certificate that uploaded to SASE
-- `ipsec_peer_name` (String) Peer PKI user name that created on SASE for IPSEC authentication
-- `ipsec_pre_shared_key` (String) IPSEC auth by pre shared key.
-- `service_connection_id` (String) the unique uuid for service connection
+- `ipsec_cert_name` (String) Name of the IPsec authentication certificate uploaded to FortiSASE.
+- `ipsec_peer_name` (String) Name of the peer PKI user created on FortiSASE for IPsec authentication.
+- `ipsec_pre_shared_key` (String) IPsec pre-shared key.
+- `service_connection_id` (String) The UUID of the service connection.
 
 ### Read-Only
 

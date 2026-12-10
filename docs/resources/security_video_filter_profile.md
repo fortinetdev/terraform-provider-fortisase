@@ -40,8 +40,8 @@ resource "fortisase_security_video_filter_profile" "video_filter_profile" {
 
 - `channels` (Attributes List) (see [below for nested schema](#nestedatt--channels))
 - `default_action` (String)
-- `direction` (String) The direction of the target resource.
-Supported values: internal-profiles, outbound-profiles.
+- `direction` (String) The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.
+Supported values: internal, internal-profiles, outbound, outbound-profiles.
 - `fortiguard_filters` (Attributes List) (see [below for nested schema](#nestedatt--fortiguard_filters))
 
 ### Read-Only

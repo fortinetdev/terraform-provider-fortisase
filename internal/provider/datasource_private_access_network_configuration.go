@@ -27,13 +27,16 @@ type datasourcePrivateAccessNetworkConfiguration struct {
 
 // datasourcePrivateAccessNetworkConfigurationModel describes the datasource data model.
 type datasourcePrivateAccessNetworkConfigurationModel struct {
-	BgpRouterIdsSubnet types.String `tfsdk:"bgp_router_ids_subnet"`
-	AsNumber           types.String `tfsdk:"as_number"`
-	RecursiveNextHop   types.Bool   `tfsdk:"recursive_next_hop"`
-	SdwanRuleEnable    types.Bool   `tfsdk:"sdwan_rule_enable"`
-	SdwanHealthCheckVm types.String `tfsdk:"sdwan_health_check_vm"`
-	ConfigState        types.String `tfsdk:"config_state"`
-	BgpDesign          types.String `tfsdk:"bgp_design"`
+	BgpRouterIdsSubnet     types.String `tfsdk:"bgp_router_ids_subnet"`
+	AsNumber               types.String `tfsdk:"as_number"`
+	RecursiveNextHop       types.Bool   `tfsdk:"recursive_next_hop"`
+	SdwanRuleEnable        types.Bool   `tfsdk:"sdwan_rule_enable"`
+	SdwanHealthCheckVm     types.String `tfsdk:"sdwan_health_check_vm"`
+	HubSolution            types.String `tfsdk:"hub_solution"`
+	RemoteAsn              types.String `tfsdk:"remote_asn"`
+	SpacBgpRouterIdsSubnet types.String `tfsdk:"spac_bgp_router_ids_subnet"`
+	ConfigState            types.String `tfsdk:"config_state"`
+	BgpDesign              types.String `tfsdk:"bgp_design"`
 }
 
 func (r *datasourcePrivateAccessNetworkConfiguration) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -45,7 +48,7 @@ func (r *datasourcePrivateAccessNetworkConfiguration) Schema(ctx context.Context
 		MarkdownDescription: "Secure Private Access Resource API for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"bgp_router_ids_subnet": schema.StringAttribute{
-				MarkdownDescription: "Available/unused subnet that can be used to assign loopback interface IP addresses used for BGP router IDs parameter on the FortiSASE security PoPs. /28 is the minimum subnet size.",
+				MarkdownDescription: "Unused subnet from which FortiSASE assigns the loopback interface IP addresses used as BGP router IDs on its security PoPs. The minimum size is /28.",
 				Computed:            true,
 			},
 			"as_number": schema.StringAttribute{
@@ -53,29 +56,44 @@ func (r *datasourcePrivateAccessNetworkConfiguration) Schema(ctx context.Context
 				Computed:            true,
 			},
 			"recursive_next_hop": schema.BoolAttribute{
-				MarkdownDescription: "BGP Recursive Routing. Enabling this setting allows for interhub connectivity. When use BGP design on-loopback this has to be enabled.",
+				MarkdownDescription: "BGP recursive routing. Enabling this setting allows inter-hub connectivity. It must be enabled when `bgp_design` is loopback.",
 				Computed:            true,
 			},
 			"sdwan_rule_enable": schema.BoolAttribute{
-				MarkdownDescription: "Hub Selection Method. Enabling this setting the highest priority service connection that meets minimum SLA requirements is selected. Otherwise BGP MED (Multi-Exit Discriminator) will be used",
+				MarkdownDescription: "Hub selection method. When enabled, the highest-priority service connection that meets the minimum SLA requirements is selected. Otherwise, BGP MED (Multi-Exit Discriminator) is used.",
 				Computed:            true,
 			},
 			"sdwan_health_check_vm": schema.StringAttribute{
-				MarkdownDescription: "Health Check IP. Must be provided when enable sdwan rule which used to obtain Jitter, latency and packet loss measurements.",
+				MarkdownDescription: "Health check IP, used to measure jitter, latency, and packet loss. Required when `hub_solution` is `self`; a `managed` hub instead requires `remote_asn` and `spac_bgp_router_ids_subnet`.",
+				Computed:            true,
+			},
+			"hub_solution": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidatorwarning.OneOf("self", "managed"),
+				},
+				MarkdownDescription: "Who runs the hub. `self` is a hub of your own; `managed` is a hub\nFortiSASE runs for you. A managed hub needs the managed hub option\nenabled on the tenant.\n.\nSupported values: self, managed.",
+				Computed:            true,
+			},
+			"remote_asn": schema.StringAttribute{
+				MarkdownDescription: "Remote AS number expression for a managed hub. Required at create\nwhen `hub_solution` is `managed`.\n",
+				Computed:            true,
+			},
+			"spac_bgp_router_ids_subnet": schema.StringAttribute{
+				MarkdownDescription: "Router ID subnet of the managed hub, in CIDR notation. Cannot be\nchanged after creation: a different value returns 400. Ignored on a\n`self` hub.\n",
 				Computed:            true,
 			},
 			"config_state": schema.StringAttribute{
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("success", "failed", "creating", "updating", "deleting"),
 				},
-				MarkdownDescription: "Configuration state of network configuration.\nSupported values: success, failed, creating, updating, deleting.",
+				MarkdownDescription: "Configuration state of the network configuration.\nSupported values: success, failed, creating, updating, deleting.",
 				Computed:            true,
 			},
 			"bgp_design": schema.StringAttribute{
 				Validators: []validator.String{
 					stringvalidatorwarning.OneOf("overlay", "loopback"),
 				},
-				MarkdownDescription: "BGP Routing Design.\nSupported values: overlay, loopback.",
+				MarkdownDescription: "BGP routing design.\nSupported values: overlay, loopback.",
 				Computed:            true,
 			},
 		},
@@ -162,6 +180,18 @@ func (m *datasourcePrivateAccessNetworkConfigurationModel) refreshPrivateAccessN
 
 	if v, ok := o["sdwan_health_check_vm"]; ok {
 		m.SdwanHealthCheckVm = parseStringValue(v)
+	}
+
+	if v, ok := o["hub_solution"]; ok {
+		m.HubSolution = parseStringValue(v)
+	}
+
+	if v, ok := o["remote_asn"]; ok {
+		m.RemoteAsn = parseStringValue(v)
+	}
+
+	if v, ok := o["spac_bgp_router_ids_subnet"]; ok {
+		m.SpacBgpRouterIdsSubnet = parseStringValue(v)
 	}
 
 	if v, ok := o["config_state"]; ok {

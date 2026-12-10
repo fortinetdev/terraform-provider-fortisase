@@ -114,7 +114,7 @@ func (r *datasourceEndpointSettingProfile) Schema(ctx context.Context, req datas
 				Computed: true,
 			},
 			"primary_key": schema.StringAttribute{
-				MarkdownDescription: "The primary key of the object. Can be found in the response from the get request.",
+				MarkdownDescription: "The primary key of the object, as returned by the GET request.",
 				Required:            true,
 			},
 			"fct_gui": schema.SingleNestedAttribute{

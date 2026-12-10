@@ -284,38 +284,87 @@ func flattenStringList(v interface{}) interface{} {
 	return vsList
 }
 
-func checkVersionMatch(forticlient *forticlient.FortiSDKClient, supported_version_map map[string][]string) (pass bool, err error) {
-	if supported_version_map == nil || len(supported_version_map) == 0 {
+// parseEMSVersion parses numeric version segments and ignores build metadata.
+func parseEMSVersion(value string) ([]uint64, error) {
+	if !regexp.MustCompile(`^[0-9]+(?:\.[0-9]+)*(?:\+[0-9A-Za-z.-]+)?$`).MatchString(value) {
+		return nil, fmt.Errorf("Invalid Endpoint Management version %q", value)
+	}
+	numeric := strings.SplitN(value, "+", 2)[0]
+	parts := strings.Split(numeric, ".")
+	segments := make([]uint64, len(parts))
+	for i, part := range parts {
+		number, err := strconv.ParseUint(part, 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("Invalid Endpoint Management version %q: %w", value, err)
+		}
+		segments[i] = number
+	}
+	return segments, nil
+}
+
+// matchEMSVersion supports the < and >= constraints emitted by the schema parser.
+func matchEMSVersion(actual, requirement string) (bool, error) {
+	fields := strings.Fields(requirement)
+	if len(fields) != 2 || (fields[0] != "<" && fields[0] != ">=") {
+		return false, fmt.Errorf("Unsupported Endpoint Management constraint %q: expected < or >= followed by a version", requirement)
+	}
+	current, err := parseEMSVersion(actual)
+	if err != nil {
+		return false, err
+	}
+	minimum, err := parseEMSVersion(fields[1])
+	if err != nil {
+		return false, err
+	}
+	comparison := 0
+	for i := 0; i < len(current) || i < len(minimum); i++ {
+		var left, right uint64
+		if i < len(current) {
+			left = current[i]
+		}
+		if i < len(minimum) {
+			right = minimum[i]
+		}
+		if left < right {
+			comparison = -1
+			break
+		}
+		if left > right {
+			comparison = 1
+			break
+		}
+	}
+	if fields[0] == "<" {
+		return comparison < 0, nil
+	}
+	return comparison >= 0, nil
+}
+
+func checkVersionMatch(forticlient *forticlient.FortiSDKClient, supported_version_map map[string][]string) (bool, error) {
+	requirements := supported_version_map["EMS"]
+	if len(requirements) == 0 {
 		return true, nil
 	}
-
-	fssstatus := forticlient.FSSStatus
-
-	if fssstatus == nil || fssstatus.EMSVersion == "" {
-		err = forticlient.GetFSSStatus()
-		if err != nil {
-			return true, err
-		}
-		fssstatus = forticlient.FSSStatus
-	}
-
-	for k, v := range supported_version_map {
-		if k == "EMS" {
-			fss_ems_version := fssstatus.EMSVersion
-			for _, sv := range v {
-				if strings.HasPrefix(fss_ems_version, sv) {
-					return true, nil
-				}
-			}
-			if err == nil {
-				err = fmt.Errorf("Requires FortiSASE EMS version: %s, your device EMS version is: %s.", v, fss_ems_version)
-			} else {
-				err = fmt.Errorf("Requires FortiSASE EMS version: %s, your device EMS version is: %s. %v", v, fss_ems_version, err)
-			}
+	status := forticlient.FSSStatus
+	if status == nil || status.EMSVersion == "" {
+		if err := forticlient.GetFSSStatus(); err != nil {
 			return false, err
 		}
+		status = forticlient.FSSStatus
 	}
-	return true, nil
+	if status == nil || status.EMSVersion == "" {
+		return true, nil
+	}
+	for _, requirement := range requirements {
+		matches, err := matchEMSVersion(status.EMSVersion, requirement)
+		if err != nil {
+			return false, err
+		}
+		if matches {
+			return true, nil
+		}
+	}
+	return false, fmt.Errorf("Requires Endpoint Management version %v; current version is %s", requirements, status.EMSVersion)
 }
 
 func toCertFormat(v interface{}) interface{} {

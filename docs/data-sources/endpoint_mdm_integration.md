@@ -3,12 +3,12 @@
 page_title: "fortisase_endpoint_mdm_integration Data Source - fortisase"
 subcategory: "Endpoint"
 description: |-
-  MDM Integration Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+  MDM Integration Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 ---
 
 # fortisase_endpoint_mdm_integration (Data Source)
 
-MDM Integration Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+MDM Integration Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 
 ## Example Usage
 

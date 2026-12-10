@@ -3,13 +3,13 @@
 page_title: "fortisase_dem_custom_saas_apps Data Source - fortisase"
 subcategory: "Others"
 description: |-
-  DEM Custom SaaS Applications Resource API V2 for FortiSASE.
+  DEM Custom SaaS Application Resource API V2 for FortiSASE.
   fortisase_dem_custom_saas_apps is deprecated. Please use fortisase_dem_custom_saas_app instead.
 ---
 
 # fortisase_dem_custom_saas_apps (Data Source)
 
-DEM Custom SaaS Applications Resource API V2 for FortiSASE.
+DEM Custom SaaS Application Resource API V2 for FortiSASE.
 fortisase_dem_custom_saas_apps is deprecated. Please use fortisase_dem_custom_saas_app instead.
 
 ## Example Usage
@@ -25,7 +25,7 @@ data "fortisase_dem_custom_saas_app" "example" {
 
 ### Required
 
-- `primary_key` (String) The primary key object of the DEM custom SaaS application. Can not be updated once created.
+- `primary_key` (String) The primary key of the DEM custom SaaS application. It cannot be changed after creation.
 Length between 1 and 253.
 
 ### Read-Only

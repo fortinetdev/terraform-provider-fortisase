@@ -3,12 +3,12 @@
 page_title: "fortisase_endpoint_ztna_tag_rule Data Source - fortisase"
 subcategory: "Endpoint"
 description: |-
-  ZTNA Tag Rule Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+  ZTNA Tag Rule Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 ---
 
 # fortisase_endpoint_ztna_tag_rule (Data Source)
 
-ZTNA Tag Rule Resource API V2 for FortiSASE. This resource is restricted to EMS version: 7.4.
+ZTNA Tag Rule Resource API V2 for FortiSASE. This resource requires Endpoint Management 7.4 or later.
 
 ## Example Usage
 

@@ -39,13 +39,13 @@ type resourceSecurityInternalReversePolicyModel struct {
 	Enabled      types.Bool                                               `tfsdk:"enabled"`
 	Scope        types.String                                             `tfsdk:"scope"`
 	Sources      []resourceSecurityInternalReversePolicySourcesModel      `tfsdk:"sources"`
+	Destinations []resourceSecurityInternalReversePolicyDestinationsModel `tfsdk:"destinations"`
 	Services     []resourceSecurityInternalReversePolicyServicesModel     `tfsdk:"services"`
 	Action       types.String                                             `tfsdk:"action"`
 	Schedule     *resourceSecurityInternalReversePolicyScheduleModel      `tfsdk:"schedule"`
 	Comments     types.String                                             `tfsdk:"comments"`
 	ProfileGroup *resourceSecurityInternalReversePolicyProfileGroupModel  `tfsdk:"profile_group"`
 	LogTraffic   types.String                                             `tfsdk:"log_traffic"`
-	Destinations []resourceSecurityInternalReversePolicyDestinationsModel `tfsdk:"destinations"`
 }
 
 func (r *resourceSecurityInternalReversePolicy) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -128,7 +128,25 @@ func (r *resourceSecurityInternalReversePolicy) Schema(ctx context.Context, req 
 						},
 						"datasource": schema.StringAttribute{
 							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds"),
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "security/ip-threat-feeds", "infra/spac/apps"),
+							},
+							Optional: true,
+						},
+					},
+				},
+				Computed: true,
+				Optional: true,
+			},
+			"destinations": schema.ListNestedAttribute{
+				MarkdownDescription: "Policy destinations. Under `scope=specify` this is the edge-device selection; under `scope=vpn-user` it narrows the matched agent users to those holding an address from the named IPAM profiles.",
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"primary_key": schema.StringAttribute{
+							Optional: true,
+						},
+						"datasource": schema.StringAttribute{
+							Validators: []validator.String{
+								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "infra/ssids", "infra/fortigates", "infra/extenders", "network/ipam-profiles"),
 							},
 							Optional: true,
 						},
@@ -189,23 +207,6 @@ func (r *resourceSecurityInternalReversePolicy) Schema(ctx context.Context, req 
 						},
 						Computed: true,
 						Optional: true,
-					},
-				},
-				Computed: true,
-				Optional: true,
-			},
-			"destinations": schema.ListNestedAttribute{
-				NestedObject: schema.NestedAttributeObject{
-					Attributes: map[string]schema.Attribute{
-						"primary_key": schema.StringAttribute{
-							Optional: true,
-						},
-						"datasource": schema.StringAttribute{
-							Validators: []validator.String{
-								stringvalidatorwarning.OneOf("network/hosts", "network/host-groups", "infra/ssids", "infra/fortigates", "infra/extenders"),
-							},
-							Optional: true,
-						},
 					},
 				},
 				Computed: true,
@@ -512,6 +513,10 @@ func (m *resourceSecurityInternalReversePolicyModel) refreshSecurityInternalReve
 		m.Sources = m.flattenSecurityInternalReversePolicySourcesList(ctx, v, &diags)
 	}
 
+	if v, ok := o["destinations"]; ok {
+		m.Destinations = m.flattenSecurityInternalReversePolicyDestinationsList(ctx, v, &diags)
+	}
+
 	if v, ok := o["services"]; ok {
 		m.Services = m.flattenSecurityInternalReversePolicyServicesList(ctx, v, &diags)
 	}
@@ -536,10 +541,6 @@ func (m *resourceSecurityInternalReversePolicyModel) refreshSecurityInternalReve
 		m.LogTraffic = parseStringValue(v)
 	}
 
-	if v, ok := o["destinations"]; ok {
-		m.Destinations = m.flattenSecurityInternalReversePolicyDestinationsList(ctx, v, &diags)
-	}
-
 	return diags
 }
 
@@ -558,6 +559,10 @@ func (data *resourceSecurityInternalReversePolicyModel) getCreateObjectSecurityI
 	}
 
 	result["sources"] = data.expandSecurityInternalReversePolicySourcesList(ctx, data.Sources, diags)
+
+	if data.Destinations != nil {
+		result["destinations"] = data.expandSecurityInternalReversePolicyDestinationsList(ctx, data.Destinations, diags)
+	}
 
 	result["services"] = data.expandSecurityInternalReversePolicyServicesList(ctx, data.Services, diags)
 
@@ -582,10 +587,6 @@ func (data *resourceSecurityInternalReversePolicyModel) getCreateObjectSecurityI
 		result["logTraffic"] = data.LogTraffic.ValueString()
 	}
 
-	if data.Destinations != nil {
-		result["destinations"] = data.expandSecurityInternalReversePolicyDestinationsList(ctx, data.Destinations, diags)
-	}
-
 	return &result
 }
 
@@ -605,6 +606,10 @@ func (data *resourceSecurityInternalReversePolicyModel) getUpdateObjectSecurityI
 
 	if data.Sources != nil {
 		result["sources"] = data.expandSecurityInternalReversePolicySourcesList(ctx, data.Sources, diags)
+	}
+
+	if data.Destinations != nil {
+		result["destinations"] = data.expandSecurityInternalReversePolicyDestinationsList(ctx, data.Destinations, diags)
 	}
 
 	if data.Services != nil {
@@ -632,10 +637,6 @@ func (data *resourceSecurityInternalReversePolicyModel) getUpdateObjectSecurityI
 		result["logTraffic"] = data.LogTraffic.ValueString()
 	}
 
-	if data.Destinations != nil {
-		result["destinations"] = data.expandSecurityInternalReversePolicyDestinationsList(ctx, data.Destinations, diags)
-	}
-
 	return &result
 }
 
@@ -649,6 +650,11 @@ func (data *resourceSecurityInternalReversePolicyModel) getURLObjectSecurityInte
 }
 
 type resourceSecurityInternalReversePolicySourcesModel struct {
+	PrimaryKey types.String `tfsdk:"primary_key"`
+	Datasource types.String `tfsdk:"datasource"`
+}
+
+type resourceSecurityInternalReversePolicyDestinationsModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -669,11 +675,6 @@ type resourceSecurityInternalReversePolicyProfileGroupModel struct {
 }
 
 type resourceSecurityInternalReversePolicyProfileGroupGroupModel struct {
-	PrimaryKey types.String `tfsdk:"primary_key"`
-	Datasource types.String `tfsdk:"datasource"`
-}
-
-type resourceSecurityInternalReversePolicyDestinationsModel struct {
 	PrimaryKey types.String `tfsdk:"primary_key"`
 	Datasource types.String `tfsdk:"datasource"`
 }
@@ -726,6 +727,75 @@ func (s *resourceSecurityInternalReversePolicyModel) flattenSecurityInternalReve
 	aligned := make([]resourceSecurityInternalReversePolicySourcesModel, 0, len(values))
 	used := make([]bool, len(values))
 	for _, previous := range s.Sources {
+		if previous.PrimaryKey.IsNull() || previous.PrimaryKey.IsUnknown() ||
+			previous.Datasource.IsNull() || previous.Datasource.IsUnknown() {
+			continue
+		}
+		for i, current := range values {
+			if !used[i] && previous.PrimaryKey.Equal(current.PrimaryKey) &&
+				previous.Datasource.Equal(current.Datasource) {
+				aligned = append(aligned, current)
+				used[i] = true
+				break
+			}
+		}
+	}
+	for i, current := range values {
+		if !used[i] {
+			aligned = append(aligned, current)
+		}
+	}
+	return aligned
+}
+
+func (m *resourceSecurityInternalReversePolicyDestinationsModel) flattenSecurityInternalReversePolicyDestinations(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityInternalReversePolicyDestinationsModel {
+	if input == nil {
+		return &resourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+	if m == nil {
+		m = &resourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+	o := input.(map[string]interface{})
+	if v, ok := o["primaryKey"]; ok {
+		m.PrimaryKey = parseStringValue(v)
+	}
+
+	if v, ok := o["datasource"]; ok {
+		m.Datasource = parseStringValue(v)
+	}
+
+	return m
+}
+
+func (s *resourceSecurityInternalReversePolicyModel) flattenSecurityInternalReversePolicyDestinationsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []resourceSecurityInternalReversePolicyDestinationsModel {
+	if o == nil {
+		return []resourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	var l []interface{}
+	switch v := o.(type) {
+	case []interface{}:
+		l = v
+	case map[string]interface{}:
+		l = []interface{}{v}
+	default:
+		diags.AddError("Argument destinations is not type of []interface{}.", "")
+		return []resourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	if len(l) == 0 || l[0] == nil {
+		return []resourceSecurityInternalReversePolicyDestinationsModel{}
+	}
+
+	values := make([]resourceSecurityInternalReversePolicyDestinationsModel, len(l))
+	for i, ele := range l {
+		var m resourceSecurityInternalReversePolicyDestinationsModel
+		values[i] = *m.flattenSecurityInternalReversePolicyDestinations(ctx, ele, diags)
+	}
+
+	aligned := make([]resourceSecurityInternalReversePolicyDestinationsModel, 0, len(values))
+	used := make([]bool, len(values))
+	for _, previous := range s.Destinations {
 		if previous.PrimaryKey.IsNull() || previous.PrimaryKey.IsUnknown() ||
 			previous.Datasource.IsNull() || previous.Datasource.IsUnknown() {
 			continue
@@ -873,75 +943,6 @@ func (m *resourceSecurityInternalReversePolicyProfileGroupGroupModel) flattenSec
 	return m
 }
 
-func (m *resourceSecurityInternalReversePolicyDestinationsModel) flattenSecurityInternalReversePolicyDestinations(ctx context.Context, input interface{}, diags *diag.Diagnostics) *resourceSecurityInternalReversePolicyDestinationsModel {
-	if input == nil {
-		return &resourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-	if m == nil {
-		m = &resourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-	o := input.(map[string]interface{})
-	if v, ok := o["primaryKey"]; ok {
-		m.PrimaryKey = parseStringValue(v)
-	}
-
-	if v, ok := o["datasource"]; ok {
-		m.Datasource = parseStringValue(v)
-	}
-
-	return m
-}
-
-func (s *resourceSecurityInternalReversePolicyModel) flattenSecurityInternalReversePolicyDestinationsList(ctx context.Context, o interface{}, diags *diag.Diagnostics) []resourceSecurityInternalReversePolicyDestinationsModel {
-	if o == nil {
-		return []resourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	var l []interface{}
-	switch v := o.(type) {
-	case []interface{}:
-		l = v
-	case map[string]interface{}:
-		l = []interface{}{v}
-	default:
-		diags.AddError("Argument destinations is not type of []interface{}.", "")
-		return []resourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	if len(l) == 0 || l[0] == nil {
-		return []resourceSecurityInternalReversePolicyDestinationsModel{}
-	}
-
-	values := make([]resourceSecurityInternalReversePolicyDestinationsModel, len(l))
-	for i, ele := range l {
-		var m resourceSecurityInternalReversePolicyDestinationsModel
-		values[i] = *m.flattenSecurityInternalReversePolicyDestinations(ctx, ele, diags)
-	}
-
-	aligned := make([]resourceSecurityInternalReversePolicyDestinationsModel, 0, len(values))
-	used := make([]bool, len(values))
-	for _, previous := range s.Destinations {
-		if previous.PrimaryKey.IsNull() || previous.PrimaryKey.IsUnknown() ||
-			previous.Datasource.IsNull() || previous.Datasource.IsUnknown() {
-			continue
-		}
-		for i, current := range values {
-			if !used[i] && previous.PrimaryKey.Equal(current.PrimaryKey) &&
-				previous.Datasource.Equal(current.Datasource) {
-				aligned = append(aligned, current)
-				used[i] = true
-				break
-			}
-		}
-	}
-	for i, current := range values {
-		if !used[i] {
-			aligned = append(aligned, current)
-		}
-	}
-	return aligned
-}
-
 func (data *resourceSecurityInternalReversePolicySourcesModel) expandSecurityInternalReversePolicySources(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
 	result := make(map[string]interface{})
 	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
@@ -959,6 +960,27 @@ func (s *resourceSecurityInternalReversePolicyModel) expandSecurityInternalRever
 	result := make([]map[string]interface{}, len(l))
 	for i, item := range l {
 		result[i] = item.expandSecurityInternalReversePolicySources(ctx, diags)
+	}
+	return result
+}
+
+func (data *resourceSecurityInternalReversePolicyDestinationsModel) expandSecurityInternalReversePolicyDestinations(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
+	result := make(map[string]interface{})
+	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
+		result["primaryKey"] = data.PrimaryKey.ValueString()
+	}
+
+	if !data.Datasource.IsNull() && !data.Datasource.IsUnknown() {
+		result["datasource"] = data.Datasource.ValueString()
+	}
+
+	return result
+}
+
+func (s *resourceSecurityInternalReversePolicyModel) expandSecurityInternalReversePolicyDestinationsList(ctx context.Context, l []resourceSecurityInternalReversePolicyDestinationsModel, diags *diag.Diagnostics) []map[string]interface{} {
+	result := make([]map[string]interface{}, len(l))
+	for i, item := range l {
+		result[i] = item.expandSecurityInternalReversePolicyDestinations(ctx, diags)
 	}
 	return result
 }
@@ -1021,26 +1043,5 @@ func (data *resourceSecurityInternalReversePolicyProfileGroupGroupModel) expandS
 		result["datasource"] = data.Datasource.ValueString()
 	}
 
-	return result
-}
-
-func (data *resourceSecurityInternalReversePolicyDestinationsModel) expandSecurityInternalReversePolicyDestinations(ctx context.Context, diags *diag.Diagnostics) map[string]interface{} {
-	result := make(map[string]interface{})
-	if !data.PrimaryKey.IsNull() && !data.PrimaryKey.IsUnknown() {
-		result["primaryKey"] = data.PrimaryKey.ValueString()
-	}
-
-	if !data.Datasource.IsNull() && !data.Datasource.IsUnknown() {
-		result["datasource"] = data.Datasource.ValueString()
-	}
-
-	return result
-}
-
-func (s *resourceSecurityInternalReversePolicyModel) expandSecurityInternalReversePolicyDestinationsList(ctx context.Context, l []resourceSecurityInternalReversePolicyDestinationsModel, diags *diag.Diagnostics) []map[string]interface{} {
-	result := make([]map[string]interface{}, len(l))
-	for i, item := range l {
-		result[i] = item.expandSecurityInternalReversePolicyDestinations(ctx, diags)
-	}
 	return result
 }

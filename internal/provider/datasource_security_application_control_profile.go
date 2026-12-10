@@ -76,10 +76,10 @@ func (r *datasourceSecurityApplicationControlProfile) Schema(ctx context.Context
 			},
 			"direction": schema.StringAttribute{
 				Validators: []validator.String{
-					stringvalidatorwarning.OneOf("internal-profiles", "outbound-profiles"),
+					stringvalidatorwarning.OneOf("internal", "internal-profiles", "outbound", "outbound-profiles"),
 				},
-				MarkdownDescription: "The direction of the target resource.\nSupported values: internal-profiles, outbound-profiles.",
-				Required:            true,
+				MarkdownDescription: "The direction of the target resource. `internal` and `outbound` are aliases of `internal-profiles` and `outbound-profiles`, matching the values returned in `$meta.direction`.\nSupported values: internal, internal-profiles, outbound, outbound-profiles.",
+				Optional:            true,
 			},
 			"controls": schema.ListNestedAttribute{
 				MarkdownDescription: "Generic controls defining actions for applications, filters, and overrides. Array order matters. Entries are evaluated first-to-last. Overrides must be placed ahead of application category controls for correct evaluation.",
@@ -92,12 +92,12 @@ func (r *datasourceSecurityApplicationControlProfile) Schema(ctx context.Context
 							Computed: true,
 						},
 						"risk": schema.SetAttribute{
-							MarkdownDescription: "Risk level(s) with 1 being lowest and 5 being highest",
+							MarkdownDescription: "Risk levels, from 1 (lowest) to 5 (highest).",
 							Computed:            true,
 							ElementType:         types.Int64Type,
 						},
 						"popularity": schema.SetAttribute{
-							MarkdownDescription: "Popularity level(s) with 1 being lowest and 5 being highest",
+							MarkdownDescription: "Popularity levels, from 1 (lowest) to 5 (highest).",
 							Computed:            true,
 							ElementType:         types.Int64Type,
 						},

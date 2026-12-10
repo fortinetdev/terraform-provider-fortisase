@@ -25,7 +25,7 @@ data "fortisase_endpoint_connection_profile" "example" {
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Read-Only
 
@@ -36,22 +36,23 @@ Supported values: webBrowser, electron, webView2.
 - `auth_before_user_logon` (Boolean)
 - `available_vp_ns` (Attributes List, Deprecated) (see [below for nested schema](#nestedatt--available_vp_ns))
 - `available_vpns` (Attributes List) (see [below for nested schema](#nestedatt--available_vpns))
-- `before_logon_saml_auth` (String) Specifies the browser framework used for Pre-logon VPN SAML authentication.
+- `before_logon_saml_auth` (String) Specifies the browser framework used for pre-logon VPN SAML authentication.
 Supported values: webBrowser, electron.
 - `connect_to_forti_sase` (String, Deprecated)
 - `connect_to_fortisase` (String)
 - `disable_internet_check` (String)
-- `dns_registration` (Attributes) Which adapter addresses FortiClient registers with the DNS server, selected per profile scope: onNet applies to the on-net endpoint profile, offNet to the off-net profile. On GET, offNet mirrors onNet when the policy has no off-net profile. (see [below for nested schema](#nestedatt--dns_registration))
+- `dns_registration` (Attributes) Which adapter addresses FortiClient registers with the DNS server, selected per profile scope: `onNet` applies to the on-net endpoint profile, `offNet` to the off-net profile. On GET, `offNet` mirrors `onNet` when the policy has no off-net profile. (see [below for nested schema](#nestedatt--dns_registration))
 - `enable_invalid_server_cert_warning` (String)
 - `endpoint_on_net_bypass` (Boolean)
+- `ipsec_tunnel_configuration_profile` (Attributes) (see [below for nested schema](#nestedatt--ipsec_tunnel_configuration_profile))
 - `lockdown` (Attributes) (see [below for nested schema](#nestedatt--lockdown))
 - `mtu_size` (Number)
 - `off_net_split_tunnel` (Attributes) (see [below for nested schema](#nestedatt--off_net_split_tunnel))
 - `on_fabric_rule_set` (Attributes) (see [below for nested schema](#nestedatt--on_fabric_rule_set))
 - `pre_logon` (Attributes) (see [below for nested schema](#nestedatt--pre_logon))
-- `prefer_ipsec_vpn_dns` (String) Add both the tunnel DNS and the physical DNS to the default NRPT rule for every IPsec tunnel in this profile. Also controls DNS suffix capacity: enable applies every suffix to the global search list, disable applies only the first suffix per tunnel. Cannot be enabled at the same time as any tunnel's dnsResolution. Windows only, FortiClient 7.4.8 and later.
+- `prefer_ipsec_vpn_dns` (String) Add both the tunnel DNS and the physical DNS to the default NRPT rule for every IPsec tunnel in this profile. Also controls DNS suffix capacity: enable applies every suffix to the global search list, disable applies only the first suffix per tunnel. Cannot be enabled at the same time as any tunnel's `dnsResolution`. Windows only, FortiClient 7.4.8 or later.
 Supported values: enable, disable.
-- `prefer_ipsec_vpn_dns_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors preferIpsecVpnDns when the policy has no off-net profile.
+- `prefer_ipsec_vpn_dns_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors `preferIpsecVpnDns` when the policy has no off-net profile.
 Supported values: enable, disable.
 - `preferred_dtls_tunnel` (String)
 - `secure_internet_access` (Attributes) (see [below for nested schema](#nestedatt--secure_internet_access))
@@ -66,33 +67,36 @@ Supported values: enable, disable.
 
 Read-Only:
 
-- `allow_concurrent_vpn` (Boolean) When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level allowConcurrentVPN is enabled. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later. The property is rejected on writes and omitted from reads on older EMS.
+- `allow_concurrent_vpn` (Boolean) When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level `allowConcurrentVPN` is enabled. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later. The property is rejected on writes and omitted from reads on older Endpoint Management versions.
 - `allow_fido_auth` (String)
 - `auth_method` (String)
 - `authenticate_with_sso` (String)
 - `connect_disconnect_scripts` (Attributes) (see [below for nested schema](#nestedatt--available_vp_ns--connect_disconnect_scripts))
-- `dns_priority` (Number) DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `dns_priority` (Number) DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 Value between 1 and 50.
-- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.
+- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
-- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
+- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
 - `dns_resolution_conflict_off_net` (Boolean) Read-only. Applied to the off-net endpoint profile. Returned on GET and ignored on PUT.
-- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.
+- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
 - `dns_suffixes` (Set of String)
 - `dpd` (String)
 - `dpd_retry_count` (Number)
 - `dpd_retry_interval` (Number)
-- `eap_enabled` (Boolean) Per-tunnel EAP for this manual IPsec VPN entry in availableVPNs.
+- `eap_enabled` (Boolean) Per-tunnel EAP for this manual IPsec VPN entry in `availableVPNs`.
 - `enable_local_lan` (String)
 - `encapsulation_mode` (String)
 - `external_browser_saml_login` (String)
+- `ipsec_tunnel_configuration_profile` (Attributes) (see [below for nested schema](#nestedatt--available_vp_ns--ipsec_tunnel_configuration_profile))
 - `ipv4_only` (String)
 - `name` (String)
-- `pinned` (Boolean) Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `network_id` (Number)
+- `pinned` (Boolean) Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 - `port` (Number)
 - `posture_check` (Attributes) (see [below for nested schema](#nestedatt--available_vp_ns--posture_check))
 - `pre_shared_key` (String)
+- `prevent_multi_user_sessions` (String)
 - `remote_gateway` (String)
 - `require_certificate` (String)
 - `saml_port` (Number)
@@ -115,6 +119,15 @@ Read-Only:
 - `on_connect_windows` (String)
 - `on_disconnect_mac` (String)
 - `on_disconnect_windows` (String)
+
+
+<a id="nestedatt--available_vp_ns--ipsec_tunnel_configuration_profile"></a>
+### Nested Schema for `available_vp_ns.ipsec_tunnel_configuration_profile`
+
+Read-Only:
+
+- `datasource` (String)
+- `primary_key` (String)
 
 
 <a id="nestedatt--available_vp_ns--posture_check"></a>
@@ -142,33 +155,36 @@ Read-Only:
 
 Read-Only:
 
-- `allow_concurrent_vpn` (Boolean) When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level allowConcurrentVPN is enabled. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later. The property is rejected on writes and omitted from reads on older EMS.
+- `allow_concurrent_vpn` (Boolean) When enabled, marks this manual IPsec VPN tunnel as eligible to run concurrently with the Secure Internet Access tunnel and other concurrent-enabled tunnels. Takes effect only while the SIA-level `allowConcurrentVPN` is enabled. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later. The property is rejected on writes and omitted from reads on older Endpoint Management versions.
 - `allow_fido_auth` (String)
 - `auth_method` (String)
 - `authenticate_with_sso` (String)
 - `connect_disconnect_scripts` (Attributes) (see [below for nested schema](#nestedatt--available_vpns--connect_disconnect_scripts))
-- `dns_priority` (Number) DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `dns_priority` (Number) DNS priority for this manual IPsec VPN tunnel. Lower values take higher priority. Valid range is 1-50. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 Value between 1 and 50.
-- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.
+- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
-- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
+- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
 - `dns_resolution_conflict_off_net` (Boolean) Read-only. Applied to the off-net endpoint profile. Returned on GET and ignored on PUT.
-- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.
+- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
 - `dns_suffixes` (Set of String)
 - `dpd` (String)
 - `dpd_retry_count` (Number)
 - `dpd_retry_interval` (Number)
-- `eap_enabled` (Boolean) Per-tunnel EAP for this manual IPsec VPN entry in availableVPNs.
+- `eap_enabled` (Boolean) Per-tunnel EAP for this manual IPsec VPN entry in `availableVPNs`.
 - `enable_local_lan` (String)
 - `encapsulation_mode` (String)
 - `external_browser_saml_login` (String)
+- `ipsec_tunnel_configuration_profile` (Attributes) (see [below for nested schema](#nestedatt--available_vpns--ipsec_tunnel_configuration_profile))
 - `ipv4_only` (String)
 - `name` (String)
-- `pinned` (Boolean) Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `network_id` (Number)
+- `pinned` (Boolean) Pins this VPN tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting the Secure Internet Access tunnel. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 - `port` (Number)
 - `posture_check` (Attributes) (see [below for nested schema](#nestedatt--available_vpns--posture_check))
 - `pre_shared_key` (String)
+- `prevent_multi_user_sessions` (String)
 - `remote_gateway` (String)
 - `require_certificate` (String)
 - `saml_port` (Number)
@@ -191,6 +207,15 @@ Read-Only:
 - `on_connect_windows` (String)
 - `on_disconnect_mac` (String)
 - `on_disconnect_windows` (String)
+
+
+<a id="nestedatt--available_vpns--ipsec_tunnel_configuration_profile"></a>
+### Nested Schema for `available_vpns.ipsec_tunnel_configuration_profile`
+
+Read-Only:
+
+- `datasource` (String)
+- `primary_key` (String)
 
 
 <a id="nestedatt--available_vpns--posture_check"></a>
@@ -222,6 +247,14 @@ Read-Only:
 Supported values: both, physicalOnly, tunnelOnly.
 - `on_net` (String) Applied to the on-net endpoint profile.
 Supported values: both, physicalOnly, tunnelOnly.
+
+
+<a id="nestedatt--ipsec_tunnel_configuration_profile"></a>
+### Nested Schema for `ipsec_tunnel_configuration_profile`
+
+Read-Only:
+
+- `datasource` (String)
 
 
 <a id="nestedatt--lockdown"></a>
@@ -339,29 +372,30 @@ Read-Only:
 
 Read-Only:
 
-- `allow_concurrent_vpn` (Boolean) Allows the Secure Internet Access tunnel to run concurrently with other VPN tunnels on the FortiClient. Only valid when vpnType is ipSecVPN. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `allow_concurrent_vpn` (Boolean) Allows the Secure Internet Access tunnel to run concurrently with other VPN tunnels on the FortiClient. Only valid when `vpnType` is `ipSecVPN`. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 - `allow_fido_auth` (String)
 - `authenticate_with_sso` (String)
 - `connect_disconnect_scripts` (Attributes) (see [below for nested schema](#nestedatt--secure_internet_access--connect_disconnect_scripts))
-- `dns_priority` (Number) DNS priority for the Secure Internet Access IPsec tunnel. Lower values take higher priority. Valid range is 1-50. Only valid when vpnType is ipSecVPN. Requires EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `dns_priority` (Number) DNS priority for the Secure Internet Access IPsec tunnel. Lower values take higher priority. Valid range is 1-50. Only valid when `vpnType` is `ipSecVPN`. Requires Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 Value between 1 and 50.
-- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires preferIpsecVpnDns to be disabled; a profile-wide preferIpsecVpnDns supersedes it. Windows only, FortiClient 7.4.8 and later.
+- `dns_resolution` (String) Windows DNS resolution for this IPsec tunnel. Requires `preferIpsecVpnDns` to be disabled; a profile-wide `preferIpsecVpnDns` supersedes it. Windows only, FortiClient 7.4.8 or later.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
-- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both block_outside_dns and no_vnic_dns_server enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
+- `dns_resolution_conflict` (Boolean) Read-only. True when the stored tunnel has both `block_outside_dns` and `no_vnic_dns_server` enabled, a combination this enum cannot express. Returned on GET and ignored on PUT.
 - `dns_resolution_conflict_off_net` (Boolean) Read-only. Applied to the off-net endpoint profile. Returned on GET and ignored on PUT.
-- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors dnsResolution when the policy has no off-net profile.
+- `dns_resolution_off_net` (String) Applied to the off-net endpoint profile. On GET, mirrors `dnsResolution` when the policy has no off-net profile.
 Supported values: default, vpnDnsOnly, physicalDnsOnly.
 - `dns_suffixes` (Set of String)
 - `dpd` (String)
 - `dpd_retry_count` (Number)
 - `dpd_retry_interval` (Number)
-- `eap_enabled` (Boolean) When vpnType is ipSecVPN, sets EAP (eap_method) on the Secure Internet Access tunnel(s) only (SIA-named connections), for both on-net and off-net EMS profiles. Custom/manual IPsec tunnels use availableVPNs[].eapEnabled.
+- `eap_enabled` (Boolean) When `vpnType` is `ipSecVPN`, enables EAP on the Secure Internet Access tunnels only, in both the on-net and off-net Endpoint Management profiles. Manual IPsec tunnels use `availableVPNs[].eapEnabled`.
 - `enable_local_lan` (String)
 - `encapsulation_mode` (String)
 - `external_browser_saml_login` (String)
 - `failover_sequence` (Set of String)
-- `pinned` (Boolean) Pins the Secure Internet Access tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting this one. Requires FortiClient 7.4.4+ and EMS 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
+- `pinned` (Boolean) Pins the Secure Internet Access tunnel to raise its visibility in FortiClient: the pinned tunnel is surfaced to the top of the FortiClient right-click (FortiTray) menu and the available-VPNs list for quick connect, and appears in the 'Selected VPNs' view. Applies to both SSL and IPsec tunnels. At most 3 tunnels can be pinned per profile, counting this one. Requires FortiClient 7.4.4 or later and Endpoint Management 7.4.4 or later; the property is rejected on writes and omitted from reads otherwise.
 - `posture_check` (Attributes) (see [below for nested schema](#nestedatt--secure_internet_access--posture_check))
+- `prevent_multi_user_sessions` (String)
 
 <a id="nestedatt--secure_internet_access--connect_disconnect_scripts"></a>
 ### Nested Schema for `secure_internet_access.connect_disconnect_scripts`

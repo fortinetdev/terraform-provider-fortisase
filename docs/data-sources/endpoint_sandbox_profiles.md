@@ -25,7 +25,7 @@ data "fortisase_endpoint_sandbox_profile" "example" {
 
 ### Required
 
-- `primary_key` (String) The primary key of the object. Can be found in the response from the get request.
+- `primary_key` (String) The primary key of the object, as returned by the GET request.
 
 ### Read-Only
 
@@ -34,7 +34,7 @@ data "fortisase_endpoint_sandbox_profile" "example" {
 - `exceptions` (Attributes) (see [below for nested schema](#nestedatt--exceptions))
 - `file_submission_options` (Attributes) (see [below for nested schema](#nestedatt--file_submission_options))
 - `host_name` (String)
-- `notification_type` (Number) Integer representing how notifications should be handled on FortiSandbox file submission. 0 - display notification balloon when malware is detected in a submission. 1 - display a popup for all file submissions.
+- `notification_type` (Number) Integer representing how notifications should be handled on FortiSandbox file submission. 0: display a notification balloon when malware is detected in a submission. 1: display a popup for all file submissions.
 - `password` (String)
 - `remediation_actions` (String)
 - `sandbox_mode` (String)

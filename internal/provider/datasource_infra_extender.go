@@ -37,7 +37,7 @@ func (r *datasourceInfraExtender) Metadata(ctx context.Context, req datasource.M
 
 func (r *datasourceInfraExtender) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Edge Device (Extender) Resource API V2 for FortiSASE.",
+		MarkdownDescription: "Edge Device (FortiExtender) Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Required: true,

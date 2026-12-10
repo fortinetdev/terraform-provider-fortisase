@@ -45,7 +45,7 @@ func (r *resourceSecurityOnetimeSchedule) Metadata(ctx context.Context, req reso
 
 func (r *resourceSecurityOnetimeSchedule) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Onetime Schedule Resource API V2 for FortiSASE.",
+		MarkdownDescription: "One-time Schedule Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,

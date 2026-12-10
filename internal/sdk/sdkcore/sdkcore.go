@@ -1004,6 +1004,48 @@ func (c *FortiSDKClient) ReadNetworkImplicitDnsRules(input_model *InputModel) (o
 	output, err = read(c, input_model)
 	return
 }
+func (c *FortiSDKClient) ReadNetworkInternetService(input_model *InputModel) (output map[string]interface{}, err error) {
+	input_model.HTTPMethod = "GET"
+	input_model.URL = "/resource-api/v2/network/internet-services/{primaryKey}"
+	input_model.MkeyName = "primaryKey"
+	input_model.update()
+
+	output, err = read(c, input_model)
+	return
+}
+func (c *FortiSDKClient) UpdateNetworkIpamProfile(input_model *InputModel) (output map[string]interface{}, err error) {
+	input_model.HTTPMethod = "PUT"
+	input_model.URL = "/resource-api/v2/network/ipam-profiles/{primaryKey}"
+	input_model.update()
+
+	output, err = sendRequests(c, input_model)
+	return
+}
+func (c *FortiSDKClient) ReadNetworkIpamProfile(input_model *InputModel) (output map[string]interface{}, err error) {
+	input_model.HTTPMethod = "GET"
+	input_model.URL = "/resource-api/v2/network/ipam-profiles/{primaryKey}"
+	input_model.MkeyName = "primaryKey"
+	input_model.update()
+
+	output, err = read(c, input_model)
+	return
+}
+func (c *FortiSDKClient) DeleteNetworkIpamProfile(input_model *InputModel) (output map[string]interface{}, err error) {
+	input_model.HTTPMethod = "DELETE"
+	input_model.URL = "/resource-api/v2/network/ipam-profiles/{primaryKey}"
+	input_model.update()
+
+	output, err = sendRequests(c, input_model)
+	return
+}
+func (c *FortiSDKClient) CreateNetworkIpamProfile(input_model *InputModel) (output map[string]interface{}, err error) {
+	input_model.HTTPMethod = "POST"
+	input_model.URL = "/resource-api/v2/network/ipam-profiles"
+	input_model.update()
+
+	output, err = sendRequests(c, input_model)
+	return
+}
 func (c *FortiSDKClient) ReadNetworkWildcardFqdnCustoms(input_model *InputModel) (output map[string]interface{}, err error) {
 	input_model.HTTPMethod = "GET"
 	input_model.URL = "/resource-api/v2/network/wildcard-fqdn-customs/{primaryKey}"

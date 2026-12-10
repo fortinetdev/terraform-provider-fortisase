@@ -3,12 +3,12 @@
 page_title: "fortisase_security_html_template_image Data Source - fortisase"
 subcategory: "Security"
 description: |-
-  HTML Template Images Resource API V2 for FortiSASE.
+  HTML Template Image Resource API V2 for FortiSASE.
 ---
 
 # fortisase_security_html_template_image (Data Source)
 
-HTML Template Images Resource API V2 for FortiSASE.
+HTML Template Image Resource API V2 for FortiSASE.
 
 ## Example Usage
 

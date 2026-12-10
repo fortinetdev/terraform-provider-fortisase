@@ -40,7 +40,7 @@ func (r *datasourceSecurityHtmlTemplate) Metadata(ctx context.Context, req datas
 
 func (r *datasourceSecurityHtmlTemplate) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "HTML Templates Resource API V2 for FortiSASE.",
+		MarkdownDescription: "HTML Template Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"primary_key": schema.StringAttribute{
 				Validators: []validator.String{

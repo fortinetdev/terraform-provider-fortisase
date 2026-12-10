@@ -23,11 +23,21 @@ data "fortisase_private_access_network_configuration" "example" {
 ### Read-Only
 
 - `as_number` (String) Autonomous System Number (ASN).
-- `bgp_design` (String) BGP Routing Design.
+- `bgp_design` (String) BGP routing design.
 Supported values: overlay, loopback.
-- `bgp_router_ids_subnet` (String) Available/unused subnet that can be used to assign loopback interface IP addresses used for BGP router IDs parameter on the FortiSASE security PoPs. /28 is the minimum subnet size.
-- `config_state` (String) Configuration state of network configuration.
+- `bgp_router_ids_subnet` (String) Unused subnet from which FortiSASE assigns the loopback interface IP addresses used as BGP router IDs on its security PoPs. The minimum size is /28.
+- `config_state` (String) Configuration state of the network configuration.
 Supported values: success, failed, creating, updating, deleting.
-- `recursive_next_hop` (Boolean) BGP Recursive Routing. Enabling this setting allows for interhub connectivity. When use BGP design on-loopback this has to be enabled.
-- `sdwan_health_check_vm` (String) Health Check IP. Must be provided when enable sdwan rule which used to obtain Jitter, latency and packet loss measurements.
-- `sdwan_rule_enable` (Boolean) Hub Selection Method. Enabling this setting the highest priority service connection that meets minimum SLA requirements is selected. Otherwise BGP MED (Multi-Exit Discriminator) will be used
+- `hub_solution` (String) Who runs the hub. `self` is a hub of your own; `managed` is a hub
+FortiSASE runs for you. A managed hub needs the managed hub option
+enabled on the tenant.
+.
+Supported values: self, managed.
+- `recursive_next_hop` (Boolean) BGP recursive routing. Enabling this setting allows inter-hub connectivity. It must be enabled when `bgp_design` is loopback.
+- `remote_asn` (String) Remote AS number expression for a managed hub. Required at create
+when `hub_solution` is `managed`.
+- `sdwan_health_check_vm` (String) Health check IP, used to measure jitter, latency, and packet loss. Required when `hub_solution` is `self`; a `managed` hub instead requires `remote_asn` and `spac_bgp_router_ids_subnet`.
+- `sdwan_rule_enable` (Boolean) Hub selection method. When enabled, the highest-priority service connection that meets the minimum SLA requirements is selected. Otherwise, BGP MED (Multi-Exit Discriminator) is used.
+- `spac_bgp_router_ids_subnet` (String) Router ID subnet of the managed hub, in CIDR notation. Cannot be
+changed after creation: a different value returns 400. Ignored on a
+`self` hub.

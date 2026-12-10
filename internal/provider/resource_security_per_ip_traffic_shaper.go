@@ -46,7 +46,7 @@ func (r *resourceSecurityPerIpTrafficShaper) Metadata(ctx context.Context, req r
 
 func (r *resourceSecurityPerIpTrafficShaper) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Per IP Traffic Shaper Resource API V2 for FortiSASE.",
+		MarkdownDescription: "Per-IP Traffic Shaper Resource API V2 for FortiSASE.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,

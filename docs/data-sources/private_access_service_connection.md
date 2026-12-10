@@ -23,19 +23,19 @@ data "fortisase_private_access_service_connection" "example" {
 
 ### Required
 
-- `service_connection_id` (String) the unique uuid for service connection
+- `service_connection_id` (String) The UUID of the service connection.
 
 ### Read-Only
 
 - `common_config` (Attributes) (see [below for nested schema](#nestedatt--common_config))
 - `config` (Attributes) (see [below for nested schema](#nestedatt--config))
-- `config_state` (String) Configuration state of service connection.
-Supported values: success, failed, creating, updating, deleting.
-- `failed_message` (String) failure message while config service connection
-- `ftntid` (String) unique id for service connection
+- `config_state` (String) Configuration state of service connection. `resetting` while a reset is running.
+Supported values: success, failed, creating, updating, deleting, resetting.
+- `failed_message` (String) Failure message from configuring the service connection.
+- `ftntid` (String) Unique ID of the service connection.
 - `ip_assigned` (Attributes List) (see [below for nested schema](#nestedatt--ip_assigned))
-- `seq_num` (Number) sequential unique number for service connection
-- `type` (String) BGP Routing Design. Must be same as network configuration.
+- `seq_num` (Number) Sequence number of the service connection, unique per tenant.
+- `type` (String) BGP routing design. Must match the network configuration.
 Supported values: overlay, loopback.
 
 <a id="nestedatt--common_config"></a>
@@ -44,14 +44,20 @@ Supported values: overlay, loopback.
 Read-Only:
 
 - `as_number` (String) Autonomous System Number (ASN).
-- `bgp_design` (String) BGP Routing Design.
+- `bgp_design` (String) BGP routing design.
 Supported values: overlay, loopback.
-- `bgp_router_ids_subnet` (String) Available/unused subnet that can be used to assign loopback interface IP addresses used for BGP router IDs parameter on the FortiSASE security PoPs. /28 is the minimum subnet size.
-- `config_state` (String) Configuration state of network configuration.
+- `bgp_router_ids_subnet` (String) Unused subnet from which FortiSASE assigns the loopback interface IP addresses used as BGP router IDs on its security PoPs. The minimum size is /28.
+- `config_state` (String) Configuration state of the network configuration.
 Supported values: success, failed, creating, updating, deleting.
-- `recursive_next_hop` (Boolean) BGP Recursive Routing. Enabling this setting allows for interhub connectivity. When use BGP design on-loopback this has to be enabled.
-- `sdwan_health_check_vm` (String) Health Check IP. Must be provided when enable sdwan rule which used to obtain Jitter, latency and packet loss measurements.
-- `sdwan_rule_enable` (Boolean) Hub Selection Method. Enabling this setting the highest priority service connection that meets minimum SLA requirements is selected. Otherwise BGP MED (Multi-Exit Discriminator) will be used
+- `hub_solution` (String) Who runs the hub. `self` is a hub of your own; `managed` is a hub
+FortiSASE runs for you.
+.
+Supported values: self, managed.
+- `recursive_next_hop` (Boolean) BGP recursive routing. Enabling this setting allows inter-hub connectivity. It must be enabled when `bgp_design` is loopback.
+- `remote_asn` (String) Remote AS number expression for a managed hub.
+- `sdwan_health_check_vm` (String) Health check IP, used to measure jitter, latency, and packet loss.
+- `sdwan_rule_enable` (Boolean) Hub selection method. When enabled, the highest-priority service connection that meets the minimum SLA requirements is selected. Otherwise, BGP MED (Multi-Exit Discriminator) is used.
+- `spac_bgp_router_ids_subnet` (String) Router ID subnet of the managed hub, in CIDR notation.
 
 
 <a id="nestedatt--config"></a>
@@ -59,35 +65,35 @@ Supported values: success, failed, creating, updating, deleting.
 
 Read-Only:
 
-- `alias` (String) alias for serivce connection
-- `auth` (String) IPSEC authentication method.
+- `alias` (String) Alias for the service connection.
+- `auth` (String) IPsec authentication method.
 Supported values: pki, psk.
 - `backup_links` (Attributes List) (see [below for nested schema](#nestedatt--config--backup_links))
-- `bgp_peer_ip` (String) BGP Routing Peer IP.
-- `ipsec_cert_name` (String) the name of IPSEC authentication certificate that uploaded to SASE
-- `ipsec_ike_version` (String) IKE version for IPSEC.
+- `bgp_peer_ip` (String) BGP peer IP.
+- `ipsec_cert_name` (String) Name of the IPsec authentication certificate uploaded to FortiSASE.
+- `ipsec_ike_version` (String) IKE version for IPsec.
 Supported values: 2.
-- `ipsec_peer_name` (String) Peer PKI user name that created on SASE for IPSEC authentication
-- `ipsec_remote_gw` (String) IPSEC Remote Gateway IP
-- `overlay_network_id` (String) integer id for overlay
-- `region_cost` (Map of Number) cost value to determine the priority of SASE spokes
-- `route_map_tag` (String) route map tag
+- `ipsec_peer_name` (String) Name of the peer PKI user created on FortiSASE for IPsec authentication.
+- `ipsec_remote_gw` (String) IPsec remote gateway IP.
+- `overlay_network_id` (String) Integer ID of the overlay.
+- `region_cost` (Map of Number) Cost value that sets the priority of each FortiSASE spoke.
+- `route_map_tag` (String) Route map tag.
 
 <a id="nestedatt--config--backup_links"></a>
 ### Nested Schema for `config.backup_links`
 
 Read-Only:
 
-- `alias` (String) alias for serivce connection additional overlay
-- `auth` (String) IPSEC authentication method.
+- `alias` (String) Alias for the additional overlay of the service connection.
+- `auth` (String) IPsec authentication method.
 Supported values: pki, psk.
-- `id` (String) unique id for additional IPsec overlays.
-- `ipsec_cert_name` (String) the name of IPSEC authentication certificate that uploaded to SASE
-- `ipsec_ike_version` (String) IKE version for IPSEC.
+- `id` (String) Unique ID of the additional IPsec overlay.
+- `ipsec_cert_name` (String) Name of the IPsec authentication certificate uploaded to FortiSASE.
+- `ipsec_ike_version` (String) IKE version for IPsec.
 Supported values: 2.
-- `ipsec_peer_name` (String) Peer PKI user name that created on SASE for IPSEC authentication
-- `ipsec_remote_gw` (String) IPSEC Remote Gateway IP
-- `overlay_network_id` (String) integer id for overlay
+- `ipsec_peer_name` (String) Name of the peer PKI user created on FortiSASE for IPsec authentication.
+- `ipsec_remote_gw` (String) IPsec remote gateway IP.
+- `overlay_network_id` (String) Integer ID of the overlay.
 
 
 
@@ -96,8 +102,8 @@ Supported values: 2.
 
 Read-Only:
 
-- `bgp_router_id` (String) BGP Router ID generated from Router ID Subnets
-- `id` (String) unique id for bgp router id assignment
-- `region` (String) air port code for SASE spoke physical region
-- `sdwan_common_id` (String) unique id related to network configuration
-- `site_id` (String) id for SASE spoke
+- `bgp_router_id` (String) BGP router ID assigned from the router ID subnet.
+- `id` (String) Unique ID of the BGP router ID assignment.
+- `region` (String) Airport code of the FortiSASE spoke region.
+- `sdwan_common_id` (String) Unique ID of the related network configuration.
+- `site_id` (String) ID of the FortiSASE spoke.
